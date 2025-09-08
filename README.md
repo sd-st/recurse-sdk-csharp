@@ -7,11 +7,11 @@
 >
 > **We'd love your feedback!** Please share any suggestions, bug reports, feature requests, or general thoughts by [filing an issue](https://www.github.com/recursecenter/recurse-sdk-csharp/issues/new).
 
-The Recurse Center C# SDK provides convenient access to the [Recurse Center REST API](https://www.recurse.com) from applications written in C#.
+The Recurse Center C# SDK provides convenient access to the [Recurse Center REST API](https://github.com/recursecenter/wiki/wiki/Recurse-Center-API) from applications written in C#.
 
 It is generated with [Stainless](https://www.stainless.com/).
 
-The REST API documentation can be found on [www.recurse.com](https://www.recurse.com).
+The REST API documentation can be found on [github.com](https://github.com/recursecenter/wiki/wiki/Recurse-Center-API).
 
 ## Installation
 
