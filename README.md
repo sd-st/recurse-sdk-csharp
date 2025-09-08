@@ -1,1 +1,91 @@
-# recurse-center-csharp
+# Recurse Center C# API Library
+
+> [!NOTE]
+> The Recurse Center C# API Library is currently in **beta** and we're excited for you to experiment with it!
+>
+> This library has not yet been exhaustively tested in production environments and may be missing some features you'd expect in a stable release. As we continue development, there may be breaking changes that require updates to your code.
+>
+> **We'd love your feedback!** Please share any suggestions, bug reports, feature requests, or general thoughts by [filing an issue](https://www.github.com/stainless-sdks/recurse-center-csharp/issues/new).
+
+The Recurse Center C# SDK provides convenient access to the [Recurse Center REST API](https://www.recurse.com) from applications written in C#.
+
+It is generated with [Stainless](https://www.stainless.com/).
+
+The REST API documentation can be found on [www.recurse.com](https://www.recurse.com).
+
+## Installation
+
+```bash
+git clone git@github.com:stainless-sdks/recurse-center-csharp.git
+dotnet add reference recurse-center-csharp/src/RecurseCenter
+```
+
+## Requirements
+
+This library requires .NET 8 or later.
+
+> [!NOTE]
+> The library is currently in **beta**. The requirements will be lowered in the future.
+
+## Usage
+
+See the [`examples`](examples) directory for complete and runnable examples.
+
+```csharp
+using System;
+using RecurseCenter;
+
+// Configured using the RECURSE_CENTER_API_KEY, RECURSE_CENTER_USERNAME, RECURSE_CENTER_PASSWORD and RECURSE_CENTER_BASE_URL environment variables
+RecurseCenterClient client = new();
+
+var page = await client.Profiles.List();
+
+Console.WriteLine(page);
+```
+
+## Client Configuration
+
+Configure the client using environment variables:
+
+```csharp
+using RecurseCenter;
+
+// Configured using the RECURSE_CENTER_API_KEY, RECURSE_CENTER_USERNAME, RECURSE_CENTER_PASSWORD and RECURSE_CENTER_BASE_URL environment variables
+RecurseCenterClient client = new();
+```
+
+Or manually:
+
+```csharp
+using RecurseCenter;
+
+RecurseCenterClient client = new() { APIKey = "My API Key" };
+```
+
+Or using a combination of the two approaches.
+
+See this table for the available options:
+
+| Property   | Environment variable      | Required | Default value                      |
+| ---------- | ------------------------- | -------- | ---------------------------------- |
+| `APIKey`   | `RECURSE_CENTER_API_KEY`  | false    | -                                  |
+| `Username` | `RECURSE_CENTER_USERNAME` | false    | -                                  |
+| `Password` | `RECURSE_CENTER_PASSWORD` | false    | -                                  |
+| `BaseUrl`  | `RECURSE_CENTER_BASE_URL` | true     | `"https://www.recurse.com/api/v1"` |
+
+## Requests and responses
+
+To send a request to the Recurse Center API, build an instance of some `Params` class and pass it to the corresponding client method. When the response is received, it will be deserialized into an instance of a C# class.
+
+For example, `client.Profiles.List` should be called with an instance of `ProfileListParams`, and it will return an instance of `Task<List<Profile>>`.
+
+## Semantic versioning
+
+This package generally follows [SemVer](https://semver.org/spec/v2.0.0.html) conventions, though certain backwards-incompatible changes may be released as minor versions:
+
+1. Changes to library internals which are technically public but not intended or documented for external use. _(Please open a GitHub issue to let us know if you are relying on such internals.)_
+2. Changes that we do not expect to impact the vast majority of users in practice.
+
+We take backwards-compatibility seriously and work hard to ensure you can rely on a smooth upgrade experience.
+
+We are keen for your feedback; please open an [issue](https://www.github.com/stainless-sdks/recurse-center-csharp/issues) with questions, bugs, or suggestions.

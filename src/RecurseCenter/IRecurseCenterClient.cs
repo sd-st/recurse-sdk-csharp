@@ -1,0 +1,41 @@
+using System;
+using System.Net.Http;
+using RecurseCenter.Services.Batches;
+using RecurseCenter.Services.HubVisits;
+using RecurseCenter.Services.Locations;
+using RecurseCenter.Services.Profiles;
+using RecurseCenter.Services.Tokens;
+
+namespace RecurseCenter;
+
+public interface IRecurseCenterClient
+{
+    HttpClient HttpClient { get; init; }
+
+    Uri BaseUrl { get; init; }
+
+    /// <summary>
+    /// OAuth 2.0 access token or personal access token
+    /// </summary>
+    string? APIKey { get; init; }
+
+    /// <summary>
+    /// Username and password for creating personal access tokens
+    /// </summary>
+    string? Username { get; init; }
+
+    /// <summary>
+    /// Username and password for creating personal access tokens
+    /// </summary>
+    string? Password { get; init; }
+
+    IProfileService Profiles { get; }
+
+    ITokenService Tokens { get; }
+
+    IBatchService Batches { get; }
+
+    ILocationService Locations { get; }
+
+    IHubVisitService HubVisits { get; }
+}

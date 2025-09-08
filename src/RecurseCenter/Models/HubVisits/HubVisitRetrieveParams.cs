@@ -1,0 +1,34 @@
+using System;
+using System.Net.Http;
+
+namespace RecurseCenter.Models.HubVisits;
+
+/// <summary>
+/// Get a hub visit
+/// </summary>
+public sealed record class HubVisitRetrieveParams : ParamsBase
+{
+    public required long PersonID;
+
+    public required DateOnly Date;
+
+    public override Uri Url(IRecurseCenterClient client)
+    {
+        return new UriBuilder(
+            client.BaseUrl.ToString().TrimEnd('/')
+                + string.Format("/hub_visits/{0}/{1}", this.PersonID, this.Date)
+        )
+        {
+            Query = this.QueryString(client),
+        }.Uri;
+    }
+
+    public void AddHeadersToRequest(HttpRequestMessage request, IRecurseCenterClient client)
+    {
+        ParamsBase.AddDefaultHeaders(request, client);
+        foreach (var item in this.HeaderProperties)
+        {
+            ParamsBase.AddHeaderElementToRequest(request, item.Key, item.Value);
+        }
+    }
+}
