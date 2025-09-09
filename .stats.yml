@@ -1,4 +1,4 @@
 configured_endpoints: 12
 openapi_spec_url: https://storage.googleapis.com/stainless-sdk-openapi-specs/recurse-center%2Frecurse-center-17b8c2b4f24431d8f9fea3d383a406510e7469f7db8cd74dd1afbfbcb6c34873.yml
 openapi_spec_hash: b6483d7f62ea1f0631aefd28c9327f4f
-config_hash: 20b1e045c526b65023c5116b4fbef690
+config_hash: d0ea864da935f928247c9247ee1689a7
