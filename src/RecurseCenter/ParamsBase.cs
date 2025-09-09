@@ -149,17 +149,23 @@ public abstract record class ParamsBase
 
     protected static void AddDefaultHeaders(HttpRequestMessage request, IRecurseCenterClient client)
     {
-        request.Headers.Add("Authorization", string.Format("Bearer {0}", client.APIKey));
-        request.Headers.Add(
-            "Authorization",
-            string.Format(
-                "Basic {0}",
-                Convert.ToBase64String(
-                    Encoding
-                        .GetEncoding("ISO-8859-1")
-                        .GetBytes(string.Format("{0}:{1}", client.Username, client.Password))
+        if (client.APIKey != null)
+        {
+            request.Headers.Add("Authorization", string.Format("Bearer {0}", client.APIKey));
+        }
+        else
+        {
+            request.Headers.Add(
+                "Authorization",
+                string.Format(
+                    "Basic {0}",
+                    Convert.ToBase64String(
+                        Encoding
+                            .GetEncoding("ISO-8859-1")
+                            .GetBytes(string.Format("{0}:{1}", client.Username, client.Password))
+                    )
                 )
-            )
-        );
+            );
+        }
     }
 }
