@@ -153,7 +153,7 @@ public abstract record class ParamsBase
         {
             request.Headers.Add("Authorization", string.Format("Bearer {0}", client.APIKey));
         }
-        else
+        else if (client.Username != null && client.Password != null)
         {
             request.Headers.Add(
                 "Authorization",
