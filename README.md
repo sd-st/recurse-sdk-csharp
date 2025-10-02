@@ -79,6 +79,33 @@ To send a request to the Recurse Center API, build an instance of some `Params` 
 
 For example, `client.Profiles.List` should be called with an instance of `ProfileListParams`, and it will return an instance of `Task<List<Profile>>`.
 
+## Error handling
+
+The SDK throws custom unchecked exception types:
+
+- `RecurseCenterApiException`: Base class for API errors. See this table for which exception subclass is thrown for each HTTP status code:
+
+| Status | Exception                                    |
+| ------ | -------------------------------------------- |
+| 400    | `RecurseCenterBadRequestException`           |
+| 401    | `RecurseCenterUnauthorizedException`         |
+| 403    | `RecurseCenterForbiddenException`            |
+| 404    | `RecurseCenterNotFoundException`             |
+| 422    | `RecurseCenterUnprocessableEntityException`  |
+| 429    | `RecurseCenterRateLimitException`            |
+| 5xx    | `RecurseCenter5xxException`                  |
+| others | `RecurseCenterUnexpectedStatusCodeException` |
+
+Additionally, all 4xx errors inherit from `RecurseCenter4xxException`.
+
+false
+
+- `RecurseCenterIOException`: I/O networking errors.
+
+- `RecurseCenterInvalidDataException`: Failure to interpret successfully parsed data. For example, when accessing a property that's supposed to be required, but the API unexpectedly omitted it from the response.
+
+- `RecurseCenterException`: Base class for all exceptions.
+
 ## Semantic versioning
 
 This package generally follows [SemVer](https://semver.org/spec/v2.0.0.html) conventions, though certain backwards-incompatible changes may be released as minor versions:

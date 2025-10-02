@@ -1,6 +1,7 @@
 using System;
 using System.Net.Http;
 using System.Text.Json;
+using RecurseCenter.Core;
 using RecurseCenter.Models.Profiles.ProfileListParamsProperties;
 
 namespace RecurseCenter.Models.Profiles;
@@ -173,7 +174,10 @@ public sealed record class ProfileListParams : ParamsBase
         }.Uri;
     }
 
-    public void AddHeadersToRequest(HttpRequestMessage request, IRecurseCenterClient client)
+    internal override void AddHeadersToRequest(
+        HttpRequestMessage request,
+        IRecurseCenterClient client
+    )
     {
         ParamsBase.AddDefaultHeaders(request, client);
         foreach (var item in this.HeaderProperties)

@@ -1,6 +1,7 @@
 using System;
 using System.Net.Http;
 using System.Text.Json;
+using RecurseCenter.Core;
 
 namespace RecurseCenter.Models.HubVisits;
 
@@ -143,7 +144,10 @@ public sealed record class HubVisitListParams : ParamsBase
         }.Uri;
     }
 
-    public void AddHeadersToRequest(HttpRequestMessage request, IRecurseCenterClient client)
+    internal override void AddHeadersToRequest(
+        HttpRequestMessage request,
+        IRecurseCenterClient client
+    )
     {
         ParamsBase.AddDefaultHeaders(request, client);
         foreach (var item in this.HeaderProperties)

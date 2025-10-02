@@ -1,5 +1,7 @@
 using System;
 using System.Net.Http;
+using System.Threading.Tasks;
+using RecurseCenter.Core;
 using RecurseCenter.Services.Batches;
 using RecurseCenter.Services.HubVisits;
 using RecurseCenter.Services.Locations;
@@ -38,4 +40,7 @@ public interface IRecurseCenterClient
     ILocationService Locations { get; }
 
     IHubVisitService HubVisits { get; }
+
+    Task<HttpResponse> Execute<T>(HttpRequest<T> request)
+        where T : ParamsBase;
 }

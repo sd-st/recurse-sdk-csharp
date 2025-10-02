@@ -1,4 +1,4 @@
-namespace RecurseCenter;
+namespace RecurseCenter.Core;
 
 interface IVariant<TVariant, TValue>
     where TVariant : IVariant<TVariant, TValue>

@@ -1,3 +1,5 @@
+using RecurseCenter.Core;
+
 namespace RecurseCenter.Models.Profiles.ProfileRetrieveParamsProperties.IdentifierVariants;
 
 public sealed record class Long(long Value) : Identifier, IVariant<Long, long>

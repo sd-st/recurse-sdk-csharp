@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using RecurseCenter.Exceptions;
 using System = System;
 
 namespace RecurseCenter.Models.Profiles.ProfileProperties.StintProperties;
@@ -38,7 +39,9 @@ sealed class TypeConverter : JsonConverter<Type>
                 StintProperties.Type.Employment => "employment",
                 StintProperties.Type.Retreat => "retreat",
                 StintProperties.Type.Residency => "residency",
-                _ => throw new System::ArgumentOutOfRangeException(nameof(value)),
+                _ => throw new RecurseCenterInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
             },
             options
         );

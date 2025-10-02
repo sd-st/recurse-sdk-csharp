@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Net.Http;
 using System.Text;
 using System.Text.Json;
+using RecurseCenter.Core;
+using RecurseCenter.Exceptions;
 
 namespace RecurseCenter.Models.HubVisits;
 
@@ -25,10 +27,16 @@ public sealed record class HubVisitUpdateNotesParams : ParamsBase
         get
         {
             if (!this.BodyProperties.TryGetValue("notes", out JsonElement element))
-                throw new ArgumentOutOfRangeException("notes", "Missing required argument");
+                throw new RecurseCenterInvalidDataException(
+                    "'notes' cannot be null",
+                    new ArgumentOutOfRangeException("notes", "Missing required argument")
+                );
 
             return JsonSerializer.Deserialize<string>(element, ModelBase.SerializerOptions)
-                ?? throw new ArgumentNullException("notes");
+                ?? throw new RecurseCenterInvalidDataException(
+                    "'notes' cannot be null",
+                    new ArgumentNullException("notes")
+                );
         }
         set
         {
@@ -50,7 +58,7 @@ public sealed record class HubVisitUpdateNotesParams : ParamsBase
         }.Uri;
     }
 
-    public StringContent BodyContent()
+    internal override StringContent? BodyContent()
     {
         return new(
             JsonSerializer.Serialize(this.BodyProperties),
@@ -59,7 +67,10 @@ public sealed record class HubVisitUpdateNotesParams : ParamsBase
         );
     }
 
-    public void AddHeadersToRequest(HttpRequestMessage request, IRecurseCenterClient client)
+    internal override void AddHeadersToRequest(
+        HttpRequestMessage request,
+        IRecurseCenterClient client
+    )
     {
         ParamsBase.AddDefaultHeaders(request, client);
         foreach (var item in this.HeaderProperties)

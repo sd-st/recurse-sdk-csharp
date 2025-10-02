@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Net.Http;
 using System.Text;
 using System.Text.Json;
+using RecurseCenter.Core;
+using RecurseCenter.Exceptions;
 
 namespace RecurseCenter.Models.Tokens;
 
@@ -22,10 +24,16 @@ public sealed record class TokenCreateParams : ParamsBase
         get
         {
             if (!this.BodyProperties.TryGetValue("description", out JsonElement element))
-                throw new ArgumentOutOfRangeException("description", "Missing required argument");
+                throw new RecurseCenterInvalidDataException(
+                    "'description' cannot be null",
+                    new ArgumentOutOfRangeException("description", "Missing required argument")
+                );
 
             return JsonSerializer.Deserialize<string>(element, ModelBase.SerializerOptions)
-                ?? throw new ArgumentNullException("description");
+                ?? throw new RecurseCenterInvalidDataException(
+                    "'description' cannot be null",
+                    new ArgumentNullException("description")
+                );
         }
         set
         {
@@ -44,7 +52,7 @@ public sealed record class TokenCreateParams : ParamsBase
         }.Uri;
     }
 
-    public StringContent BodyContent()
+    internal override StringContent? BodyContent()
     {
         return new(
             JsonSerializer.Serialize(this.BodyProperties),
@@ -53,7 +61,10 @@ public sealed record class TokenCreateParams : ParamsBase
         );
     }
 
-    public void AddHeadersToRequest(HttpRequestMessage request, IRecurseCenterClient client)
+    internal override void AddHeadersToRequest(
+        HttpRequestMessage request,
+        IRecurseCenterClient client
+    )
     {
         ParamsBase.AddDefaultHeaders(request, client);
         foreach (var item in this.HeaderProperties)

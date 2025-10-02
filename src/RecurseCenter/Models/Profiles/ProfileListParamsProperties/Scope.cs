@@ -1,6 +1,7 @@
 using System;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using RecurseCenter.Exceptions;
 
 namespace RecurseCenter.Models.Profiles.ProfileListParamsProperties;
 
@@ -38,7 +39,9 @@ sealed class ScopeConverter : JsonConverter<Scope>
             {
                 Scope.Current => "current",
                 Scope.Overlap => "overlap",
-                _ => throw new ArgumentOutOfRangeException(nameof(value)),
+                _ => throw new RecurseCenterInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
             },
             options
         );

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using RecurseCenter.Core;
 using RecurseCenter.Models.Locations;
 using RecurseCenter.Models.Profiles.ProfileProperties;
 

@@ -1,6 +1,7 @@
 using System;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using RecurseCenter.Exceptions;
 
 namespace RecurseCenter.Models.Profiles.ProfileListParamsProperties;
 
@@ -44,7 +45,9 @@ sealed class RoleConverter : JsonConverter<Role>
                 Role.Resident => "resident",
                 Role.Facilitator => "facilitator",
                 Role.Faculty => "faculty",
-                _ => throw new ArgumentOutOfRangeException(nameof(value)),
+                _ => throw new RecurseCenterInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
             },
             options
         );

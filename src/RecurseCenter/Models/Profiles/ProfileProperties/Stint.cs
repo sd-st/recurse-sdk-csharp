@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using RecurseCenter.Core;
 using StintProperties = RecurseCenter.Models.Profiles.ProfileProperties.StintProperties;
 
 namespace RecurseCenter.Models.Profiles.ProfileProperties;

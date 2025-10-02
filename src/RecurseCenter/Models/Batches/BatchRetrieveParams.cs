@@ -1,5 +1,6 @@
 using System;
 using System.Net.Http;
+using RecurseCenter.Core;
 
 namespace RecurseCenter.Models.Batches;
 
@@ -20,7 +21,10 @@ public sealed record class BatchRetrieveParams : ParamsBase
         }.Uri;
     }
 
-    public void AddHeadersToRequest(HttpRequestMessage request, IRecurseCenterClient client)
+    internal override void AddHeadersToRequest(
+        HttpRequestMessage request,
+        IRecurseCenterClient client
+    )
     {
         ParamsBase.AddDefaultHeaders(request, client);
         foreach (var item in this.HeaderProperties)

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using RecurseCenter.Exceptions;
 using IdentifierVariants = RecurseCenter.Models.Profiles.ProfileRetrieveParamsProperties.IdentifierVariants;
 
 namespace RecurseCenter.Models.Profiles.ProfileRetrieveParamsProperties;
@@ -43,7 +44,9 @@ public abstract record class Identifier
                 @string(inner);
                 break;
             default:
-                throw new InvalidOperationException();
+                throw new RecurseCenterInvalidDataException(
+                    "Data did not match any variant of Identifier"
+                );
         }
     }
 
@@ -56,7 +59,9 @@ public abstract record class Identifier
         {
             IdentifierVariants::Long inner => @long(inner),
             IdentifierVariants::String inner => @string(inner),
-            _ => throw new InvalidOperationException(),
+            _ => throw new RecurseCenterInvalidDataException(
+                "Data did not match any variant of Identifier"
+            ),
         };
     }
 
@@ -71,7 +76,7 @@ sealed class IdentifierConverter : JsonConverter<Identifier>
         JsonSerializerOptions options
     )
     {
-        List<JsonException> exceptions = [];
+        List<RecurseCenterInvalidDataException> exceptions = [];
 
         try
         {
@@ -81,7 +86,12 @@ sealed class IdentifierConverter : JsonConverter<Identifier>
         }
         catch (JsonException e)
         {
-            exceptions.Add(e);
+            exceptions.Add(
+                new RecurseCenterInvalidDataException(
+                    "Data does not match union variant IdentifierVariants::Long",
+                    e
+                )
+            );
         }
 
         try
@@ -94,7 +104,12 @@ sealed class IdentifierConverter : JsonConverter<Identifier>
         }
         catch (JsonException e)
         {
-            exceptions.Add(e);
+            exceptions.Add(
+                new RecurseCenterInvalidDataException(
+                    "Data does not match union variant IdentifierVariants::String",
+                    e
+                )
+            );
         }
 
         throw new AggregateException(exceptions);
@@ -110,7 +125,9 @@ sealed class IdentifierConverter : JsonConverter<Identifier>
         {
             IdentifierVariants::Long(var @long) => @long,
             IdentifierVariants::String(var @string) => @string,
-            _ => throw new ArgumentOutOfRangeException(nameof(value)),
+            _ => throw new RecurseCenterInvalidDataException(
+                "Data did not match any variant of Identifier"
+            ),
         };
         JsonSerializer.Serialize(writer, variant, options);
     }

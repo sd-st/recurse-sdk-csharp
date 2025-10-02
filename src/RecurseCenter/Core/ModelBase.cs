@@ -3,7 +3,7 @@ using System.Text.Json;
 using RecurseCenter.Models.Profiles.ProfileListParamsProperties;
 using RecurseCenter.Models.Profiles.ProfileProperties.StintProperties;
 
-namespace RecurseCenter;
+namespace RecurseCenter.Core;
 
 public abstract record class ModelBase
 {
