@@ -4,44 +4,55 @@ using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using RecurseCenter.Exceptions;
-using IdentifierVariants = RecurseCenter.Models.Profiles.ProfileRetrieveParamsProperties.IdentifierVariants;
 
 namespace RecurseCenter.Models.Profiles.ProfileRetrieveParamsProperties;
 
 [JsonConverter(typeof(IdentifierConverter))]
-public abstract record class Identifier
+public record class Identifier
 {
-    internal Identifier() { }
+    public object Value { get; private init; }
 
-    public static implicit operator Identifier(long value) => new IdentifierVariants::Long(value);
+    public Identifier(long value)
+    {
+        Value = value;
+    }
 
-    public static implicit operator Identifier(string value) =>
-        new IdentifierVariants::String(value);
+    public Identifier(string value)
+    {
+        Value = value;
+    }
+
+    Identifier(UnknownVariant value)
+    {
+        Value = value;
+    }
+
+    public static Identifier CreateUnknownVariant(JsonElement value)
+    {
+        return new(new UnknownVariant(value));
+    }
 
     public bool TryPickLong([NotNullWhen(true)] out long? value)
     {
-        value = (this as IdentifierVariants::Long)?.Value;
+        value = this.Value as long?;
         return value != null;
     }
 
     public bool TryPickString([NotNullWhen(true)] out string? value)
     {
-        value = (this as IdentifierVariants::String)?.Value;
+        value = this.Value as string;
         return value != null;
     }
 
-    public void Switch(
-        Action<IdentifierVariants::Long> @long,
-        Action<IdentifierVariants::String> @string
-    )
+    public void Switch(Action<long> @long, Action<string> @string)
     {
-        switch (this)
+        switch (this.Value)
         {
-            case IdentifierVariants::Long inner:
-                @long(inner);
+            case long value:
+                @long(value);
                 break;
-            case IdentifierVariants::String inner:
-                @string(inner);
+            case string value:
+                @string(value);
                 break;
             default:
                 throw new RecurseCenterInvalidDataException(
@@ -50,22 +61,29 @@ public abstract record class Identifier
         }
     }
 
-    public T Match<T>(
-        Func<IdentifierVariants::Long, T> @long,
-        Func<IdentifierVariants::String, T> @string
-    )
+    public T Match<T>(Func<long, T> @long, Func<string, T> @string)
     {
-        return this switch
+        return this.Value switch
         {
-            IdentifierVariants::Long inner => @long(inner),
-            IdentifierVariants::String inner => @string(inner),
+            long value => @long(value),
+            string value => @string(value),
             _ => throw new RecurseCenterInvalidDataException(
                 "Data did not match any variant of Identifier"
             ),
         };
     }
 
-    public abstract void Validate();
+    public void Validate()
+    {
+        if (this.Value is not UnknownVariant)
+        {
+            throw new RecurseCenterInvalidDataException(
+                "Data did not match any variant of Identifier"
+            );
+        }
+    }
+
+    private record struct UnknownVariant(JsonElement value);
 }
 
 sealed class IdentifierConverter : JsonConverter<Identifier>
@@ -80,17 +98,12 @@ sealed class IdentifierConverter : JsonConverter<Identifier>
 
         try
         {
-            return new IdentifierVariants::Long(
-                JsonSerializer.Deserialize<long>(ref reader, options)
-            );
+            return new Identifier(JsonSerializer.Deserialize<long>(ref reader, options));
         }
-        catch (JsonException e)
+        catch (Exception e) when (e is JsonException || e is RecurseCenterInvalidDataException)
         {
             exceptions.Add(
-                new RecurseCenterInvalidDataException(
-                    "Data does not match union variant IdentifierVariants::Long",
-                    e
-                )
+                new RecurseCenterInvalidDataException("Data does not match union variant 'long'", e)
             );
         }
 
@@ -99,14 +112,14 @@ sealed class IdentifierConverter : JsonConverter<Identifier>
             var deserialized = JsonSerializer.Deserialize<string>(ref reader, options);
             if (deserialized != null)
             {
-                return new IdentifierVariants::String(deserialized);
+                return new Identifier(deserialized);
             }
         }
-        catch (JsonException e)
+        catch (Exception e) when (e is JsonException || e is RecurseCenterInvalidDataException)
         {
             exceptions.Add(
                 new RecurseCenterInvalidDataException(
-                    "Data does not match union variant IdentifierVariants::String",
+                    "Data does not match union variant 'string'",
                     e
                 )
             );
@@ -121,14 +134,7 @@ sealed class IdentifierConverter : JsonConverter<Identifier>
         JsonSerializerOptions options
     )
     {
-        object variant = value switch
-        {
-            IdentifierVariants::Long(var @long) => @long,
-            IdentifierVariants::String(var @string) => @string,
-            _ => throw new RecurseCenterInvalidDataException(
-                "Data did not match any variant of Identifier"
-            ),
-        };
+        object variant = value.Value;
         JsonSerializer.Serialize(writer, variant, options);
     }
 }
