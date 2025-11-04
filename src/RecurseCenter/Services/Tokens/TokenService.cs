@@ -22,6 +22,11 @@ public sealed class TokenService : ITokenService
             Params = parameters,
         };
         using var response = await this._client.Execute(request).ConfigureAwait(false);
-        return await response.Deserialize<TokenCreateResponse>().ConfigureAwait(false);
+        var token = await response.Deserialize<TokenCreateResponse>().ConfigureAwait(false);
+        if (this._client.ResponseValidation)
+        {
+            token.Validate();
+        }
+        return token;
     }
 }

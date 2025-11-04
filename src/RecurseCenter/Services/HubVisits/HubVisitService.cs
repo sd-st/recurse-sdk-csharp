@@ -23,7 +23,12 @@ public sealed class HubVisitService : IHubVisitService
             Params = parameters,
         };
         using var response = await this._client.Execute(request).ConfigureAwait(false);
-        return await response.Deserialize<HubVisit>().ConfigureAwait(false);
+        var hubVisit = await response.Deserialize<HubVisit>().ConfigureAwait(false);
+        if (this._client.ResponseValidation)
+        {
+            hubVisit.Validate();
+        }
+        return hubVisit;
     }
 
     public async Task<HubVisit> Update(HubVisitUpdateParams parameters)
@@ -34,7 +39,12 @@ public sealed class HubVisitService : IHubVisitService
             Params = parameters,
         };
         using var response = await this._client.Execute(request).ConfigureAwait(false);
-        return await response.Deserialize<HubVisit>().ConfigureAwait(false);
+        var hubVisit = await response.Deserialize<HubVisit>().ConfigureAwait(false);
+        if (this._client.ResponseValidation)
+        {
+            hubVisit.Validate();
+        }
+        return hubVisit;
     }
 
     public async Task<List<HubVisit>> List(HubVisitListParams? parameters = null)
@@ -47,7 +57,15 @@ public sealed class HubVisitService : IHubVisitService
             Params = parameters,
         };
         using var response = await this._client.Execute(request).ConfigureAwait(false);
-        return await response.Deserialize<List<HubVisit>>().ConfigureAwait(false);
+        var page = await response.Deserialize<List<HubVisit>>().ConfigureAwait(false);
+        if (this._client.ResponseValidation)
+        {
+            foreach (var item in page)
+            {
+                item.Validate();
+            }
+        }
+        return page;
     }
 
     public async Task Delete(HubVisitDeleteParams parameters)
@@ -58,7 +76,6 @@ public sealed class HubVisitService : IHubVisitService
             Params = parameters,
         };
         using var response = await this._client.Execute(request).ConfigureAwait(false);
-        return;
     }
 
     public async Task<HubVisit> UpdateNotes(HubVisitUpdateNotesParams parameters)
@@ -69,6 +86,11 @@ public sealed class HubVisitService : IHubVisitService
             Params = parameters,
         };
         using var response = await this._client.Execute(request).ConfigureAwait(false);
-        return await response.Deserialize<HubVisit>().ConfigureAwait(false);
+        var hubVisit = await response.Deserialize<HubVisit>().ConfigureAwait(false);
+        if (this._client.ResponseValidation)
+        {
+            hubVisit.Validate();
+        }
+        return hubVisit;
     }
 }

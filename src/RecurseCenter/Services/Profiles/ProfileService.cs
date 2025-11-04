@@ -23,7 +23,12 @@ public sealed class ProfileService : IProfileService
             Params = parameters,
         };
         using var response = await this._client.Execute(request).ConfigureAwait(false);
-        return await response.Deserialize<Profile>().ConfigureAwait(false);
+        var profile = await response.Deserialize<Profile>().ConfigureAwait(false);
+        if (this._client.ResponseValidation)
+        {
+            profile.Validate();
+        }
+        return profile;
     }
 
     public async Task<List<Profile>> List(ProfileListParams? parameters = null)
@@ -36,7 +41,15 @@ public sealed class ProfileService : IProfileService
             Params = parameters,
         };
         using var response = await this._client.Execute(request).ConfigureAwait(false);
-        return await response.Deserialize<List<Profile>>().ConfigureAwait(false);
+        var page = await response.Deserialize<List<Profile>>().ConfigureAwait(false);
+        if (this._client.ResponseValidation)
+        {
+            foreach (var item in page)
+            {
+                item.Validate();
+            }
+        }
+        return page;
     }
 
     public async Task<Profile> RetrieveCurrent(ProfileRetrieveCurrentParams? parameters = null)
@@ -49,6 +62,11 @@ public sealed class ProfileService : IProfileService
             Params = parameters,
         };
         using var response = await this._client.Execute(request).ConfigureAwait(false);
-        return await response.Deserialize<Profile>().ConfigureAwait(false);
+        var profile = await response.Deserialize<Profile>().ConfigureAwait(false);
+        if (this._client.ResponseValidation)
+        {
+            profile.Validate();
+        }
+        return profile;
     }
 }

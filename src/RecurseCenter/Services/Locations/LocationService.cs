@@ -25,6 +25,14 @@ public sealed class LocationService : ILocationService
             Params = parameters,
         };
         using var response = await this._client.Execute(request).ConfigureAwait(false);
-        return await response.Deserialize<List<Location>>().ConfigureAwait(false);
+        var locations = await response.Deserialize<List<Location>>().ConfigureAwait(false);
+        if (this._client.ResponseValidation)
+        {
+            foreach (var item in locations)
+            {
+                item.Validate();
+            }
+        }
+        return locations;
     }
 }

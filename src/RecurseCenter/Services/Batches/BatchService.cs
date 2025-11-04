@@ -23,7 +23,12 @@ public sealed class BatchService : IBatchService
             Params = parameters,
         };
         using var response = await this._client.Execute(request).ConfigureAwait(false);
-        return await response.Deserialize<Batch>().ConfigureAwait(false);
+        var batch = await response.Deserialize<Batch>().ConfigureAwait(false);
+        if (this._client.ResponseValidation)
+        {
+            batch.Validate();
+        }
+        return batch;
     }
 
     public async Task<List<Batch>> List(BatchListParams? parameters = null)
@@ -36,6 +41,14 @@ public sealed class BatchService : IBatchService
             Params = parameters,
         };
         using var response = await this._client.Execute(request).ConfigureAwait(false);
-        return await response.Deserialize<List<Batch>>().ConfigureAwait(false);
+        var batches = await response.Deserialize<List<Batch>>().ConfigureAwait(false);
+        if (this._client.ResponseValidation)
+        {
+            foreach (var item in batches)
+            {
+                item.Validate();
+            }
+        }
+        return batches;
     }
 }
