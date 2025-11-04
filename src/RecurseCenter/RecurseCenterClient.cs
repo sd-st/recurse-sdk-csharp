@@ -13,43 +13,36 @@ namespace RecurseCenter;
 
 public sealed class RecurseCenterClient : IRecurseCenterClient
 {
-    public HttpClient HttpClient { get; init; } = new();
+    readonly ClientOptions _options = new();
 
-    Lazy<Uri> _baseUrl = new(() =>
-        new Uri(
-            Environment.GetEnvironmentVariable("RECURSE_CENTER_BASE_URL")
-                ?? "https://www.recurse.com/api/v1"
-        )
-    );
+    public HttpClient HttpClient
+    {
+        get { return this._options.HttpClient; }
+        init { this._options.HttpClient = value; }
+    }
+
     public Uri BaseUrl
     {
-        get { return _baseUrl.Value; }
-        init { _baseUrl = new(() => value); }
+        get { return this._options.BaseUrl; }
+        init { this._options.BaseUrl = value; }
     }
 
-    Lazy<string?> _apiKey = new(() => Environment.GetEnvironmentVariable("RECURSE_CENTER_API_KEY"));
     public string? APIKey
     {
-        get { return _apiKey.Value; }
-        init { _apiKey = new(() => value); }
+        get { return this._options.APIKey; }
+        init { this._options.APIKey = value; }
     }
 
-    Lazy<string?> _username = new(() =>
-        Environment.GetEnvironmentVariable("RECURSE_CENTER_USERNAME")
-    );
     public string? Username
     {
-        get { return _username.Value; }
-        init { _username = new(() => value); }
+        get { return this._options.Username; }
+        init { this._options.Username = value; }
     }
 
-    Lazy<string?> _password = new(() =>
-        Environment.GetEnvironmentVariable("RECURSE_CENTER_PASSWORD")
-    );
     public string? Password
     {
-        get { return _password.Value; }
-        init { _password = new(() => value); }
+        get { return this._options.Password; }
+        init { this._options.Password = value; }
     }
 
     readonly Lazy<IProfileService> _profiles;
