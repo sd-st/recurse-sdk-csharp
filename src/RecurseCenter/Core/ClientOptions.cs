@@ -19,6 +19,8 @@ public struct ClientOptions()
         set { _baseUrl = new(() => value); }
     }
 
+    public TimeSpan Timeout { get; set; } = TimeSpan.FromMinutes(1);
+
     /// <summary>
     /// OAuth 2.0 access token or personal access token
     /// </summary>

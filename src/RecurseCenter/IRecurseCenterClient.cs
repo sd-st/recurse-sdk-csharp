@@ -16,6 +16,8 @@ public interface IRecurseCenterClient
 
     Uri BaseUrl { get; init; }
 
+    TimeSpan Timeout { get; init; }
+
     /// <summary>
     /// OAuth 2.0 access token or personal access token
     /// </summary>
