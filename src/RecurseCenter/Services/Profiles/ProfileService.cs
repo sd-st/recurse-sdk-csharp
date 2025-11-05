@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Net.Http;
 using System.Threading.Tasks;
@@ -8,6 +9,11 @@ namespace RecurseCenter.Services.Profiles;
 
 public sealed class ProfileService : IProfileService
 {
+    public IProfileService WithOptions(Func<ClientOptions, ClientOptions> modifier)
+    {
+        return new ProfileService(this._client.WithOptions(modifier));
+    }
+
     readonly IRecurseCenterClient _client;
 
     public ProfileService(IRecurseCenterClient client)

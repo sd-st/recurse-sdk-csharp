@@ -35,6 +35,8 @@ public interface IRecurseCenterClient
     /// </summary>
     string? Password { get; init; }
 
+    IRecurseCenterClient WithOptions(Func<ClientOptions, ClientOptions> modifier);
+
     IProfileService Profiles { get; }
 
     ITokenService Tokens { get; }

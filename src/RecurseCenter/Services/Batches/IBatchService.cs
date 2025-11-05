@@ -1,11 +1,15 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using RecurseCenter.Core;
 using RecurseCenter.Models.Batches;
 
 namespace RecurseCenter.Services.Batches;
 
 public interface IBatchService
 {
+    IBatchService WithOptions(Func<ClientOptions, ClientOptions> modifier);
+
     /// <summary>
     /// Gets info about a specific batch
     /// </summary>

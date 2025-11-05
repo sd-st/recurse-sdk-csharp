@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Net.Http;
 using System.Threading.Tasks;
@@ -8,6 +9,11 @@ namespace RecurseCenter.Services.Locations;
 
 public sealed class LocationService : ILocationService
 {
+    public ILocationService WithOptions(Func<ClientOptions, ClientOptions> modifier)
+    {
+        return new LocationService(this._client.WithOptions(modifier));
+    }
+
     readonly IRecurseCenterClient _client;
 
     public LocationService(IRecurseCenterClient client)

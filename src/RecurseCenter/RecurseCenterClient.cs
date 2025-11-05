@@ -14,7 +14,7 @@ namespace RecurseCenter;
 
 public sealed class RecurseCenterClient : IRecurseCenterClient
 {
-    readonly ClientOptions _options = new();
+    readonly ClientOptions _options;
 
     public HttpClient HttpClient
     {
@@ -56,6 +56,11 @@ public sealed class RecurseCenterClient : IRecurseCenterClient
     {
         get { return this._options.Password; }
         init { this._options.Password = value; }
+    }
+
+    public IRecurseCenterClient WithOptions(Func<ClientOptions, ClientOptions> modifier)
+    {
+        return new RecurseCenterClient(modifier(this._options));
     }
 
     readonly Lazy<IProfileService> _profiles;
@@ -135,10 +140,18 @@ public sealed class RecurseCenterClient : IRecurseCenterClient
 
     public RecurseCenterClient()
     {
+        _options = new();
+
         _profiles = new(() => new ProfileService(this));
         _tokens = new(() => new TokenService(this));
         _batches = new(() => new BatchService(this));
         _locations = new(() => new LocationService(this));
         _hubVisits = new(() => new HubVisitService(this));
+    }
+
+    public RecurseCenterClient(ClientOptions options)
+        : this()
+    {
+        _options = options;
     }
 }

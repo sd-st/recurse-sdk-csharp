@@ -1,3 +1,4 @@
+using System;
 using System.Net.Http;
 using System.Threading.Tasks;
 using RecurseCenter.Core;
@@ -7,6 +8,11 @@ namespace RecurseCenter.Services.Tokens;
 
 public sealed class TokenService : ITokenService
 {
+    public ITokenService WithOptions(Func<ClientOptions, ClientOptions> modifier)
+    {
+        return new TokenService(this._client.WithOptions(modifier));
+    }
+
     readonly IRecurseCenterClient _client;
 
     public TokenService(IRecurseCenterClient client)

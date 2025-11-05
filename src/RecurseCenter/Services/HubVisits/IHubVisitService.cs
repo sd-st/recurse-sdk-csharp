@@ -1,11 +1,15 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using RecurseCenter.Core;
 using RecurseCenter.Models.HubVisits;
 
 namespace RecurseCenter.Services.HubVisits;
 
 public interface IHubVisitService
 {
+    IHubVisitService WithOptions(Func<ClientOptions, ClientOptions> modifier);
+
     /// <summary>
     /// Get a hub visit
     /// </summary>

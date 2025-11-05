@@ -1,11 +1,15 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using RecurseCenter.Core;
 using RecurseCenter.Models.Profiles;
 
 namespace RecurseCenter.Services.Profiles;
 
 public interface IProfileService
 {
+    IProfileService WithOptions(Func<ClientOptions, ClientOptions> modifier);
+
     /// <summary>
     /// Get a profile by person ID or email address
     /// </summary>
