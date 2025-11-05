@@ -35,7 +35,6 @@ See the [`examples`](examples) directory for complete and runnable examples.
 using System;
 using RecurseCenter;
 
-// Configured using the RECURSE_CENTER_API_KEY, RECURSE_CENTER_USERNAME, RECURSE_CENTER_PASSWORD and RECURSE_CENTER_BASE_URL environment variables
 RecurseCenterClient client = new();
 
 var page = await client.Profiles.List();
@@ -43,7 +42,7 @@ var page = await client.Profiles.List();
 Console.WriteLine(page);
 ```
 
-## Client Configuration
+## Client configuration
 
 Configure the client using environment variables:
 
@@ -79,15 +78,18 @@ To temporarily use a modified client configuration, while reusing the same conne
 
 ```csharp
 using System;
-using RecurseCenter;
 
-IRecurseCenterClient clientWithOptions = client.WithOptions(options =>
-    options with
-    {
-        BaseUrl = new("https://example.com"),
-        Timeout = TimeSpan.FromSeconds(42),
-    }
-);
+var page = await client
+    .WithOptions(options =>
+        options with
+        {
+            BaseUrl = new("https://example.com"),
+            Timeout = TimeSpan.FromSeconds(42),
+        }
+    )
+    .Profiles.List();
+
+Console.WriteLine(page);
 ```
 
 Using a [`with` expression](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/with-expression) makes it easy to construct the modified options.
@@ -126,6 +128,38 @@ false
 - `RecurseCenterInvalidDataException`: Failure to interpret successfully parsed data. For example, when accessing a property that's supposed to be required, but the API unexpectedly omitted it from the response.
 
 - `RecurseCenterException`: Base class for all exceptions.
+
+## Network options
+
+### Timeouts
+
+Requests time out after 1 minute by default.
+
+To set a custom timeout, configure the client using the `Timeout` option:
+
+```csharp
+using System;
+using RecurseCenter;
+
+RecurseCenterClient client = new() { Timeout = TimeSpan.FromSeconds(42) };
+```
+
+Or configure a single method call using [`WithOptions`](#modifying-configuration):
+
+```csharp
+using System;
+
+var page = await client
+    .WithOptions(options =>
+        options with
+        {
+            Timeout = TimeSpan.FromSeconds(42)
+        }
+    )
+    .Profiles.List();
+
+Console.WriteLine(page);
+```
 
 ## Semantic versioning
 
