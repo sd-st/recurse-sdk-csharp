@@ -1,3 +1,4 @@
+using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
@@ -16,14 +17,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("id", out JsonElement element))
+            if (!this._properties.TryGetValue("id", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<long?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["id"] = JsonSerializer.SerializeToElement(
+            this._properties["id"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -34,14 +35,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("before_rc_hl", out JsonElement element))
+            if (!this._properties.TryGetValue("before_rc_hl", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["before_rc_hl"] = JsonSerializer.SerializeToElement(
+            this._properties["before_rc_hl"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -52,14 +53,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("before_rc_match", out JsonElement element))
+            if (!this._properties.TryGetValue("before_rc_match", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<bool?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["before_rc_match"] = JsonSerializer.SerializeToElement(
+            this._properties["before_rc_match"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -70,14 +71,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("before_rc_rendered", out JsonElement element))
+            if (!this._properties.TryGetValue("before_rc_rendered", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["before_rc_rendered"] = JsonSerializer.SerializeToElement(
+            this._properties["before_rc_rendered"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -88,14 +89,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("before_rc_truncated", out JsonElement element))
+            if (!this._properties.TryGetValue("before_rc_truncated", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["before_rc_truncated"] = JsonSerializer.SerializeToElement(
+            this._properties["before_rc_truncated"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -106,14 +107,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("bio_hl", out JsonElement element))
+            if (!this._properties.TryGetValue("bio_hl", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["bio_hl"] = JsonSerializer.SerializeToElement(
+            this._properties["bio_hl"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -124,14 +125,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("bio_match", out JsonElement element))
+            if (!this._properties.TryGetValue("bio_match", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<bool?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["bio_match"] = JsonSerializer.SerializeToElement(
+            this._properties["bio_match"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -142,14 +143,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("bio_rendered", out JsonElement element))
+            if (!this._properties.TryGetValue("bio_rendered", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["bio_rendered"] = JsonSerializer.SerializeToElement(
+            this._properties["bio_rendered"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -160,14 +161,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("bio_truncated", out JsonElement element))
+            if (!this._properties.TryGetValue("bio_truncated", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["bio_truncated"] = JsonSerializer.SerializeToElement(
+            this._properties["bio_truncated"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -178,14 +179,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("company", out JsonElement element))
+            if (!this._properties.TryGetValue("company", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<Company?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["company"] = JsonSerializer.SerializeToElement(
+            this._properties["company"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -196,14 +197,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("current_location", out JsonElement element))
+            if (!this._properties.TryGetValue("current_location", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<Location?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["current_location"] = JsonSerializer.SerializeToElement(
+            this._properties["current_location"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -214,14 +215,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("during_rc_hl", out JsonElement element))
+            if (!this._properties.TryGetValue("during_rc_hl", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["during_rc_hl"] = JsonSerializer.SerializeToElement(
+            this._properties["during_rc_hl"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -232,14 +233,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("during_rc_match", out JsonElement element))
+            if (!this._properties.TryGetValue("during_rc_match", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<bool?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["during_rc_match"] = JsonSerializer.SerializeToElement(
+            this._properties["during_rc_match"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -250,14 +251,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("during_rc_rendered", out JsonElement element))
+            if (!this._properties.TryGetValue("during_rc_rendered", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["during_rc_rendered"] = JsonSerializer.SerializeToElement(
+            this._properties["during_rc_rendered"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -268,14 +269,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("during_rc_truncated", out JsonElement element))
+            if (!this._properties.TryGetValue("during_rc_truncated", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["during_rc_truncated"] = JsonSerializer.SerializeToElement(
+            this._properties["during_rc_truncated"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -286,14 +287,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("email", out JsonElement element))
+            if (!this._properties.TryGetValue("email", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["email"] = JsonSerializer.SerializeToElement(
+            this._properties["email"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -304,14 +305,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("email_hl", out JsonElement element))
+            if (!this._properties.TryGetValue("email_hl", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["email_hl"] = JsonSerializer.SerializeToElement(
+            this._properties["email_hl"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -322,14 +323,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("email_match", out JsonElement element))
+            if (!this._properties.TryGetValue("email_match", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<bool?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["email_match"] = JsonSerializer.SerializeToElement(
+            this._properties["email_match"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -340,14 +341,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("email_rendered", out JsonElement element))
+            if (!this._properties.TryGetValue("email_rendered", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["email_rendered"] = JsonSerializer.SerializeToElement(
+            this._properties["email_rendered"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -358,14 +359,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("email_truncated", out JsonElement element))
+            if (!this._properties.TryGetValue("email_truncated", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["email_truncated"] = JsonSerializer.SerializeToElement(
+            this._properties["email_truncated"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -376,14 +377,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("employer_info_hl", out JsonElement element))
+            if (!this._properties.TryGetValue("employer_info_hl", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["employer_info_hl"] = JsonSerializer.SerializeToElement(
+            this._properties["employer_info_hl"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -394,14 +395,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("employer_info_match", out JsonElement element))
+            if (!this._properties.TryGetValue("employer_info_match", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<bool?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["employer_info_match"] = JsonSerializer.SerializeToElement(
+            this._properties["employer_info_match"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -412,14 +413,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("employer_info_rendered", out JsonElement element))
+            if (!this._properties.TryGetValue("employer_info_rendered", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["employer_info_rendered"] = JsonSerializer.SerializeToElement(
+            this._properties["employer_info_rendered"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -430,14 +431,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("employer_info_truncated", out JsonElement element))
+            if (!this._properties.TryGetValue("employer_info_truncated", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["employer_info_truncated"] = JsonSerializer.SerializeToElement(
+            this._properties["employer_info_truncated"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -448,14 +449,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("employer_role", out JsonElement element))
+            if (!this._properties.TryGetValue("employer_role", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["employer_role"] = JsonSerializer.SerializeToElement(
+            this._properties["employer_role"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -466,14 +467,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("first_name", out JsonElement element))
+            if (!this._properties.TryGetValue("first_name", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["first_name"] = JsonSerializer.SerializeToElement(
+            this._properties["first_name"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -484,14 +485,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("github", out JsonElement element))
+            if (!this._properties.TryGetValue("github", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["github"] = JsonSerializer.SerializeToElement(
+            this._properties["github"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -502,14 +503,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("github_hl", out JsonElement element))
+            if (!this._properties.TryGetValue("github_hl", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["github_hl"] = JsonSerializer.SerializeToElement(
+            this._properties["github_hl"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -520,14 +521,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("github_match", out JsonElement element))
+            if (!this._properties.TryGetValue("github_match", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<bool?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["github_match"] = JsonSerializer.SerializeToElement(
+            this._properties["github_match"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -538,14 +539,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("github_rendered", out JsonElement element))
+            if (!this._properties.TryGetValue("github_rendered", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["github_rendered"] = JsonSerializer.SerializeToElement(
+            this._properties["github_rendered"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -556,14 +557,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("github_truncated", out JsonElement element))
+            if (!this._properties.TryGetValue("github_truncated", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["github_truncated"] = JsonSerializer.SerializeToElement(
+            this._properties["github_truncated"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -574,14 +575,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("image_path", out JsonElement element))
+            if (!this._properties.TryGetValue("image_path", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["image_path"] = JsonSerializer.SerializeToElement(
+            this._properties["image_path"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -592,14 +593,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("interests_hl", out JsonElement element))
+            if (!this._properties.TryGetValue("interests_hl", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["interests_hl"] = JsonSerializer.SerializeToElement(
+            this._properties["interests_hl"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -610,14 +611,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("interests_match", out JsonElement element))
+            if (!this._properties.TryGetValue("interests_match", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<bool?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["interests_match"] = JsonSerializer.SerializeToElement(
+            this._properties["interests_match"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -628,14 +629,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("interests_rendered", out JsonElement element))
+            if (!this._properties.TryGetValue("interests_rendered", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["interests_rendered"] = JsonSerializer.SerializeToElement(
+            this._properties["interests_rendered"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -646,14 +647,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("interests_truncated", out JsonElement element))
+            if (!this._properties.TryGetValue("interests_truncated", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["interests_truncated"] = JsonSerializer.SerializeToElement(
+            this._properties["interests_truncated"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -664,14 +665,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("joy_of_computing_username", out JsonElement element))
+            if (!this._properties.TryGetValue("joy_of_computing_username", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["joy_of_computing_username"] = JsonSerializer.SerializeToElement(
+            this._properties["joy_of_computing_username"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -682,14 +683,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("last_name", out JsonElement element))
+            if (!this._properties.TryGetValue("last_name", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["last_name"] = JsonSerializer.SerializeToElement(
+            this._properties["last_name"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -700,14 +701,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("name", out JsonElement element))
+            if (!this._properties.TryGetValue("name", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["name"] = JsonSerializer.SerializeToElement(
+            this._properties["name"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -721,14 +722,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("name_hl", out JsonElement element))
+            if (!this._properties.TryGetValue("name_hl", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["name_hl"] = JsonSerializer.SerializeToElement(
+            this._properties["name_hl"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -739,14 +740,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("phone_number", out JsonElement element))
+            if (!this._properties.TryGetValue("phone_number", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["phone_number"] = JsonSerializer.SerializeToElement(
+            this._properties["phone_number"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -757,14 +758,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("phone_number_hl", out JsonElement element))
+            if (!this._properties.TryGetValue("phone_number_hl", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["phone_number_hl"] = JsonSerializer.SerializeToElement(
+            this._properties["phone_number_hl"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -775,14 +776,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("phone_number_match", out JsonElement element))
+            if (!this._properties.TryGetValue("phone_number_match", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<bool?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["phone_number_match"] = JsonSerializer.SerializeToElement(
+            this._properties["phone_number_match"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -793,14 +794,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("phone_number_rendered", out JsonElement element))
+            if (!this._properties.TryGetValue("phone_number_rendered", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["phone_number_rendered"] = JsonSerializer.SerializeToElement(
+            this._properties["phone_number_rendered"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -811,14 +812,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("phone_number_truncated", out JsonElement element))
+            if (!this._properties.TryGetValue("phone_number_truncated", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["phone_number_truncated"] = JsonSerializer.SerializeToElement(
+            this._properties["phone_number_truncated"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -829,14 +830,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("pronouns", out JsonElement element))
+            if (!this._properties.TryGetValue("pronouns", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["pronouns"] = JsonSerializer.SerializeToElement(
+            this._properties["pronouns"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -850,14 +851,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("results_count", out JsonElement element))
+            if (!this._properties.TryGetValue("results_count", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<long?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["results_count"] = JsonSerializer.SerializeToElement(
+            this._properties["results_count"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -868,14 +869,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("slug", out JsonElement element))
+            if (!this._properties.TryGetValue("slug", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["slug"] = JsonSerializer.SerializeToElement(
+            this._properties["slug"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -886,14 +887,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("stints", out JsonElement element))
+            if (!this._properties.TryGetValue("stints", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<List<Stint>?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["stints"] = JsonSerializer.SerializeToElement(
+            this._properties["stints"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -904,14 +905,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("twitter", out JsonElement element))
+            if (!this._properties.TryGetValue("twitter", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["twitter"] = JsonSerializer.SerializeToElement(
+            this._properties["twitter"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -922,14 +923,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("unformatted_phone_number", out JsonElement element))
+            if (!this._properties.TryGetValue("unformatted_phone_number", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["unformatted_phone_number"] = JsonSerializer.SerializeToElement(
+            this._properties["unformatted_phone_number"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -940,14 +941,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("zoom_url", out JsonElement element))
+            if (!this._properties.TryGetValue("zoom_url", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["zoom_url"] = JsonSerializer.SerializeToElement(
+            this._properties["zoom_url"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -958,14 +959,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     {
         get
         {
-            if (!this.Properties.TryGetValue("zulip_id", out JsonElement element))
+            if (!this._properties.TryGetValue("zulip_id", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<long?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["zulip_id"] = JsonSerializer.SerializeToElement(
+            this._properties["zulip_id"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -1034,17 +1035,22 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
 
     public Profile() { }
 
+    public Profile(IReadOnlyDictionary<string, JsonElement> properties)
+    {
+        this._properties = [.. properties];
+    }
+
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    Profile(Dictionary<string, JsonElement> properties)
+    Profile(FrozenDictionary<string, JsonElement> properties)
     {
-        Properties = properties;
+        this._properties = [.. properties];
     }
 #pragma warning restore CS8618
 
-    public static Profile FromRawUnchecked(Dictionary<string, JsonElement> properties)
+    public static Profile FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> properties)
     {
-        return new(properties);
+        return new(FrozenDictionary.ToFrozenDictionary(properties));
     }
 }
 
@@ -1055,14 +1061,14 @@ public sealed record class Company : ModelBase, IFromRaw<Company>
     {
         get
         {
-            if (!this.Properties.TryGetValue("id", out JsonElement element))
+            if (!this._properties.TryGetValue("id", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<long?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["id"] = JsonSerializer.SerializeToElement(
+            this._properties["id"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -1073,14 +1079,14 @@ public sealed record class Company : ModelBase, IFromRaw<Company>
     {
         get
         {
-            if (!this.Properties.TryGetValue("name", out JsonElement element))
+            if (!this._properties.TryGetValue("name", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["name"] = JsonSerializer.SerializeToElement(
+            this._properties["name"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -1095,17 +1101,22 @@ public sealed record class Company : ModelBase, IFromRaw<Company>
 
     public Company() { }
 
+    public Company(IReadOnlyDictionary<string, JsonElement> properties)
+    {
+        this._properties = [.. properties];
+    }
+
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    Company(Dictionary<string, JsonElement> properties)
+    Company(FrozenDictionary<string, JsonElement> properties)
     {
-        Properties = properties;
+        this._properties = [.. properties];
     }
 #pragma warning restore CS8618
 
-    public static Company FromRawUnchecked(Dictionary<string, JsonElement> properties)
+    public static Company FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> properties)
     {
-        return new(properties);
+        return new(FrozenDictionary.ToFrozenDictionary(properties));
     }
 }
 
@@ -1116,14 +1127,14 @@ public sealed record class Stint : ModelBase, IFromRaw<Stint>
     {
         get
         {
-            if (!this.Properties.TryGetValue("id", out JsonElement element))
+            if (!this._properties.TryGetValue("id", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<long?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["id"] = JsonSerializer.SerializeToElement(
+            this._properties["id"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -1134,14 +1145,14 @@ public sealed record class Stint : ModelBase, IFromRaw<Stint>
     {
         get
         {
-            if (!this.Properties.TryGetValue("batch", out JsonElement element))
+            if (!this._properties.TryGetValue("batch", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<Batch?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["batch"] = JsonSerializer.SerializeToElement(
+            this._properties["batch"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -1152,7 +1163,7 @@ public sealed record class Stint : ModelBase, IFromRaw<Stint>
     {
         get
         {
-            if (!this.Properties.TryGetValue("end_date", out JsonElement element))
+            if (!this._properties.TryGetValue("end_date", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<System::DateOnly?>(
@@ -1160,9 +1171,9 @@ public sealed record class Stint : ModelBase, IFromRaw<Stint>
                 ModelBase.SerializerOptions
             );
         }
-        set
+        init
         {
-            this.Properties["end_date"] = JsonSerializer.SerializeToElement(
+            this._properties["end_date"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -1173,14 +1184,14 @@ public sealed record class Stint : ModelBase, IFromRaw<Stint>
     {
         get
         {
-            if (!this.Properties.TryGetValue("for_half_batch", out JsonElement element))
+            if (!this._properties.TryGetValue("for_half_batch", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<bool?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["for_half_batch"] = JsonSerializer.SerializeToElement(
+            this._properties["for_half_batch"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -1191,14 +1202,14 @@ public sealed record class Stint : ModelBase, IFromRaw<Stint>
     {
         get
         {
-            if (!this.Properties.TryGetValue("in_progress", out JsonElement element))
+            if (!this._properties.TryGetValue("in_progress", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<bool?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["in_progress"] = JsonSerializer.SerializeToElement(
+            this._properties["in_progress"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -1209,7 +1220,7 @@ public sealed record class Stint : ModelBase, IFromRaw<Stint>
     {
         get
         {
-            if (!this.Properties.TryGetValue("start_date", out JsonElement element))
+            if (!this._properties.TryGetValue("start_date", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<System::DateOnly?>(
@@ -1217,9 +1228,9 @@ public sealed record class Stint : ModelBase, IFromRaw<Stint>
                 ModelBase.SerializerOptions
             );
         }
-        set
+        init
         {
-            this.Properties["start_date"] = JsonSerializer.SerializeToElement(
+            this._properties["start_date"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -1230,14 +1241,14 @@ public sealed record class Stint : ModelBase, IFromRaw<Stint>
     {
         get
         {
-            if (!this.Properties.TryGetValue("title", out JsonElement element))
+            if (!this._properties.TryGetValue("title", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["title"] = JsonSerializer.SerializeToElement(
+            this._properties["title"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -1248,7 +1259,7 @@ public sealed record class Stint : ModelBase, IFromRaw<Stint>
     {
         get
         {
-            if (!this.Properties.TryGetValue("type", out JsonElement element))
+            if (!this._properties.TryGetValue("type", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<ApiEnum<
@@ -1256,9 +1267,9 @@ public sealed record class Stint : ModelBase, IFromRaw<Stint>
                 global::RecurseCenter.Models.Profiles.Type
             >?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["type"] = JsonSerializer.SerializeToElement(
+            this._properties["type"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -1279,17 +1290,22 @@ public sealed record class Stint : ModelBase, IFromRaw<Stint>
 
     public Stint() { }
 
+    public Stint(IReadOnlyDictionary<string, JsonElement> properties)
+    {
+        this._properties = [.. properties];
+    }
+
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    Stint(Dictionary<string, JsonElement> properties)
+    Stint(FrozenDictionary<string, JsonElement> properties)
     {
-        Properties = properties;
+        this._properties = [.. properties];
     }
 #pragma warning restore CS8618
 
-    public static Stint FromRawUnchecked(Dictionary<string, JsonElement> properties)
+    public static Stint FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> properties)
     {
-        return new(properties);
+        return new(FrozenDictionary.ToFrozenDictionary(properties));
     }
 }
 
@@ -1300,14 +1316,14 @@ public sealed record class Batch : ModelBase, IFromRaw<Batch>
     {
         get
         {
-            if (!this.Properties.TryGetValue("id", out JsonElement element))
+            if (!this._properties.TryGetValue("id", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<long?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["id"] = JsonSerializer.SerializeToElement(
+            this._properties["id"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -1318,14 +1334,14 @@ public sealed record class Batch : ModelBase, IFromRaw<Batch>
     {
         get
         {
-            if (!this.Properties.TryGetValue("alt_name", out JsonElement element))
+            if (!this._properties.TryGetValue("alt_name", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["alt_name"] = JsonSerializer.SerializeToElement(
+            this._properties["alt_name"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -1336,14 +1352,14 @@ public sealed record class Batch : ModelBase, IFromRaw<Batch>
     {
         get
         {
-            if (!this.Properties.TryGetValue("name", out JsonElement element))
+            if (!this._properties.TryGetValue("name", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["name"] = JsonSerializer.SerializeToElement(
+            this._properties["name"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -1354,14 +1370,14 @@ public sealed record class Batch : ModelBase, IFromRaw<Batch>
     {
         get
         {
-            if (!this.Properties.TryGetValue("short_name", out JsonElement element))
+            if (!this._properties.TryGetValue("short_name", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["short_name"] = JsonSerializer.SerializeToElement(
+            this._properties["short_name"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -1378,17 +1394,22 @@ public sealed record class Batch : ModelBase, IFromRaw<Batch>
 
     public Batch() { }
 
+    public Batch(IReadOnlyDictionary<string, JsonElement> properties)
+    {
+        this._properties = [.. properties];
+    }
+
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    Batch(Dictionary<string, JsonElement> properties)
+    Batch(FrozenDictionary<string, JsonElement> properties)
     {
-        Properties = properties;
+        this._properties = [.. properties];
     }
 #pragma warning restore CS8618
 
-    public static Batch FromRawUnchecked(Dictionary<string, JsonElement> properties)
+    public static Batch FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> properties)
     {
-        return new(properties);
+        return new(FrozenDictionary.ToFrozenDictionary(properties));
     }
 }
 

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
@@ -14,14 +15,14 @@ public sealed record class TokenCreateResponse : ModelBase, IFromRaw<TokenCreate
     {
         get
         {
-            if (!this.Properties.TryGetValue("id", out JsonElement element))
+            if (!this._properties.TryGetValue("id", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<long?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["id"] = JsonSerializer.SerializeToElement(
+            this._properties["id"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -32,14 +33,14 @@ public sealed record class TokenCreateResponse : ModelBase, IFromRaw<TokenCreate
     {
         get
         {
-            if (!this.Properties.TryGetValue("token", out JsonElement element))
+            if (!this._properties.TryGetValue("token", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["token"] = JsonSerializer.SerializeToElement(
+            this._properties["token"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -50,14 +51,14 @@ public sealed record class TokenCreateResponse : ModelBase, IFromRaw<TokenCreate
     {
         get
         {
-            if (!this.Properties.TryGetValue("description", out JsonElement element))
+            if (!this._properties.TryGetValue("description", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["description"] = JsonSerializer.SerializeToElement(
+            this._properties["description"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -68,14 +69,14 @@ public sealed record class TokenCreateResponse : ModelBase, IFromRaw<TokenCreate
     {
         get
         {
-            if (!this.Properties.TryGetValue("last_used_at", out JsonElement element))
+            if (!this._properties.TryGetValue("last_used_at", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<DateTime?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.Properties["last_used_at"] = JsonSerializer.SerializeToElement(
+            this._properties["last_used_at"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -92,16 +93,23 @@ public sealed record class TokenCreateResponse : ModelBase, IFromRaw<TokenCreate
 
     public TokenCreateResponse() { }
 
+    public TokenCreateResponse(IReadOnlyDictionary<string, JsonElement> properties)
+    {
+        this._properties = [.. properties];
+    }
+
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    TokenCreateResponse(Dictionary<string, JsonElement> properties)
+    TokenCreateResponse(FrozenDictionary<string, JsonElement> properties)
     {
-        Properties = properties;
+        this._properties = [.. properties];
     }
 #pragma warning restore CS8618
 
-    public static TokenCreateResponse FromRawUnchecked(Dictionary<string, JsonElement> properties)
+    public static TokenCreateResponse FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> properties
+    )
     {
-        return new(properties);
+        return new(FrozenDictionary.ToFrozenDictionary(properties));
     }
 }

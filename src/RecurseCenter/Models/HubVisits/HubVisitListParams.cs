@@ -1,4 +1,7 @@
 using System;
+using System.Collections.Frozen;
+using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Net.Http;
 using System.Text.Json;
 using RecurseCenter.Core;
@@ -17,14 +20,14 @@ public sealed record class HubVisitListParams : ParamsBase
     {
         get
         {
-            if (!this.QueryProperties.TryGetValue("date", out JsonElement element))
+            if (!this._queryProperties.TryGetValue("date", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<DateOnly?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.QueryProperties["date"] = JsonSerializer.SerializeToElement(
+            this._queryProperties["date"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -38,14 +41,14 @@ public sealed record class HubVisitListParams : ParamsBase
     {
         get
         {
-            if (!this.QueryProperties.TryGetValue("end_date", out JsonElement element))
+            if (!this._queryProperties.TryGetValue("end_date", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<DateOnly?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.QueryProperties["end_date"] = JsonSerializer.SerializeToElement(
+            this._queryProperties["end_date"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -59,14 +62,14 @@ public sealed record class HubVisitListParams : ParamsBase
     {
         get
         {
-            if (!this.QueryProperties.TryGetValue("page", out JsonElement element))
+            if (!this._queryProperties.TryGetValue("page", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<long?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.QueryProperties["page"] = JsonSerializer.SerializeToElement(
+            this._queryProperties["page"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -80,14 +83,14 @@ public sealed record class HubVisitListParams : ParamsBase
     {
         get
         {
-            if (!this.QueryProperties.TryGetValue("per_page", out JsonElement element))
+            if (!this._queryProperties.TryGetValue("per_page", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<long?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.QueryProperties["per_page"] = JsonSerializer.SerializeToElement(
+            this._queryProperties["per_page"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -101,14 +104,14 @@ public sealed record class HubVisitListParams : ParamsBase
     {
         get
         {
-            if (!this.QueryProperties.TryGetValue("person_id", out JsonElement element))
+            if (!this._queryProperties.TryGetValue("person_id", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<long?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.QueryProperties["person_id"] = JsonSerializer.SerializeToElement(
+            this._queryProperties["person_id"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -122,18 +125,52 @@ public sealed record class HubVisitListParams : ParamsBase
     {
         get
         {
-            if (!this.QueryProperties.TryGetValue("start_date", out JsonElement element))
+            if (!this._queryProperties.TryGetValue("start_date", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<DateOnly?>(element, ModelBase.SerializerOptions);
         }
-        set
+        init
         {
-            this.QueryProperties["start_date"] = JsonSerializer.SerializeToElement(
+            this._queryProperties["start_date"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
         }
+    }
+
+    public HubVisitListParams() { }
+
+    public HubVisitListParams(
+        IReadOnlyDictionary<string, JsonElement> headerProperties,
+        IReadOnlyDictionary<string, JsonElement> queryProperties
+    )
+    {
+        this._headerProperties = [.. headerProperties];
+        this._queryProperties = [.. queryProperties];
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    HubVisitListParams(
+        FrozenDictionary<string, JsonElement> headerProperties,
+        FrozenDictionary<string, JsonElement> queryProperties
+    )
+    {
+        this._headerProperties = [.. headerProperties];
+        this._queryProperties = [.. queryProperties];
+    }
+#pragma warning restore CS8618
+
+    public static HubVisitListParams FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> headerProperties,
+        IReadOnlyDictionary<string, JsonElement> queryProperties
+    )
+    {
+        return new(
+            FrozenDictionary.ToFrozenDictionary(headerProperties),
+            FrozenDictionary.ToFrozenDictionary(queryProperties)
+        );
     }
 
     public override Uri Url(IRecurseCenterClient client)
