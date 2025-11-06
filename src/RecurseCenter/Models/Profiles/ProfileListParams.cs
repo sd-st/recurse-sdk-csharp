@@ -1,8 +1,9 @@
-using System;
 using System.Net.Http;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using RecurseCenter.Core;
-using RecurseCenter.Models.Profiles.ProfileListParamsProperties;
+using RecurseCenter.Exceptions;
+using System = System;
 
 namespace RecurseCenter.Models.Profiles;
 
@@ -166,9 +167,9 @@ public sealed record class ProfileListParams : ParamsBase
         }
     }
 
-    public override Uri Url(IRecurseCenterClient client)
+    public override System::Uri Url(IRecurseCenterClient client)
     {
-        return new UriBuilder(client.BaseUrl.ToString().TrimEnd('/') + "/profiles")
+        return new System::UriBuilder(client.BaseUrl.ToString().TrimEnd('/') + "/profiles")
         {
             Query = this.QueryString(client),
         }.Uri;
@@ -184,5 +185,97 @@ public sealed record class ProfileListParams : ParamsBase
         {
             ParamsBase.AddHeaderElementToRequest(request, item.Key, item.Value);
         }
+    }
+}
+
+/// <summary>
+/// Filter to people who have a stint of a certain type
+/// </summary>
+[JsonConverter(typeof(RoleConverter))]
+public enum Role
+{
+    Recurser,
+    Resident,
+    Facilitator,
+    Faculty,
+}
+
+sealed class RoleConverter : JsonConverter<Role>
+{
+    public override Role Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "recurser" => Role.Recurser,
+            "resident" => Role.Resident,
+            "facilitator" => Role.Facilitator,
+            "faculty" => Role.Faculty,
+            _ => (Role)(-1),
+        };
+    }
+
+    public override void Write(Utf8JsonWriter writer, Role value, JsonSerializerOptions options)
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                Role.Recurser => "recurser",
+                Role.Resident => "resident",
+                Role.Facilitator => "facilitator",
+                Role.Faculty => "faculty",
+                _ => throw new RecurseCenterInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
+}
+
+/// <summary>
+/// Narrow the search space to a certain group of people
+/// </summary>
+[JsonConverter(typeof(ScopeConverter))]
+public enum Scope
+{
+    Current,
+    Overlap,
+}
+
+sealed class ScopeConverter : JsonConverter<Scope>
+{
+    public override Scope Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "current" => Scope.Current,
+            "overlap" => Scope.Overlap,
+            _ => (Scope)(-1),
+        };
+    }
+
+    public override void Write(Utf8JsonWriter writer, Scope value, JsonSerializerOptions options)
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                Scope.Current => "current",
+                Scope.Overlap => "overlap",
+                _ => throw new RecurseCenterInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
     }
 }

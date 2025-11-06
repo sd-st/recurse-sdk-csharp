@@ -3,8 +3,9 @@ using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using RecurseCenter.Core;
+using RecurseCenter.Exceptions;
 using RecurseCenter.Models.Locations;
-using RecurseCenter.Models.Profiles.ProfileProperties;
+using System = System;
 
 namespace RecurseCenter.Models.Profiles;
 
@@ -1044,5 +1045,396 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     public static Profile FromRawUnchecked(Dictionary<string, JsonElement> properties)
     {
         return new(properties);
+    }
+}
+
+[JsonConverter(typeof(ModelConverter<Company>))]
+public sealed record class Company : ModelBase, IFromRaw<Company>
+{
+    public long? ID
+    {
+        get
+        {
+            if (!this.Properties.TryGetValue("id", out JsonElement element))
+                return null;
+
+            return JsonSerializer.Deserialize<long?>(element, ModelBase.SerializerOptions);
+        }
+        set
+        {
+            this.Properties["id"] = JsonSerializer.SerializeToElement(
+                value,
+                ModelBase.SerializerOptions
+            );
+        }
+    }
+
+    public string? Name
+    {
+        get
+        {
+            if (!this.Properties.TryGetValue("name", out JsonElement element))
+                return null;
+
+            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
+        }
+        set
+        {
+            this.Properties["name"] = JsonSerializer.SerializeToElement(
+                value,
+                ModelBase.SerializerOptions
+            );
+        }
+    }
+
+    public override void Validate()
+    {
+        _ = this.ID;
+        _ = this.Name;
+    }
+
+    public Company() { }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    Company(Dictionary<string, JsonElement> properties)
+    {
+        Properties = properties;
+    }
+#pragma warning restore CS8618
+
+    public static Company FromRawUnchecked(Dictionary<string, JsonElement> properties)
+    {
+        return new(properties);
+    }
+}
+
+[JsonConverter(typeof(ModelConverter<Stint>))]
+public sealed record class Stint : ModelBase, IFromRaw<Stint>
+{
+    public long? ID
+    {
+        get
+        {
+            if (!this.Properties.TryGetValue("id", out JsonElement element))
+                return null;
+
+            return JsonSerializer.Deserialize<long?>(element, ModelBase.SerializerOptions);
+        }
+        set
+        {
+            this.Properties["id"] = JsonSerializer.SerializeToElement(
+                value,
+                ModelBase.SerializerOptions
+            );
+        }
+    }
+
+    public Batch? Batch
+    {
+        get
+        {
+            if (!this.Properties.TryGetValue("batch", out JsonElement element))
+                return null;
+
+            return JsonSerializer.Deserialize<Batch?>(element, ModelBase.SerializerOptions);
+        }
+        set
+        {
+            this.Properties["batch"] = JsonSerializer.SerializeToElement(
+                value,
+                ModelBase.SerializerOptions
+            );
+        }
+    }
+
+    public System::DateOnly? EndDate
+    {
+        get
+        {
+            if (!this.Properties.TryGetValue("end_date", out JsonElement element))
+                return null;
+
+            return JsonSerializer.Deserialize<System::DateOnly?>(
+                element,
+                ModelBase.SerializerOptions
+            );
+        }
+        set
+        {
+            this.Properties["end_date"] = JsonSerializer.SerializeToElement(
+                value,
+                ModelBase.SerializerOptions
+            );
+        }
+    }
+
+    public bool? ForHalfBatch
+    {
+        get
+        {
+            if (!this.Properties.TryGetValue("for_half_batch", out JsonElement element))
+                return null;
+
+            return JsonSerializer.Deserialize<bool?>(element, ModelBase.SerializerOptions);
+        }
+        set
+        {
+            this.Properties["for_half_batch"] = JsonSerializer.SerializeToElement(
+                value,
+                ModelBase.SerializerOptions
+            );
+        }
+    }
+
+    public bool? InProgress
+    {
+        get
+        {
+            if (!this.Properties.TryGetValue("in_progress", out JsonElement element))
+                return null;
+
+            return JsonSerializer.Deserialize<bool?>(element, ModelBase.SerializerOptions);
+        }
+        set
+        {
+            this.Properties["in_progress"] = JsonSerializer.SerializeToElement(
+                value,
+                ModelBase.SerializerOptions
+            );
+        }
+    }
+
+    public System::DateOnly? StartDate
+    {
+        get
+        {
+            if (!this.Properties.TryGetValue("start_date", out JsonElement element))
+                return null;
+
+            return JsonSerializer.Deserialize<System::DateOnly?>(
+                element,
+                ModelBase.SerializerOptions
+            );
+        }
+        set
+        {
+            this.Properties["start_date"] = JsonSerializer.SerializeToElement(
+                value,
+                ModelBase.SerializerOptions
+            );
+        }
+    }
+
+    public string? Title
+    {
+        get
+        {
+            if (!this.Properties.TryGetValue("title", out JsonElement element))
+                return null;
+
+            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
+        }
+        set
+        {
+            this.Properties["title"] = JsonSerializer.SerializeToElement(
+                value,
+                ModelBase.SerializerOptions
+            );
+        }
+    }
+
+    public ApiEnum<string, global::RecurseCenter.Models.Profiles.Type>? Type
+    {
+        get
+        {
+            if (!this.Properties.TryGetValue("type", out JsonElement element))
+                return null;
+
+            return JsonSerializer.Deserialize<ApiEnum<
+                string,
+                global::RecurseCenter.Models.Profiles.Type
+            >?>(element, ModelBase.SerializerOptions);
+        }
+        set
+        {
+            this.Properties["type"] = JsonSerializer.SerializeToElement(
+                value,
+                ModelBase.SerializerOptions
+            );
+        }
+    }
+
+    public override void Validate()
+    {
+        _ = this.ID;
+        this.Batch?.Validate();
+        _ = this.EndDate;
+        _ = this.ForHalfBatch;
+        _ = this.InProgress;
+        _ = this.StartDate;
+        _ = this.Title;
+        this.Type?.Validate();
+    }
+
+    public Stint() { }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    Stint(Dictionary<string, JsonElement> properties)
+    {
+        Properties = properties;
+    }
+#pragma warning restore CS8618
+
+    public static Stint FromRawUnchecked(Dictionary<string, JsonElement> properties)
+    {
+        return new(properties);
+    }
+}
+
+[JsonConverter(typeof(ModelConverter<Batch>))]
+public sealed record class Batch : ModelBase, IFromRaw<Batch>
+{
+    public long? ID
+    {
+        get
+        {
+            if (!this.Properties.TryGetValue("id", out JsonElement element))
+                return null;
+
+            return JsonSerializer.Deserialize<long?>(element, ModelBase.SerializerOptions);
+        }
+        set
+        {
+            this.Properties["id"] = JsonSerializer.SerializeToElement(
+                value,
+                ModelBase.SerializerOptions
+            );
+        }
+    }
+
+    public string? AltName
+    {
+        get
+        {
+            if (!this.Properties.TryGetValue("alt_name", out JsonElement element))
+                return null;
+
+            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
+        }
+        set
+        {
+            this.Properties["alt_name"] = JsonSerializer.SerializeToElement(
+                value,
+                ModelBase.SerializerOptions
+            );
+        }
+    }
+
+    public string? Name
+    {
+        get
+        {
+            if (!this.Properties.TryGetValue("name", out JsonElement element))
+                return null;
+
+            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
+        }
+        set
+        {
+            this.Properties["name"] = JsonSerializer.SerializeToElement(
+                value,
+                ModelBase.SerializerOptions
+            );
+        }
+    }
+
+    public string? ShortName
+    {
+        get
+        {
+            if (!this.Properties.TryGetValue("short_name", out JsonElement element))
+                return null;
+
+            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
+        }
+        set
+        {
+            this.Properties["short_name"] = JsonSerializer.SerializeToElement(
+                value,
+                ModelBase.SerializerOptions
+            );
+        }
+    }
+
+    public override void Validate()
+    {
+        _ = this.ID;
+        _ = this.AltName;
+        _ = this.Name;
+        _ = this.ShortName;
+    }
+
+    public Batch() { }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    Batch(Dictionary<string, JsonElement> properties)
+    {
+        Properties = properties;
+    }
+#pragma warning restore CS8618
+
+    public static Batch FromRawUnchecked(Dictionary<string, JsonElement> properties)
+    {
+        return new(properties);
+    }
+}
+
+[JsonConverter(typeof(TypeConverter))]
+public enum Type
+{
+    Employment,
+    Retreat,
+    Residency,
+}
+
+sealed class TypeConverter : JsonConverter<global::RecurseCenter.Models.Profiles.Type>
+{
+    public override global::RecurseCenter.Models.Profiles.Type Read(
+        ref Utf8JsonReader reader,
+        System::Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "employment" => global::RecurseCenter.Models.Profiles.Type.Employment,
+            "retreat" => global::RecurseCenter.Models.Profiles.Type.Retreat,
+            "residency" => global::RecurseCenter.Models.Profiles.Type.Residency,
+            _ => (global::RecurseCenter.Models.Profiles.Type)(-1),
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        global::RecurseCenter.Models.Profiles.Type value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                global::RecurseCenter.Models.Profiles.Type.Employment => "employment",
+                global::RecurseCenter.Models.Profiles.Type.Retreat => "retreat",
+                global::RecurseCenter.Models.Profiles.Type.Residency => "residency",
+                _ => throw new RecurseCenterInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
     }
 }

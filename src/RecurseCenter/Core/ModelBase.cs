@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Text.Json;
-using RecurseCenter.Models.Profiles.ProfileListParamsProperties;
-using RecurseCenter.Models.Profiles.ProfileProperties.StintProperties;
+using RecurseCenter.Models.Profiles;
 
 namespace RecurseCenter.Core;
 

@@ -1,6 +1,6 @@
-using System;
 using System.Net.Http;
 using RecurseCenter.Core;
+using System = System;
 
 namespace RecurseCenter.Models.Profiles;
 
@@ -9,9 +9,9 @@ namespace RecurseCenter.Models.Profiles;
 /// </summary>
 public sealed record class ProfileRetrieveCurrentParams : ParamsBase
 {
-    public override Uri Url(IRecurseCenterClient client)
+    public override System::Uri Url(IRecurseCenterClient client)
     {
-        return new UriBuilder(client.BaseUrl.ToString().TrimEnd('/') + "/profiles/me")
+        return new System::UriBuilder(client.BaseUrl.ToString().TrimEnd('/') + "/profiles/me")
         {
             Query = this.QueryString(client),
         }.Uri;
