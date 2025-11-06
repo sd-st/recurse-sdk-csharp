@@ -151,10 +151,7 @@ using System;
 
 var page = await client
     .WithOptions(options =>
-        options with
-        {
-            Timeout = TimeSpan.FromSeconds(42)
-        }
+        options with { Timeout = TimeSpan.FromSeconds(42) }
     )
     .Profiles.List();
 
@@ -193,10 +190,7 @@ using System;
 
 var profile = await client
     .WithOptions(options =>
-        options with
-        {
-            ResponseValidation = true
-        }
+        options with { ResponseValidation = true }
     )
     .Profiles.Retrieve(parameters);
 
