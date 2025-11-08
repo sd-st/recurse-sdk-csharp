@@ -23,6 +23,8 @@ public struct ClientOptions()
 
     public TimeSpan Timeout { get; set; } = TimeSpan.FromMinutes(1);
 
+    public int MaxRetries { get; set; } = 2;
+
     /// <summary>
     /// OAuth 2.0 access token or personal access token
     /// </summary>
