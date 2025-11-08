@@ -140,6 +140,10 @@ public record class Identifier
         };
     }
 
+    public static implicit operator Identifier(long value) => new(value);
+
+    public static implicit operator Identifier(string value) => new(value);
+
     public void Validate()
     {
         if (this.Value is UnknownVariant)
