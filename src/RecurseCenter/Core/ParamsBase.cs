@@ -25,7 +25,7 @@ public abstract record class ParamsBase
         get { return this._headerProperties.Freeze(); }
     }
 
-    public abstract Uri Url(IRecurseCenterClient client);
+    public abstract Uri Url(ClientOptions options);
 
     protected static void AddQueryElementToCollection(
         NameValueCollection collection,
@@ -131,7 +131,7 @@ public abstract record class ParamsBase
         }
     }
 
-    protected string QueryString(IRecurseCenterClient client)
+    protected string QueryString(ClientOptions options)
     {
         NameValueCollection collection = [];
         foreach (var item in this.QueryProperties)
@@ -157,23 +157,20 @@ public abstract record class ParamsBase
         return sb.ToString();
     }
 
-    internal abstract void AddHeadersToRequest(
-        HttpRequestMessage request,
-        IRecurseCenterClient client
-    );
+    internal abstract void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options);
 
     internal virtual StringContent? BodyContent()
     {
         return null;
     }
 
-    protected static void AddDefaultHeaders(HttpRequestMessage request, IRecurseCenterClient client)
+    protected static void AddDefaultHeaders(HttpRequestMessage request, ClientOptions options)
     {
-        if (client.APIKey != null)
+        if (options.APIKey != null)
         {
-            request.Headers.Add("Authorization", string.Format("Bearer {0}", client.APIKey));
+            request.Headers.Add("Authorization", string.Format("Bearer {0}", options.APIKey));
         }
-        else if (client.Username != null && client.Password != null)
+        else if (options.Username != null && options.Password != null)
         {
             request.Headers.Add(
                 "Authorization",
@@ -182,7 +179,7 @@ public abstract record class ParamsBase
                     Convert.ToBase64String(
                         Encoding
                             .GetEncoding("ISO-8859-1")
-                            .GetBytes(string.Format("{0}:{1}", client.Username, client.Password))
+                            .GetBytes(string.Format("{0}:{1}", options.Username, options.Password))
                     )
                 )
             );

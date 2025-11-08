@@ -116,14 +116,14 @@ public sealed record class HubVisitUpdateParams : ParamsBase
         );
     }
 
-    public override Uri Url(IRecurseCenterClient client)
+    public override Uri Url(ClientOptions options)
     {
         return new UriBuilder(
-            client.BaseUrl.ToString().TrimEnd('/')
+            options.BaseUrl.ToString().TrimEnd('/')
                 + string.Format("/hub_visits/{0}/{1}", this.PersonID, this.Date)
         )
         {
-            Query = this.QueryString(client),
+            Query = this.QueryString(options),
         }.Uri;
     }
 
@@ -136,12 +136,9 @@ public sealed record class HubVisitUpdateParams : ParamsBase
         );
     }
 
-    internal override void AddHeadersToRequest(
-        HttpRequestMessage request,
-        IRecurseCenterClient client
-    )
+    internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)
     {
-        ParamsBase.AddDefaultHeaders(request, client);
+        ParamsBase.AddDefaultHeaders(request, options);
         foreach (var item in this.HeaderProperties)
         {
             ParamsBase.AddHeaderElementToRequest(request, item.Key, item.Value);
