@@ -22,8 +22,8 @@ public sealed record class TokenCreateParams : ParamsBase
     }
 
     /// <summary>
-    /// A user-visible description for this personal access token. Should be the
-    /// name of your app.
+    /// A user-visible description for this personal access token. Should be the name
+    /// of your app.
     /// </summary>
     public required string Description
     {

@@ -20,8 +20,8 @@ public interface IProfileService
     );
 
     /// <summary>
-    /// Search and filter members of the RC community. This is the endpoint used
-    /// by the RC Directory.
+    /// Search and filter members of the RC community. This is the endpoint used by
+    /// the RC Directory.
     /// </summary>
     Task<List<Profiles::Profile>> List(
         Profiles::ProfileListParams? parameters = null,
