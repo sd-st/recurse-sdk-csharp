@@ -38,6 +38,11 @@ public sealed record class HubVisitUpdateParams : ParamsBase
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._bodyProperties["app_data"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -59,6 +64,11 @@ public sealed record class HubVisitUpdateParams : ParamsBase
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._bodyProperties["notes"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions

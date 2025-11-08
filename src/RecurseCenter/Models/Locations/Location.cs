@@ -21,6 +21,11 @@ public sealed record class Location : ModelBase, IFromRaw<Location>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["id"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -39,6 +44,11 @@ public sealed record class Location : ModelBase, IFromRaw<Location>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["ascii_name"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -57,6 +67,11 @@ public sealed record class Location : ModelBase, IFromRaw<Location>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["name"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -93,6 +108,11 @@ public sealed record class Location : ModelBase, IFromRaw<Location>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["type"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions

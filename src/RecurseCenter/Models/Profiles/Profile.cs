@@ -24,6 +24,11 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["id"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -42,6 +47,11 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["before_rc_hl"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -78,6 +88,11 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["before_rc_rendered"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -96,6 +111,11 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["before_rc_truncated"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -114,6 +134,11 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["bio_hl"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -150,6 +175,11 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["bio_rendered"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -168,6 +198,11 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["bio_truncated"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -186,6 +221,11 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["company"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -204,6 +244,11 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["current_location"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -222,6 +267,11 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["during_rc_hl"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -258,6 +308,11 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["during_rc_rendered"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -276,6 +331,11 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["during_rc_truncated"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -294,6 +354,11 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["email"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -312,6 +377,11 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["email_hl"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -348,6 +418,11 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["email_rendered"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -366,6 +441,11 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["email_truncated"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -384,6 +464,11 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["employer_info_hl"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -420,6 +505,11 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["employer_info_rendered"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -438,6 +528,11 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["employer_info_truncated"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -474,6 +569,11 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["first_name"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -510,6 +610,11 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["github_hl"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -546,6 +651,11 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["github_rendered"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -564,6 +674,11 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["github_truncated"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -582,6 +697,11 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["image_path"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -600,6 +720,11 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["interests_hl"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -636,6 +761,11 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["interests_rendered"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -654,6 +784,11 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["interests_truncated"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -690,6 +825,11 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["last_name"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -708,6 +848,11 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["name"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -729,6 +874,11 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["name_hl"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -765,6 +915,11 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["phone_number_hl"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -801,6 +956,11 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["phone_number_rendered"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -819,6 +979,11 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["phone_number_truncated"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -858,6 +1023,11 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["results_count"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -876,6 +1046,11 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["slug"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -894,6 +1069,11 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["stints"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -1068,6 +1248,11 @@ public sealed record class Company : ModelBase, IFromRaw<Company>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["id"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -1086,6 +1271,11 @@ public sealed record class Company : ModelBase, IFromRaw<Company>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["name"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -1134,6 +1324,11 @@ public sealed record class Stint : ModelBase, IFromRaw<Stint>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["id"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -1152,6 +1347,11 @@ public sealed record class Stint : ModelBase, IFromRaw<Stint>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["batch"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -1191,6 +1391,11 @@ public sealed record class Stint : ModelBase, IFromRaw<Stint>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["for_half_batch"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -1209,6 +1414,11 @@ public sealed record class Stint : ModelBase, IFromRaw<Stint>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["in_progress"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -1230,6 +1440,11 @@ public sealed record class Stint : ModelBase, IFromRaw<Stint>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["start_date"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -1269,6 +1484,11 @@ public sealed record class Stint : ModelBase, IFromRaw<Stint>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["type"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -1323,6 +1543,11 @@ public sealed record class Batch : ModelBase, IFromRaw<Batch>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["id"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -1341,6 +1566,11 @@ public sealed record class Batch : ModelBase, IFromRaw<Batch>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["alt_name"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -1359,6 +1589,11 @@ public sealed record class Batch : ModelBase, IFromRaw<Batch>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["name"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -1377,6 +1612,11 @@ public sealed record class Batch : ModelBase, IFromRaw<Batch>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["short_name"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions

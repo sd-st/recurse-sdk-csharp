@@ -22,6 +22,11 @@ public sealed record class HubVisit : ModelBase, IFromRaw<HubVisit>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["app_data"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -40,6 +45,11 @@ public sealed record class HubVisit : ModelBase, IFromRaw<HubVisit>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["created_at"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -76,6 +86,11 @@ public sealed record class HubVisit : ModelBase, IFromRaw<HubVisit>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["date"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -94,6 +109,11 @@ public sealed record class HubVisit : ModelBase, IFromRaw<HubVisit>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["notes"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -112,6 +132,11 @@ public sealed record class HubVisit : ModelBase, IFromRaw<HubVisit>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["person"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -130,6 +155,11 @@ public sealed record class HubVisit : ModelBase, IFromRaw<HubVisit>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["updated_at"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -202,6 +232,11 @@ public sealed record class Person : ModelBase, IFromRaw<Person>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["id"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -220,6 +255,11 @@ public sealed record class Person : ModelBase, IFromRaw<Person>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["name"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions

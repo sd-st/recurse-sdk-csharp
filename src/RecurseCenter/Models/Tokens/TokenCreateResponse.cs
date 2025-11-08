@@ -22,6 +22,11 @@ public sealed record class TokenCreateResponse : ModelBase, IFromRaw<TokenCreate
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["id"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -40,6 +45,11 @@ public sealed record class TokenCreateResponse : ModelBase, IFromRaw<TokenCreate
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["token"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -58,6 +68,11 @@ public sealed record class TokenCreateResponse : ModelBase, IFromRaw<TokenCreate
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["description"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions

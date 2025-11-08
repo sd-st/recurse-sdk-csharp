@@ -22,6 +22,11 @@ public sealed record class Batch : ModelBase, IFromRaw<Batch>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["id"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -40,6 +45,11 @@ public sealed record class Batch : ModelBase, IFromRaw<Batch>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["end_date"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -58,6 +68,11 @@ public sealed record class Batch : ModelBase, IFromRaw<Batch>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["name"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
@@ -76,6 +91,11 @@ public sealed record class Batch : ModelBase, IFromRaw<Batch>
         }
         init
         {
+            if (value == null)
+            {
+                return;
+            }
+
             this._properties["start_date"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
