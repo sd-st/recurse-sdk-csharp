@@ -1,5 +1,6 @@
 using System;
 using System.Net.Http;
+using System.Threading;
 using System.Threading.Tasks;
 using RecurseCenter.Core;
 using RecurseCenter.Models.Tokens;
@@ -20,15 +21,22 @@ public sealed class TokenService : ITokenService
         _client = client;
     }
 
-    public async Task<TokenCreateResponse> Create(TokenCreateParams parameters)
+    public async Task<TokenCreateResponse> Create(
+        TokenCreateParams parameters,
+        CancellationToken cancellationToken = default
+    )
     {
         HttpRequest<TokenCreateParams> request = new()
         {
             Method = HttpMethod.Post,
             Params = parameters,
         };
-        using var response = await this._client.Execute(request).ConfigureAwait(false);
-        var token = await response.Deserialize<TokenCreateResponse>().ConfigureAwait(false);
+        using var response = await this
+            ._client.Execute(request, cancellationToken)
+            .ConfigureAwait(false);
+        var token = await response
+            .Deserialize<TokenCreateResponse>(cancellationToken)
+            .ConfigureAwait(false);
         if (this._client.ResponseValidation)
         {
             token.Validate();

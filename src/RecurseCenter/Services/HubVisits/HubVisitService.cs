@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
+using System.Threading;
 using System.Threading.Tasks;
 using RecurseCenter.Core;
 using RecurseCenter.Models.HubVisits;
@@ -21,15 +22,22 @@ public sealed class HubVisitService : IHubVisitService
         _client = client;
     }
 
-    public async Task<HubVisit> Retrieve(HubVisitRetrieveParams parameters)
+    public async Task<HubVisit> Retrieve(
+        HubVisitRetrieveParams parameters,
+        CancellationToken cancellationToken = default
+    )
     {
         HttpRequest<HubVisitRetrieveParams> request = new()
         {
             Method = HttpMethod.Get,
             Params = parameters,
         };
-        using var response = await this._client.Execute(request).ConfigureAwait(false);
-        var hubVisit = await response.Deserialize<HubVisit>().ConfigureAwait(false);
+        using var response = await this
+            ._client.Execute(request, cancellationToken)
+            .ConfigureAwait(false);
+        var hubVisit = await response
+            .Deserialize<HubVisit>(cancellationToken)
+            .ConfigureAwait(false);
         if (this._client.ResponseValidation)
         {
             hubVisit.Validate();
@@ -37,15 +45,22 @@ public sealed class HubVisitService : IHubVisitService
         return hubVisit;
     }
 
-    public async Task<HubVisit> Update(HubVisitUpdateParams parameters)
+    public async Task<HubVisit> Update(
+        HubVisitUpdateParams parameters,
+        CancellationToken cancellationToken = default
+    )
     {
         HttpRequest<HubVisitUpdateParams> request = new()
         {
             Method = HttpMethod.Patch,
             Params = parameters,
         };
-        using var response = await this._client.Execute(request).ConfigureAwait(false);
-        var hubVisit = await response.Deserialize<HubVisit>().ConfigureAwait(false);
+        using var response = await this
+            ._client.Execute(request, cancellationToken)
+            .ConfigureAwait(false);
+        var hubVisit = await response
+            .Deserialize<HubVisit>(cancellationToken)
+            .ConfigureAwait(false);
         if (this._client.ResponseValidation)
         {
             hubVisit.Validate();
@@ -53,7 +68,10 @@ public sealed class HubVisitService : IHubVisitService
         return hubVisit;
     }
 
-    public async Task<List<HubVisit>> List(HubVisitListParams? parameters = null)
+    public async Task<List<HubVisit>> List(
+        HubVisitListParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
     {
         parameters ??= new();
 
@@ -62,8 +80,12 @@ public sealed class HubVisitService : IHubVisitService
             Method = HttpMethod.Get,
             Params = parameters,
         };
-        using var response = await this._client.Execute(request).ConfigureAwait(false);
-        var page = await response.Deserialize<List<HubVisit>>().ConfigureAwait(false);
+        using var response = await this
+            ._client.Execute(request, cancellationToken)
+            .ConfigureAwait(false);
+        var page = await response
+            .Deserialize<List<HubVisit>>(cancellationToken)
+            .ConfigureAwait(false);
         if (this._client.ResponseValidation)
         {
             foreach (var item in page)
@@ -74,25 +96,37 @@ public sealed class HubVisitService : IHubVisitService
         return page;
     }
 
-    public async Task Delete(HubVisitDeleteParams parameters)
+    public async Task Delete(
+        HubVisitDeleteParams parameters,
+        CancellationToken cancellationToken = default
+    )
     {
         HttpRequest<HubVisitDeleteParams> request = new()
         {
             Method = HttpMethod.Delete,
             Params = parameters,
         };
-        using var response = await this._client.Execute(request).ConfigureAwait(false);
+        using var response = await this
+            ._client.Execute(request, cancellationToken)
+            .ConfigureAwait(false);
     }
 
-    public async Task<HubVisit> UpdateNotes(HubVisitUpdateNotesParams parameters)
+    public async Task<HubVisit> UpdateNotes(
+        HubVisitUpdateNotesParams parameters,
+        CancellationToken cancellationToken = default
+    )
     {
         HttpRequest<HubVisitUpdateNotesParams> request = new()
         {
             Method = HttpMethod.Patch,
             Params = parameters,
         };
-        using var response = await this._client.Execute(request).ConfigureAwait(false);
-        var hubVisit = await response.Deserialize<HubVisit>().ConfigureAwait(false);
+        using var response = await this
+            ._client.Execute(request, cancellationToken)
+            .ConfigureAwait(false);
+        var hubVisit = await response
+            .Deserialize<HubVisit>(cancellationToken)
+            .ConfigureAwait(false);
         if (this._client.ResponseValidation)
         {
             hubVisit.Validate();

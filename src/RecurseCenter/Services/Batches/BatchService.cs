@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
+using System.Threading;
 using System.Threading.Tasks;
 using RecurseCenter.Core;
 using RecurseCenter.Models.Batches;
@@ -21,15 +22,20 @@ public sealed class BatchService : IBatchService
         _client = client;
     }
 
-    public async Task<Batch> Retrieve(BatchRetrieveParams parameters)
+    public async Task<Batch> Retrieve(
+        BatchRetrieveParams parameters,
+        CancellationToken cancellationToken = default
+    )
     {
         HttpRequest<BatchRetrieveParams> request = new()
         {
             Method = HttpMethod.Get,
             Params = parameters,
         };
-        using var response = await this._client.Execute(request).ConfigureAwait(false);
-        var batch = await response.Deserialize<Batch>().ConfigureAwait(false);
+        using var response = await this
+            ._client.Execute(request, cancellationToken)
+            .ConfigureAwait(false);
+        var batch = await response.Deserialize<Batch>(cancellationToken).ConfigureAwait(false);
         if (this._client.ResponseValidation)
         {
             batch.Validate();
@@ -37,7 +43,10 @@ public sealed class BatchService : IBatchService
         return batch;
     }
 
-    public async Task<List<Batch>> List(BatchListParams? parameters = null)
+    public async Task<List<Batch>> List(
+        BatchListParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
     {
         parameters ??= new();
 
@@ -46,8 +55,12 @@ public sealed class BatchService : IBatchService
             Method = HttpMethod.Get,
             Params = parameters,
         };
-        using var response = await this._client.Execute(request).ConfigureAwait(false);
-        var batches = await response.Deserialize<List<Batch>>().ConfigureAwait(false);
+        using var response = await this
+            ._client.Execute(request, cancellationToken)
+            .ConfigureAwait(false);
+        var batches = await response
+            .Deserialize<List<Batch>>(cancellationToken)
+            .ConfigureAwait(false);
         if (this._client.ResponseValidation)
         {
             foreach (var item in batches)

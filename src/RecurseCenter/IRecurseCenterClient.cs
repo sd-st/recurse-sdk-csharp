@@ -1,5 +1,6 @@
 using System;
 using System.Net.Http;
+using System.Threading;
 using System.Threading.Tasks;
 using RecurseCenter.Core;
 using RecurseCenter.Services.Batches;
@@ -47,6 +48,9 @@ public interface IRecurseCenterClient
 
     IHubVisitService HubVisits { get; }
 
-    Task<HttpResponse> Execute<T>(HttpRequest<T> request)
+    Task<HttpResponse> Execute<T>(
+        HttpRequest<T> request,
+        CancellationToken cancellationToken = default
+    )
         where T : ParamsBase;
 }

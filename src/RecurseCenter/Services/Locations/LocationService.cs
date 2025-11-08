@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
+using System.Threading;
 using System.Threading.Tasks;
 using RecurseCenter.Core;
 using RecurseCenter.Models.Locations;
@@ -21,7 +22,10 @@ public sealed class LocationService : ILocationService
         _client = client;
     }
 
-    public async Task<List<Location>> List(LocationListParams? parameters = null)
+    public async Task<List<Location>> List(
+        LocationListParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
     {
         parameters ??= new();
 
@@ -30,8 +34,12 @@ public sealed class LocationService : ILocationService
             Method = HttpMethod.Get,
             Params = parameters,
         };
-        using var response = await this._client.Execute(request).ConfigureAwait(false);
-        var locations = await response.Deserialize<List<Location>>().ConfigureAwait(false);
+        using var response = await this
+            ._client.Execute(request, cancellationToken)
+            .ConfigureAwait(false);
+        var locations = await response
+            .Deserialize<List<Location>>(cancellationToken)
+            .ConfigureAwait(false);
         if (this._client.ResponseValidation)
         {
             foreach (var item in locations)

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Threading;
 using System.Threading.Tasks;
 using RecurseCenter.Core;
 using RecurseCenter.Models.Batches;
@@ -13,11 +14,17 @@ public interface IBatchService
     /// <summary>
     /// Gets info about a specific batch
     /// </summary>
-    Task<Batch> Retrieve(BatchRetrieveParams parameters);
+    Task<Batch> Retrieve(
+        BatchRetrieveParams parameters,
+        CancellationToken cancellationToken = default
+    );
 
     /// <summary>
     /// Returns an array of all batches up to and including the current batch, with
     /// the most recent batch first. Future batches are not included.
     /// </summary>
-    Task<List<Batch>> List(BatchListParams? parameters = null);
+    Task<List<Batch>> List(
+        BatchListParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
 }

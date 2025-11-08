@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Threading;
 using System.Threading.Tasks;
 using RecurseCenter.Core;
 using RecurseCenter.Models.Locations;
@@ -13,5 +14,8 @@ public interface ILocationService
     /// <summary>
     /// Search locations
     /// </summary>
-    Task<List<Location>> List(LocationListParams? parameters = null);
+    Task<List<Location>> List(
+        LocationListParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
 }

@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 using System.Threading.Tasks;
 using RecurseCenter.Core;
 using RecurseCenter.Models.Tokens;
@@ -12,5 +13,8 @@ public interface ITokenService
     /// <summary>
     /// Create a personal access token using basic authentication
     /// </summary>
-    Task<TokenCreateResponse> Create(TokenCreateParams parameters);
+    Task<TokenCreateResponse> Create(
+        TokenCreateParams parameters,
+        CancellationToken cancellationToken = default
+    );
 }

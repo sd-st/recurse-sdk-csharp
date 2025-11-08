@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Threading;
 using System.Threading.Tasks;
 using RecurseCenter.Core;
 using RecurseCenter.Models.HubVisits;
@@ -13,25 +14,37 @@ public interface IHubVisitService
     /// <summary>
     /// Get a hub visit
     /// </summary>
-    Task<HubVisit> Retrieve(HubVisitRetrieveParams parameters);
+    Task<HubVisit> Retrieve(
+        HubVisitRetrieveParams parameters,
+        CancellationToken cancellationToken = default
+    );
 
     /// <summary>
     /// Creates or updates a visit on this date. Notes are appended, app data is merged.
     /// </summary>
-    Task<HubVisit> Update(HubVisitUpdateParams parameters);
+    Task<HubVisit> Update(
+        HubVisitUpdateParams parameters,
+        CancellationToken cancellationToken = default
+    );
 
     /// <summary>
     /// Show all visits. Ordered by date ascending.
     /// </summary>
-    Task<List<HubVisit>> List(HubVisitListParams? parameters = null);
+    Task<List<HubVisit>> List(
+        HubVisitListParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
 
     /// <summary>
     /// Deletes the visit for the given person and date. Noop if the visit doesn't exist.
     /// </summary>
-    Task Delete(HubVisitDeleteParams parameters);
+    Task Delete(HubVisitDeleteParams parameters, CancellationToken cancellationToken = default);
 
     /// <summary>
     /// Replace existing notes. To remove notes, update with an empty string.
     /// </summary>
-    Task<HubVisit> UpdateNotes(HubVisitUpdateNotesParams parameters);
+    Task<HubVisit> UpdateNotes(
+        HubVisitUpdateNotesParams parameters,
+        CancellationToken cancellationToken = default
+    );
 }
