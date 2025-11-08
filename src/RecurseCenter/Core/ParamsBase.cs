@@ -208,6 +208,7 @@ public abstract record class ParamsBase
                 )
             );
         }
+        request.Headers.Add("X-Stainless-Timeout", options.Timeout.TotalSeconds.ToString());
     }
 
     static string GetUserAgent() => $"{typeof(RecurseCenterClient).Name}/C# {GetPackageVersion()}";
