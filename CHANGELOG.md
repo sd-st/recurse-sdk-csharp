@@ -1,5 +1,72 @@
 # Changelog
 
+## 0.2.0 (2025-11-11)
+
+Full Changelog: [v0.1.0...v0.2.0](https://github.com/recursecenter/recurse-sdk-csharp/compare/v0.1.0...v0.2.0)
+
+### ⚠ BREAKING CHANGES
+
+* **client:** interpret null as omitted in some properties
+* **client:** make models immutable
+
+### Features
+
+* **client:** add cancellation token support ([7983e40](https://github.com/recursecenter/recurse-sdk-csharp/commit/7983e40c65925f7d25f7587659fc729f8cfbc962))
+* **client:** add response validation option ([731e271](https://github.com/recursecenter/recurse-sdk-csharp/commit/731e271f6b89160779a96c55a2752d8c1659109d))
+* **client:** add retries support ([71bef43](https://github.com/recursecenter/recurse-sdk-csharp/commit/71bef4330ee152fba0f7738b0f527708bdf720b1))
+* **client:** add some implicit operators ([79db15b](https://github.com/recursecenter/recurse-sdk-csharp/commit/79db15bd4d2e4e0228535b7a88a45628473fc611))
+* **client:** add support for option modification ([58dbe6b](https://github.com/recursecenter/recurse-sdk-csharp/commit/58dbe6bdeb0029e51efb2c8de386cc3208035371))
+* **client:** make models immutable ([059e562](https://github.com/recursecenter/recurse-sdk-csharp/commit/059e56243558720818a2856bfd70182bd4e546c3))
+* **client:** refactor exceptions ([91e6e12](https://github.com/recursecenter/recurse-sdk-csharp/commit/91e6e122f038c5dcf363bbb4f094cfb119a9c475))
+* **client:** refactor unions ([6b892d4](https://github.com/recursecenter/recurse-sdk-csharp/commit/6b892d470f68df7b36784bff893ac07d74216d32))
+* **client:** send `User-Agent` header ([1003e6b](https://github.com/recursecenter/recurse-sdk-csharp/commit/1003e6b172daf4a3fc5d219790ae16e9967aac8c))
+* **client:** send `X-Stainless-Arch` header ([8d40c56](https://github.com/recursecenter/recurse-sdk-csharp/commit/8d40c5685f9aac88419db831a170ab2cc9b3c278))
+* **client:** send `X-Stainless-Lang` and `X-Stainless-OS` headers ([32c3f14](https://github.com/recursecenter/recurse-sdk-csharp/commit/32c3f149e06b75a8bef14ffe333c9d81c63764cd))
+* **client:** send `X-Stainless-Package-Version` headers ([8b5abcd](https://github.com/recursecenter/recurse-sdk-csharp/commit/8b5abcde20cf76dff8a6037ef7315339240a3f6c))
+* **client:** send `X-Stainless-Runtime` and `X-Stainless-Runtime-Version` ([d1d5ec1](https://github.com/recursecenter/recurse-sdk-csharp/commit/d1d5ec1e3bd950714a50598618d24b822b1e08e7))
+* **client:** send `X-Stainless-Timeout` header ([dc6fee2](https://github.com/recursecenter/recurse-sdk-csharp/commit/dc6fee2535f2ce8a06c5b19b10ced01e5b13e1e8))
+* **client:** support request timeout ([b270d47](https://github.com/recursecenter/recurse-sdk-csharp/commit/b270d4767f700726f03e6bb77fb828b37d525c87))
+* **internal:** add dev container ([515c958](https://github.com/recursecenter/recurse-sdk-csharp/commit/515c95871a98027776c939c0d19c8301e12f8c18))
+
+
+### Bug Fixes
+
+* **client:** handle multiple auth options gracefully ([18b6e52](https://github.com/recursecenter/recurse-sdk-csharp/commit/18b6e529ddad2bf22192a7a377207b6e786b348c))
+* **client:** interpret null as omitted in some properties ([8d84aac](https://github.com/recursecenter/recurse-sdk-csharp/commit/8d84aacf2e6928862407ca804bee281b6b93e39f))
+* **internal:** minor bug fixes on model instantiation and union validation ([a7fe2b9](https://github.com/recursecenter/recurse-sdk-csharp/commit/a7fe2b9fd611b5bc7ad57bc38f42118359adf95d))
+* **internal:** remove example csproj ([77eb4f2](https://github.com/recursecenter/recurse-sdk-csharp/commit/77eb4f2c6cf70b716fc3fb8443f92ab43b1a8c16))
+
+
+### Performance Improvements
+
+* **client:** optimize header creation ([6f1050e](https://github.com/recursecenter/recurse-sdk-csharp/commit/6f1050e869a7d0ad72f8a808c04a4c170453fa83))
+
+
+### Chores
+
+* **client:** simplify field validations ([731e271](https://github.com/recursecenter/recurse-sdk-csharp/commit/731e271f6b89160779a96c55a2752d8c1659109d))
+* **internal:** add prism log file to gitignore ([343f2f2](https://github.com/recursecenter/recurse-sdk-csharp/commit/343f2f24de3bfcfe6fd00eb1202e383a07651556))
+* **internal:** codegen related update ([94d314f](https://github.com/recursecenter/recurse-sdk-csharp/commit/94d314f3b41d1236d2792f7dc44b5ae9b0386c76))
+* **internal:** codegen related update ([e9ac8a5](https://github.com/recursecenter/recurse-sdk-csharp/commit/e9ac8a51b64926a5370bc24ced613bffbff6ea59))
+* **internal:** extract `ClientOptions` struct ([666ead0](https://github.com/recursecenter/recurse-sdk-csharp/commit/666ead09908053e3f2b9a1eb46248239aca865a8))
+* **internal:** improve devcontainer ([7202cbd](https://github.com/recursecenter/recurse-sdk-csharp/commit/7202cbd0ae45d3237965444a1609fa8c55c48407))
+* **internal:** minor improvements to csproj and gitignore ([9d6a35a](https://github.com/recursecenter/recurse-sdk-csharp/commit/9d6a35a981a6a69d2cc093ba28220ee9c20c8ca5))
+
+
+### Documentation
+
+* **client:** document `WithOptions` ([8bf8bb3](https://github.com/recursecenter/recurse-sdk-csharp/commit/8bf8bb33e0e10de68282b9caa93f47f1f5bfd173))
+* **client:** document max retries ([bd9f35a](https://github.com/recursecenter/recurse-sdk-csharp/commit/bd9f35a0c37a83a3416cc17e648b6af114c2d217))
+* **client:** document response validation ([41d652b](https://github.com/recursecenter/recurse-sdk-csharp/commit/41d652b992bc75af1ee7aa2ea80aa05d1a283ba8))
+* **client:** document timeout option ([b553a3b](https://github.com/recursecenter/recurse-sdk-csharp/commit/b553a3be2f6c3c26ea9ffd180589e69b31af52c3))
+* **client:** improve snippet formatting ([f40fc1a](https://github.com/recursecenter/recurse-sdk-csharp/commit/f40fc1a0be11a0ee348b5adca90b451e4f9e2423))
+* **client:** separate comment content into paragraphs ([973f94f](https://github.com/recursecenter/recurse-sdk-csharp/commit/973f94f803464185d134aae4441eeff4f48c57eb))
+
+
+### Refactors
+
+* **client:** pass around `ClientOptions` instead of client ([7941df5](https://github.com/recursecenter/recurse-sdk-csharp/commit/7941df5b33e65df65205380a2ec9a850ca8c49e1))
+
 ## 0.1.0 (2025-09-09)
 
 Full Changelog: [v0.0.1...v0.1.0](https://github.com/recursecenter/recurse-sdk-csharp/compare/v0.0.1...v0.1.0)
