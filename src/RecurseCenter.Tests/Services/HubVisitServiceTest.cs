@@ -1,7 +1,7 @@
 using System;
 using System.Threading.Tasks;
 
-namespace RecurseCenter.Tests.Services.HubVisits;
+namespace RecurseCenter.Tests.Services;
 
 public class HubVisitServiceTest : TestBase
 {

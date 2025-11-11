@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 using RecurseCenter.Core;
 using RecurseCenter.Models.HubVisits;
 
-namespace RecurseCenter.Services.HubVisits;
+namespace RecurseCenter.Services;
 
 public interface IHubVisitService
 {

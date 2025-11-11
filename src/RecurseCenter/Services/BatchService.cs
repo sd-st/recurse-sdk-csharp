@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 using RecurseCenter.Core;
 using RecurseCenter.Models.Batches;
 
-namespace RecurseCenter.Services.Batches;
+namespace RecurseCenter.Services;
 
 public sealed class BatchService : IBatchService
 {

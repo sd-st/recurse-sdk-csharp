@@ -4,9 +4,9 @@ using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 using RecurseCenter.Core;
-using Profiles = RecurseCenter.Models.Profiles;
+using RecurseCenter.Models.Profiles;
 
-namespace RecurseCenter.Services.Profiles;
+namespace RecurseCenter.Services;
 
 public sealed class ProfileService : IProfileService
 {
@@ -22,12 +22,12 @@ public sealed class ProfileService : IProfileService
         _client = client;
     }
 
-    public async Task<Profiles::Profile> Retrieve(
-        Profiles::ProfileRetrieveParams parameters,
+    public async Task<Profile> Retrieve(
+        ProfileRetrieveParams parameters,
         CancellationToken cancellationToken = default
     )
     {
-        HttpRequest<Profiles::ProfileRetrieveParams> request = new()
+        HttpRequest<ProfileRetrieveParams> request = new()
         {
             Method = HttpMethod.Get,
             Params = parameters,
@@ -35,9 +35,7 @@ public sealed class ProfileService : IProfileService
         using var response = await this
             ._client.Execute(request, cancellationToken)
             .ConfigureAwait(false);
-        var profile = await response
-            .Deserialize<Profiles::Profile>(cancellationToken)
-            .ConfigureAwait(false);
+        var profile = await response.Deserialize<Profile>(cancellationToken).ConfigureAwait(false);
         if (this._client.ResponseValidation)
         {
             profile.Validate();
@@ -45,14 +43,14 @@ public sealed class ProfileService : IProfileService
         return profile;
     }
 
-    public async Task<List<Profiles::Profile>> List(
-        Profiles::ProfileListParams? parameters = null,
+    public async Task<List<Profile>> List(
+        ProfileListParams? parameters = null,
         CancellationToken cancellationToken = default
     )
     {
         parameters ??= new();
 
-        HttpRequest<Profiles::ProfileListParams> request = new()
+        HttpRequest<ProfileListParams> request = new()
         {
             Method = HttpMethod.Get,
             Params = parameters,
@@ -61,7 +59,7 @@ public sealed class ProfileService : IProfileService
             ._client.Execute(request, cancellationToken)
             .ConfigureAwait(false);
         var page = await response
-            .Deserialize<List<Profiles::Profile>>(cancellationToken)
+            .Deserialize<List<Profile>>(cancellationToken)
             .ConfigureAwait(false);
         if (this._client.ResponseValidation)
         {
@@ -73,14 +71,14 @@ public sealed class ProfileService : IProfileService
         return page;
     }
 
-    public async Task<Profiles::Profile> RetrieveCurrent(
-        Profiles::ProfileRetrieveCurrentParams? parameters = null,
+    public async Task<Profile> RetrieveCurrent(
+        ProfileRetrieveCurrentParams? parameters = null,
         CancellationToken cancellationToken = default
     )
     {
         parameters ??= new();
 
-        HttpRequest<Profiles::ProfileRetrieveCurrentParams> request = new()
+        HttpRequest<ProfileRetrieveCurrentParams> request = new()
         {
             Method = HttpMethod.Get,
             Params = parameters,
@@ -88,9 +86,7 @@ public sealed class ProfileService : IProfileService
         using var response = await this
             ._client.Execute(request, cancellationToken)
             .ConfigureAwait(false);
-        var profile = await response
-            .Deserialize<Profiles::Profile>(cancellationToken)
-            .ConfigureAwait(false);
+        var profile = await response.Deserialize<Profile>(cancellationToken).ConfigureAwait(false);
         if (this._client.ResponseValidation)
         {
             profile.Validate();

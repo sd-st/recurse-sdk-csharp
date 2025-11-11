@@ -1,6 +1,6 @@
 using System.Threading.Tasks;
 
-namespace RecurseCenter.Tests.Services.Tokens;
+namespace RecurseCenter.Tests.Services;
 
 public class TokenServiceTest : TestBase
 {

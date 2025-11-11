@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 using RecurseCenter.Core;
 using RecurseCenter.Models.Locations;
 
-namespace RecurseCenter.Services.Locations;
+namespace RecurseCenter.Services;
 
 public interface ILocationService
 {

@@ -4,7 +4,7 @@ using System.Threading.Tasks;
 using RecurseCenter.Core;
 using RecurseCenter.Models.Tokens;
 
-namespace RecurseCenter.Services.Tokens;
+namespace RecurseCenter.Services;
 
 public interface ITokenService
 {

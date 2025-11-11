@@ -1,6 +1,6 @@
 using System.Threading.Tasks;
 
-namespace RecurseCenter.Tests.Services.Profiles;
+namespace RecurseCenter.Tests.Services;
 
 public class ProfileServiceTest : TestBase
 {

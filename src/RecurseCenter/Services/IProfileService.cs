@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using RecurseCenter.Core;
-using Profiles = RecurseCenter.Models.Profiles;
+using RecurseCenter.Models.Profiles;
 
-namespace RecurseCenter.Services.Profiles;
+namespace RecurseCenter.Services;
 
 public interface IProfileService
 {
@@ -14,8 +14,8 @@ public interface IProfileService
     /// <summary>
     /// Get a profile by person ID or email address
     /// </summary>
-    Task<Profiles::Profile> Retrieve(
-        Profiles::ProfileRetrieveParams parameters,
+    Task<Profile> Retrieve(
+        ProfileRetrieveParams parameters,
         CancellationToken cancellationToken = default
     );
 
@@ -23,16 +23,16 @@ public interface IProfileService
     /// Search and filter members of the RC community. This is the endpoint used by
     /// the RC Directory.
     /// </summary>
-    Task<List<Profiles::Profile>> List(
-        Profiles::ProfileListParams? parameters = null,
+    Task<List<Profile>> List(
+        ProfileListParams? parameters = null,
         CancellationToken cancellationToken = default
     );
 
     /// <summary>
     /// Get the current user's profile
     /// </summary>
-    Task<Profiles::Profile> RetrieveCurrent(
-        Profiles::ProfileRetrieveCurrentParams? parameters = null,
+    Task<Profile> RetrieveCurrent(
+        ProfileRetrieveCurrentParams? parameters = null,
         CancellationToken cancellationToken = default
     );
 }

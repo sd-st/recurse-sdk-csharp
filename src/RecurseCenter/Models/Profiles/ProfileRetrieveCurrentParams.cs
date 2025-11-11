@@ -1,10 +1,10 @@
+using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Net.Http;
 using System.Text.Json;
 using RecurseCenter.Core;
-using System = System;
 
 namespace RecurseCenter.Models.Profiles;
 
@@ -47,9 +47,9 @@ public sealed record class ProfileRetrieveCurrentParams : ParamsBase
         );
     }
 
-    public override System::Uri Url(ClientOptions options)
+    public override Uri Url(ClientOptions options)
     {
-        return new System::UriBuilder(options.BaseUrl.ToString().TrimEnd('/') + "/profiles/me")
+        return new UriBuilder(options.BaseUrl.ToString().TrimEnd('/') + "/profiles/me")
         {
             Query = this.QueryString(options),
         }.Uri;

@@ -1,6 +1,6 @@
 using System.Threading.Tasks;
 
-namespace RecurseCenter.Tests.Services.Locations;
+namespace RecurseCenter.Tests.Services;
 
 public class LocationServiceTest : TestBase
 {

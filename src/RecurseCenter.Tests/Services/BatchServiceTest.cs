@@ -1,6 +1,6 @@
 using System.Threading.Tasks;
 
-namespace RecurseCenter.Tests.Services.Batches;
+namespace RecurseCenter.Tests.Services;
 
 public class BatchServiceTest : TestBase
 {
