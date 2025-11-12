@@ -80,14 +80,17 @@ public sealed record class TokenCreateResponse : ModelBase, IFromRaw<TokenCreate
         }
     }
 
-    public DateTime? LastUsedAt
+    public DateTimeOffset? LastUsedAt
     {
         get
         {
             if (!this._properties.TryGetValue("last_used_at", out JsonElement element))
                 return null;
 
-            return JsonSerializer.Deserialize<DateTime?>(element, ModelBase.SerializerOptions);
+            return JsonSerializer.Deserialize<DateTimeOffset?>(
+                element,
+                ModelBase.SerializerOptions
+            );
         }
         init
         {

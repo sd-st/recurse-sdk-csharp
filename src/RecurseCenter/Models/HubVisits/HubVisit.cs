@@ -34,14 +34,17 @@ public sealed record class HubVisit : ModelBase, IFromRaw<HubVisit>
         }
     }
 
-    public DateTime? CreatedAt
+    public DateTimeOffset? CreatedAt
     {
         get
         {
             if (!this._properties.TryGetValue("created_at", out JsonElement element))
                 return null;
 
-            return JsonSerializer.Deserialize<DateTime?>(element, ModelBase.SerializerOptions);
+            return JsonSerializer.Deserialize<DateTimeOffset?>(
+                element,
+                ModelBase.SerializerOptions
+            );
         }
         init
         {
@@ -144,14 +147,17 @@ public sealed record class HubVisit : ModelBase, IFromRaw<HubVisit>
         }
     }
 
-    public DateTime? UpdatedAt
+    public DateTimeOffset? UpdatedAt
     {
         get
         {
             if (!this._properties.TryGetValue("updated_at", out JsonElement element))
                 return null;
 
-            return JsonSerializer.Deserialize<DateTime?>(element, ModelBase.SerializerOptions);
+            return JsonSerializer.Deserialize<DateTimeOffset?>(
+                element,
+                ModelBase.SerializerOptions
+            );
         }
         init
         {
