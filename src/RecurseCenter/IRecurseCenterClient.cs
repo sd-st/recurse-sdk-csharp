@@ -15,9 +15,9 @@ public interface IRecurseCenterClient
 
     bool ResponseValidation { get; init; }
 
-    int MaxRetries { get; init; }
+    int? MaxRetries { get; init; }
 
-    TimeSpan Timeout { get; init; }
+    TimeSpan? Timeout { get; init; }
 
     /// <summary>
     /// OAuth 2.0 access token or personal access token
