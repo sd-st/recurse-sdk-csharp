@@ -75,26 +75,30 @@ public sealed record class ProfileRetrieveParams : ParamsBase
 [JsonConverter(typeof(IdentifierConverter))]
 public record class Identifier
 {
-    public object Value { get; private init; }
+    public object? Value { get; } = null;
 
-    public Identifier(long value)
+    JsonElement? _json = null;
+
+    public JsonElement Json
     {
-        Value = value;
+        get { return this._json ??= JsonSerializer.SerializeToElement(this.Value); }
     }
 
-    public Identifier(string value)
+    public Identifier(long value, JsonElement? json = null)
     {
-        Value = value;
+        this.Value = value;
+        this._json = json;
     }
 
-    Identifier(UnknownVariant value)
+    public Identifier(string value, JsonElement? json = null)
     {
-        Value = value;
+        this.Value = value;
+        this._json = json;
     }
 
-    public static Identifier CreateUnknownVariant(JsonElement value)
+    public Identifier(JsonElement json)
     {
-        return new(new UnknownVariant(value));
+        this._json = json;
     }
 
     public bool TryPickLong([NotNullWhen(true)] out long? value)
@@ -144,15 +148,13 @@ public record class Identifier
 
     public void Validate()
     {
-        if (this.Value is UnknownVariant)
+        if (this.Value == null)
         {
             throw new RecurseCenterInvalidDataException(
                 "Data did not match any variant of Identifier"
             );
         }
     }
-
-    record struct UnknownVariant(JsonElement value);
 }
 
 sealed class IdentifierConverter : JsonConverter<Identifier>
@@ -163,40 +165,32 @@ sealed class IdentifierConverter : JsonConverter<Identifier>
         JsonSerializerOptions options
     )
     {
-        List<RecurseCenterInvalidDataException> exceptions = [];
-
+        var json = JsonSerializer.Deserialize<JsonElement>(ref reader, options);
         try
         {
-            return new Identifier(JsonSerializer.Deserialize<long>(ref reader, options));
+            return new(JsonSerializer.Deserialize<long>(json, options));
         }
         catch (System::Exception e)
             when (e is JsonException || e is RecurseCenterInvalidDataException)
         {
-            exceptions.Add(
-                new RecurseCenterInvalidDataException("Data does not match union variant 'long'", e)
-            );
+            // ignore
         }
 
         try
         {
-            var deserialized = JsonSerializer.Deserialize<string>(ref reader, options);
+            var deserialized = JsonSerializer.Deserialize<string>(json, options);
             if (deserialized != null)
             {
-                return new Identifier(deserialized);
+                return new(deserialized, json);
             }
         }
         catch (System::Exception e)
             when (e is JsonException || e is RecurseCenterInvalidDataException)
         {
-            exceptions.Add(
-                new RecurseCenterInvalidDataException(
-                    "Data does not match union variant 'string'",
-                    e
-                )
-            );
+            // ignore
         }
 
-        throw new System::AggregateException(exceptions);
+        return new(json);
     }
 
     public override void Write(
@@ -205,7 +199,6 @@ sealed class IdentifierConverter : JsonConverter<Identifier>
         JsonSerializerOptions options
     )
     {
-        object variant = value.Value;
-        JsonSerializer.Serialize(writer, variant, options);
+        JsonSerializer.Serialize(writer, value.Json, options);
     }
 }
