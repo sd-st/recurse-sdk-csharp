@@ -1,5 +1,40 @@
 # Changelog
 
+## 0.3.0 (2025-11-19)
+
+Full Changelog: [v0.2.0...v0.3.0](https://github.com/recursecenter/recurse-sdk-csharp/compare/v0.2.0...v0.3.0)
+
+### ⚠ BREAKING CHANGES
+
+* **client:** use `DateTimeOffset` instead of `DateTime`
+
+### Features
+
+* **client:** add `HttpResponse.ReadAsStream` method ([c899c08](https://github.com/recursecenter/recurse-sdk-csharp/commit/c899c08a7453852dc863e313aa165195efbc18d4))
+
+
+### Bug Fixes
+
+* **client:** use `DateTimeOffset` instead of `DateTime` ([7b9badd](https://github.com/recursecenter/recurse-sdk-csharp/commit/7b9badd21f0f24cadffed7e486339d1b927d2629))
+
+
+### Chores
+
+* **client:** deprecate some symbols ([0d11025](https://github.com/recursecenter/recurse-sdk-csharp/commit/0d11025e3f985cfe3dcac48adde5004101ab5bff))
+* **internal:** codegen related update ([55dfa89](https://github.com/recursecenter/recurse-sdk-csharp/commit/55dfa891f8e079f31ea2cc485a43be6bdeade10a))
+* **internal:** update release please config ([b7e6da4](https://github.com/recursecenter/recurse-sdk-csharp/commit/b7e6da47eebd732c5c65824416ef77027da4d814))
+
+
+### Documentation
+
+* **internal:** add warning about implementing interface ([45f1e02](https://github.com/recursecenter/recurse-sdk-csharp/commit/45f1e021643226b29ce31074724ef57d58106c1b))
+
+
+### Refactors
+
+* **client:** make unknown variants implicit ([2d520be](https://github.com/recursecenter/recurse-sdk-csharp/commit/2d520bee8d2e593ce4387b8d73394e311b6d0cc3))
+* **client:** move some defaults out of `ClientOptions` ([ef21492](https://github.com/recursecenter/recurse-sdk-csharp/commit/ef2149257997e60b791debcf505ce85396e3e822))
+
 ## 0.2.0 (2025-11-11)
 
 Full Changelog: [v0.1.0...v0.2.0](https://github.com/recursecenter/recurse-sdk-csharp/compare/v0.1.0...v0.2.0)
