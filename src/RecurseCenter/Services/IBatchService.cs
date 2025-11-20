@@ -25,6 +25,15 @@ public interface IBatchService
     );
 
     /// <summary>
+    /// Gets info about a specific batch
+    /// </summary>
+    Task<Batch> Retrieve(
+        long batchID,
+        BatchRetrieveParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     /// Returns an array of all batches up to and including the current batch, with
     /// the most recent batch first. Future batches are not included.
     /// </summary>

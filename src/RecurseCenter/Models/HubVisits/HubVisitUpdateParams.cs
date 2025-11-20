@@ -22,7 +22,7 @@ public sealed record class HubVisitUpdateParams : ParamsBase
 
     public required long PersonID { get; init; }
 
-    public required DateOnly Date { get; init; }
+    public DateOnly? Date { get; init; }
 
     /// <summary>
     /// A JSON string that will be stored with the visit or merged with existing

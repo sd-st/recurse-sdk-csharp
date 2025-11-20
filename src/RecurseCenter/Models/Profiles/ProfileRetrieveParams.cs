@@ -15,7 +15,7 @@ namespace RecurseCenter.Models.Profiles;
 /// </summary>
 public sealed record class ProfileRetrieveParams : ParamsBase
 {
-    public required Identifier Identifier { get; init; }
+    public Identifier? Identifier { get; init; }
 
     public ProfileRetrieveParams() { }
 

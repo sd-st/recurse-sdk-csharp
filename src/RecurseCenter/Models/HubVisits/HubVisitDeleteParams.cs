@@ -15,7 +15,7 @@ public sealed record class HubVisitDeleteParams : ParamsBase
 {
     public required long PersonID { get; init; }
 
-    public required DateOnly Date { get; init; }
+    public DateOnly? Date { get; init; }
 
     public HubVisitDeleteParams() { }
 

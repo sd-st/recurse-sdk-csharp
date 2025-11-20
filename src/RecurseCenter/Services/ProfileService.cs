@@ -4,6 +4,7 @@ using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 using RecurseCenter.Core;
+using RecurseCenter.Exceptions;
 using RecurseCenter.Models.Profiles;
 
 namespace RecurseCenter.Services;
@@ -27,6 +28,11 @@ public sealed class ProfileService : IProfileService
         CancellationToken cancellationToken = default
     )
     {
+        if (parameters.Identifier == null)
+        {
+            throw new RecurseCenterInvalidDataException("'parameters.Identifier' cannot be null");
+        }
+
         HttpRequest<ProfileRetrieveParams> request = new()
         {
             Method = HttpMethod.Get,
@@ -41,6 +47,17 @@ public sealed class ProfileService : IProfileService
             profile.Validate();
         }
         return profile;
+    }
+
+    public async Task<Profile> Retrieve(
+        Identifier identifier,
+        ProfileRetrieveParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return await this.Retrieve(parameters with { Identifier = identifier }, cancellationToken);
     }
 
     public async Task<List<Profile>> List(

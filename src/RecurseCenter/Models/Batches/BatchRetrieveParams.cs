@@ -13,7 +13,7 @@ namespace RecurseCenter.Models.Batches;
 /// </summary>
 public sealed record class BatchRetrieveParams : ParamsBase
 {
-    public required long BatchID { get; init; }
+    public long? BatchID { get; init; }
 
     public BatchRetrieveParams() { }
 

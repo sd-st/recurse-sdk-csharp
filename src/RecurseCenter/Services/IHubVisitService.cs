@@ -25,9 +25,27 @@ public interface IHubVisitService
     );
 
     /// <summary>
+    /// Get a hub visit
+    /// </summary>
+    Task<HubVisit> Retrieve(
+        DateOnly date,
+        HubVisitRetrieveParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     /// Creates or updates a visit on this date. Notes are appended, app data is merged.
     /// </summary>
     Task<HubVisit> Update(
+        HubVisitUpdateParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Creates or updates a visit on this date. Notes are appended, app data is merged.
+    /// </summary>
+    Task<HubVisit> Update(
+        DateOnly date,
         HubVisitUpdateParams parameters,
         CancellationToken cancellationToken = default
     );
@@ -46,9 +64,27 @@ public interface IHubVisitService
     Task Delete(HubVisitDeleteParams parameters, CancellationToken cancellationToken = default);
 
     /// <summary>
+    /// Deletes the visit for the given person and date. Noop if the visit doesn't exist.
+    /// </summary>
+    Task Delete(
+        DateOnly date,
+        HubVisitDeleteParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     /// Replace existing notes. To remove notes, update with an empty string.
     /// </summary>
     Task<HubVisit> UpdateNotes(
+        HubVisitUpdateNotesParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Replace existing notes. To remove notes, update with an empty string.
+    /// </summary>
+    Task<HubVisit> UpdateNotes(
+        DateOnly date,
         HubVisitUpdateNotesParams parameters,
         CancellationToken cancellationToken = default
     );

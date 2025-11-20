@@ -25,6 +25,15 @@ public interface IProfileService
     );
 
     /// <summary>
+    /// Get a profile by person ID or email address
+    /// </summary>
+    Task<Profile> Retrieve(
+        Identifier identifier,
+        ProfileRetrieveParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     /// Search and filter members of the RC community. This is the endpoint used by
     /// the RC Directory.
     /// </summary>
