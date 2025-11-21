@@ -15,7 +15,7 @@ public sealed record class Batch : ModelBase, IFromRaw<Batch>
     {
         get
         {
-            if (!this._properties.TryGetValue("id", out JsonElement element))
+            if (!this._rawData.TryGetValue("id", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<long?>(element, ModelBase.SerializerOptions);
@@ -27,7 +27,7 @@ public sealed record class Batch : ModelBase, IFromRaw<Batch>
                 return;
             }
 
-            this._properties["id"] = JsonSerializer.SerializeToElement(
+            this._rawData["id"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -38,7 +38,7 @@ public sealed record class Batch : ModelBase, IFromRaw<Batch>
     {
         get
         {
-            if (!this._properties.TryGetValue("end_date", out JsonElement element))
+            if (!this._rawData.TryGetValue("end_date", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<DateOnly?>(element, ModelBase.SerializerOptions);
@@ -50,7 +50,7 @@ public sealed record class Batch : ModelBase, IFromRaw<Batch>
                 return;
             }
 
-            this._properties["end_date"] = JsonSerializer.SerializeToElement(
+            this._rawData["end_date"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -61,7 +61,7 @@ public sealed record class Batch : ModelBase, IFromRaw<Batch>
     {
         get
         {
-            if (!this._properties.TryGetValue("name", out JsonElement element))
+            if (!this._rawData.TryGetValue("name", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
@@ -73,7 +73,7 @@ public sealed record class Batch : ModelBase, IFromRaw<Batch>
                 return;
             }
 
-            this._properties["name"] = JsonSerializer.SerializeToElement(
+            this._rawData["name"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -84,7 +84,7 @@ public sealed record class Batch : ModelBase, IFromRaw<Batch>
     {
         get
         {
-            if (!this._properties.TryGetValue("start_date", out JsonElement element))
+            if (!this._rawData.TryGetValue("start_date", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<DateOnly?>(element, ModelBase.SerializerOptions);
@@ -96,7 +96,7 @@ public sealed record class Batch : ModelBase, IFromRaw<Batch>
                 return;
             }
 
-            this._properties["start_date"] = JsonSerializer.SerializeToElement(
+            this._rawData["start_date"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -113,21 +113,21 @@ public sealed record class Batch : ModelBase, IFromRaw<Batch>
 
     public Batch() { }
 
-    public Batch(IReadOnlyDictionary<string, JsonElement> properties)
+    public Batch(IReadOnlyDictionary<string, JsonElement> rawData)
     {
-        this._properties = [.. properties];
+        this._rawData = [.. rawData];
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    Batch(FrozenDictionary<string, JsonElement> properties)
+    Batch(FrozenDictionary<string, JsonElement> rawData)
     {
-        this._properties = [.. properties];
+        this._rawData = [.. rawData];
     }
 #pragma warning restore CS8618
 
-    public static Batch FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> properties)
+    public static Batch FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
     {
-        return new(FrozenDictionary.ToFrozenDictionary(properties));
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
     }
 }

@@ -23,7 +23,7 @@ public sealed record class ProfileListParams : ParamsBase
     {
         get
         {
-            if (!this._queryProperties.TryGetValue("batch_id", out JsonElement element))
+            if (!this._rawQueryData.TryGetValue("batch_id", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<long?>(element, ModelBase.SerializerOptions);
@@ -35,7 +35,7 @@ public sealed record class ProfileListParams : ParamsBase
                 return;
             }
 
-            this._queryProperties["batch_id"] = JsonSerializer.SerializeToElement(
+            this._rawQueryData["batch_id"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -49,7 +49,7 @@ public sealed record class ProfileListParams : ParamsBase
     {
         get
         {
-            if (!this._queryProperties.TryGetValue("limit", out JsonElement element))
+            if (!this._rawQueryData.TryGetValue("limit", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<long?>(element, ModelBase.SerializerOptions);
@@ -61,7 +61,7 @@ public sealed record class ProfileListParams : ParamsBase
                 return;
             }
 
-            this._queryProperties["limit"] = JsonSerializer.SerializeToElement(
+            this._rawQueryData["limit"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -75,7 +75,7 @@ public sealed record class ProfileListParams : ParamsBase
     {
         get
         {
-            if (!this._queryProperties.TryGetValue("location_id", out JsonElement element))
+            if (!this._rawQueryData.TryGetValue("location_id", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<long?>(element, ModelBase.SerializerOptions);
@@ -87,7 +87,7 @@ public sealed record class ProfileListParams : ParamsBase
                 return;
             }
 
-            this._queryProperties["location_id"] = JsonSerializer.SerializeToElement(
+            this._rawQueryData["location_id"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -101,7 +101,7 @@ public sealed record class ProfileListParams : ParamsBase
     {
         get
         {
-            if (!this._queryProperties.TryGetValue("offset", out JsonElement element))
+            if (!this._rawQueryData.TryGetValue("offset", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<long?>(element, ModelBase.SerializerOptions);
@@ -113,7 +113,7 @@ public sealed record class ProfileListParams : ParamsBase
                 return;
             }
 
-            this._queryProperties["offset"] = JsonSerializer.SerializeToElement(
+            this._rawQueryData["offset"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -128,7 +128,7 @@ public sealed record class ProfileListParams : ParamsBase
     {
         get
         {
-            if (!this._queryProperties.TryGetValue("query", out JsonElement element))
+            if (!this._rawQueryData.TryGetValue("query", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
@@ -140,7 +140,7 @@ public sealed record class ProfileListParams : ParamsBase
                 return;
             }
 
-            this._queryProperties["query"] = JsonSerializer.SerializeToElement(
+            this._rawQueryData["query"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -154,7 +154,7 @@ public sealed record class ProfileListParams : ParamsBase
     {
         get
         {
-            if (!this._queryProperties.TryGetValue("role", out JsonElement element))
+            if (!this._rawQueryData.TryGetValue("role", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<ApiEnum<string, Role>?>(
@@ -169,7 +169,7 @@ public sealed record class ProfileListParams : ParamsBase
                 return;
             }
 
-            this._queryProperties["role"] = JsonSerializer.SerializeToElement(
+            this._rawQueryData["role"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -183,7 +183,7 @@ public sealed record class ProfileListParams : ParamsBase
     {
         get
         {
-            if (!this._queryProperties.TryGetValue("scope", out JsonElement element))
+            if (!this._rawQueryData.TryGetValue("scope", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<ApiEnum<string, Scope>?>(
@@ -198,7 +198,7 @@ public sealed record class ProfileListParams : ParamsBase
                 return;
             }
 
-            this._queryProperties["scope"] = JsonSerializer.SerializeToElement(
+            this._rawQueryData["scope"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -208,34 +208,34 @@ public sealed record class ProfileListParams : ParamsBase
     public ProfileListParams() { }
 
     public ProfileListParams(
-        IReadOnlyDictionary<string, JsonElement> headerProperties,
-        IReadOnlyDictionary<string, JsonElement> queryProperties
+        IReadOnlyDictionary<string, JsonElement> rawHeaderData,
+        IReadOnlyDictionary<string, JsonElement> rawQueryData
     )
     {
-        this._headerProperties = [.. headerProperties];
-        this._queryProperties = [.. queryProperties];
+        this._rawHeaderData = [.. rawHeaderData];
+        this._rawQueryData = [.. rawQueryData];
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
     ProfileListParams(
-        FrozenDictionary<string, JsonElement> headerProperties,
-        FrozenDictionary<string, JsonElement> queryProperties
+        FrozenDictionary<string, JsonElement> rawHeaderData,
+        FrozenDictionary<string, JsonElement> rawQueryData
     )
     {
-        this._headerProperties = [.. headerProperties];
-        this._queryProperties = [.. queryProperties];
+        this._rawHeaderData = [.. rawHeaderData];
+        this._rawQueryData = [.. rawQueryData];
     }
 #pragma warning restore CS8618
 
     public static ProfileListParams FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> headerProperties,
-        IReadOnlyDictionary<string, JsonElement> queryProperties
+        IReadOnlyDictionary<string, JsonElement> rawHeaderData,
+        IReadOnlyDictionary<string, JsonElement> rawQueryData
     )
     {
         return new(
-            FrozenDictionary.ToFrozenDictionary(headerProperties),
-            FrozenDictionary.ToFrozenDictionary(queryProperties)
+            FrozenDictionary.ToFrozenDictionary(rawHeaderData),
+            FrozenDictionary.ToFrozenDictionary(rawQueryData)
         );
     }
 
@@ -250,7 +250,7 @@ public sealed record class ProfileListParams : ParamsBase
     internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)
     {
         ParamsBase.AddDefaultHeaders(request, options);
-        foreach (var item in this.HeaderProperties)
+        foreach (var item in this.RawHeaderData)
         {
             ParamsBase.AddHeaderElementToRequest(request, item.Key, item.Value);
         }

@@ -14,7 +14,7 @@ public sealed record class Location : ModelBase, IFromRaw<Location>
     {
         get
         {
-            if (!this._properties.TryGetValue("id", out JsonElement element))
+            if (!this._rawData.TryGetValue("id", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<long?>(element, ModelBase.SerializerOptions);
@@ -26,7 +26,7 @@ public sealed record class Location : ModelBase, IFromRaw<Location>
                 return;
             }
 
-            this._properties["id"] = JsonSerializer.SerializeToElement(
+            this._rawData["id"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -37,7 +37,7 @@ public sealed record class Location : ModelBase, IFromRaw<Location>
     {
         get
         {
-            if (!this._properties.TryGetValue("ascii_name", out JsonElement element))
+            if (!this._rawData.TryGetValue("ascii_name", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
@@ -49,7 +49,7 @@ public sealed record class Location : ModelBase, IFromRaw<Location>
                 return;
             }
 
-            this._properties["ascii_name"] = JsonSerializer.SerializeToElement(
+            this._rawData["ascii_name"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -60,7 +60,7 @@ public sealed record class Location : ModelBase, IFromRaw<Location>
     {
         get
         {
-            if (!this._properties.TryGetValue("name", out JsonElement element))
+            if (!this._rawData.TryGetValue("name", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
@@ -72,7 +72,7 @@ public sealed record class Location : ModelBase, IFromRaw<Location>
                 return;
             }
 
-            this._properties["name"] = JsonSerializer.SerializeToElement(
+            this._rawData["name"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -83,14 +83,14 @@ public sealed record class Location : ModelBase, IFromRaw<Location>
     {
         get
         {
-            if (!this._properties.TryGetValue("short_name", out JsonElement element))
+            if (!this._rawData.TryGetValue("short_name", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
         init
         {
-            this._properties["short_name"] = JsonSerializer.SerializeToElement(
+            this._rawData["short_name"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -101,7 +101,7 @@ public sealed record class Location : ModelBase, IFromRaw<Location>
     {
         get
         {
-            if (!this._properties.TryGetValue("type", out JsonElement element))
+            if (!this._rawData.TryGetValue("type", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
@@ -113,7 +113,7 @@ public sealed record class Location : ModelBase, IFromRaw<Location>
                 return;
             }
 
-            this._properties["type"] = JsonSerializer.SerializeToElement(
+            this._rawData["type"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -131,21 +131,21 @@ public sealed record class Location : ModelBase, IFromRaw<Location>
 
     public Location() { }
 
-    public Location(IReadOnlyDictionary<string, JsonElement> properties)
+    public Location(IReadOnlyDictionary<string, JsonElement> rawData)
     {
-        this._properties = [.. properties];
+        this._rawData = [.. rawData];
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    Location(FrozenDictionary<string, JsonElement> properties)
+    Location(FrozenDictionary<string, JsonElement> rawData)
     {
-        this._properties = [.. properties];
+        this._rawData = [.. rawData];
     }
 #pragma warning restore CS8618
 
-    public static Location FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> properties)
+    public static Location FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
     {
-        return new(FrozenDictionary.ToFrozenDictionary(properties));
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
     }
 }
