@@ -8,8 +8,8 @@ using RecurseCenter.Core;
 
 namespace RecurseCenter.Models.Tokens;
 
-[JsonConverter(typeof(ModelConverter<TokenCreateResponse>))]
-public sealed record class TokenCreateResponse : ModelBase, IFromRaw<TokenCreateResponse>
+[JsonConverter(typeof(ModelConverter<TokenCreateResponse, TokenCreateResponseFromRaw>))]
+public sealed record class TokenCreateResponse : ModelBase
 {
     public long? ID
     {
@@ -130,4 +130,10 @@ public sealed record class TokenCreateResponse : ModelBase, IFromRaw<TokenCreate
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
     }
+}
+
+class TokenCreateResponseFromRaw : IFromRaw<TokenCreateResponse>
+{
+    public TokenCreateResponse FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        TokenCreateResponse.FromRawUnchecked(rawData);
 }

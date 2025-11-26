@@ -10,8 +10,8 @@ using System = System;
 
 namespace RecurseCenter.Models.Profiles;
 
-[JsonConverter(typeof(ModelConverter<Profile>))]
-public sealed record class Profile : ModelBase, IFromRaw<Profile>
+[JsonConverter(typeof(ModelConverter<Profile, ProfileFromRaw>))]
+public sealed record class Profile : ModelBase
 {
     public long? ID
     {
@@ -1234,8 +1234,14 @@ public sealed record class Profile : ModelBase, IFromRaw<Profile>
     }
 }
 
-[JsonConverter(typeof(ModelConverter<Company>))]
-public sealed record class Company : ModelBase, IFromRaw<Company>
+class ProfileFromRaw : IFromRaw<Profile>
+{
+    public Profile FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        Profile.FromRawUnchecked(rawData);
+}
+
+[JsonConverter(typeof(ModelConverter<Company, CompanyFromRaw>))]
+public sealed record class Company : ModelBase
 {
     public long? ID
     {
@@ -1310,8 +1316,14 @@ public sealed record class Company : ModelBase, IFromRaw<Company>
     }
 }
 
-[JsonConverter(typeof(ModelConverter<Stint>))]
-public sealed record class Stint : ModelBase, IFromRaw<Stint>
+class CompanyFromRaw : IFromRaw<Company>
+{
+    public Company FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        Company.FromRawUnchecked(rawData);
+}
+
+[JsonConverter(typeof(ModelConverter<Stint, StintFromRaw>))]
+public sealed record class Stint : ModelBase
 {
     public long? ID
     {
@@ -1529,8 +1541,14 @@ public sealed record class Stint : ModelBase, IFromRaw<Stint>
     }
 }
 
-[JsonConverter(typeof(ModelConverter<Batch>))]
-public sealed record class Batch : ModelBase, IFromRaw<Batch>
+class StintFromRaw : IFromRaw<Stint>
+{
+    public Stint FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        Stint.FromRawUnchecked(rawData);
+}
+
+[JsonConverter(typeof(ModelConverter<Batch, BatchFromRaw>))]
+public sealed record class Batch : ModelBase
 {
     public long? ID
     {
@@ -1651,6 +1669,12 @@ public sealed record class Batch : ModelBase, IFromRaw<Batch>
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
     }
+}
+
+class BatchFromRaw : IFromRaw<Batch>
+{
+    public Batch FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        Batch.FromRawUnchecked(rawData);
 }
 
 [JsonConverter(typeof(TypeConverter))]

@@ -8,8 +8,8 @@ using RecurseCenter.Core;
 
 namespace RecurseCenter.Models.Batches;
 
-[JsonConverter(typeof(ModelConverter<Batch>))]
-public sealed record class Batch : ModelBase, IFromRaw<Batch>
+[JsonConverter(typeof(ModelConverter<Batch, BatchFromRaw>))]
+public sealed record class Batch : ModelBase
 {
     public long? ID
     {
@@ -130,4 +130,10 @@ public sealed record class Batch : ModelBase, IFromRaw<Batch>
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
     }
+}
+
+class BatchFromRaw : IFromRaw<Batch>
+{
+    public Batch FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        Batch.FromRawUnchecked(rawData);
 }

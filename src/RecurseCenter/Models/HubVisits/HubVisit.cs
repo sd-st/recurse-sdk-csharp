@@ -8,8 +8,8 @@ using RecurseCenter.Core;
 
 namespace RecurseCenter.Models.HubVisits;
 
-[JsonConverter(typeof(ModelConverter<HubVisit>))]
-public sealed record class HubVisit : ModelBase, IFromRaw<HubVisit>
+[JsonConverter(typeof(ModelConverter<HubVisit, HubVisitFromRaw>))]
+public sealed record class HubVisit : ModelBase
 {
     public JsonElement? AppData
     {
@@ -224,8 +224,14 @@ public sealed record class HubVisit : ModelBase, IFromRaw<HubVisit>
     }
 }
 
-[JsonConverter(typeof(ModelConverter<Person>))]
-public sealed record class Person : ModelBase, IFromRaw<Person>
+class HubVisitFromRaw : IFromRaw<HubVisit>
+{
+    public HubVisit FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        HubVisit.FromRawUnchecked(rawData);
+}
+
+[JsonConverter(typeof(ModelConverter<Person, PersonFromRaw>))]
+public sealed record class Person : ModelBase
 {
     public long? ID
     {
@@ -298,4 +304,10 @@ public sealed record class Person : ModelBase, IFromRaw<Person>
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
     }
+}
+
+class PersonFromRaw : IFromRaw<Person>
+{
+    public Person FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        Person.FromRawUnchecked(rawData);
 }

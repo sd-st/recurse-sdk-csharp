@@ -7,8 +7,8 @@ using RecurseCenter.Core;
 
 namespace RecurseCenter.Models.Locations;
 
-[JsonConverter(typeof(ModelConverter<Location>))]
-public sealed record class Location : ModelBase, IFromRaw<Location>
+[JsonConverter(typeof(ModelConverter<Location, LocationFromRaw>))]
+public sealed record class Location : ModelBase
 {
     public long? ID
     {
@@ -148,4 +148,10 @@ public sealed record class Location : ModelBase, IFromRaw<Location>
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
     }
+}
+
+class LocationFromRaw : IFromRaw<Location>
+{
+    public Location FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        Location.FromRawUnchecked(rawData);
 }
