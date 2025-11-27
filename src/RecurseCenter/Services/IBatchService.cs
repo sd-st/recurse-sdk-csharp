@@ -14,6 +14,11 @@ namespace RecurseCenter.Services;
 /// </summary>
 public interface IBatchService
 {
+    /// <summary>
+    /// Returns a view of this service with the given option modifications applied.
+    ///
+    /// <para>The original service is not modified.</para>
+    /// </summary>
     IBatchService WithOptions(Func<ClientOptions, ClientOptions> modifier);
 
     /// <summary>
@@ -24,9 +29,7 @@ public interface IBatchService
         CancellationToken cancellationToken = default
     );
 
-    /// <summary>
-    /// Gets info about a specific batch
-    /// </summary>
+    /// <inheritdoc cref="Retrieve(BatchRetrieveParams, CancellationToken)"/>
     Task<Batch> Retrieve(
         long batchID,
         BatchRetrieveParams? parameters = null,

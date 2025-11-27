@@ -9,8 +9,10 @@ using RecurseCenter.Models.HubVisits;
 
 namespace RecurseCenter.Services;
 
+/// <inheritdoc />
 public sealed class HubVisitService : IHubVisitService
 {
+    /// <inheritdoc/>
     public IHubVisitService WithOptions(Func<ClientOptions, ClientOptions> modifier)
     {
         return new HubVisitService(this._client.WithOptions(modifier));
@@ -23,6 +25,7 @@ public sealed class HubVisitService : IHubVisitService
         _client = client;
     }
 
+    /// <inheritdoc/>
     public async Task<HubVisit> Retrieve(
         HubVisitRetrieveParams parameters,
         CancellationToken cancellationToken = default
@@ -51,6 +54,7 @@ public sealed class HubVisitService : IHubVisitService
         return hubVisit;
     }
 
+    /// <inheritdoc/>
     public async Task<HubVisit> Retrieve(
 #if NET
         DateOnly
@@ -65,6 +69,7 @@ public sealed class HubVisitService : IHubVisitService
         return await this.Retrieve(parameters with { Date = date }, cancellationToken);
     }
 
+    /// <inheritdoc/>
     public async Task<HubVisit> Update(
         HubVisitUpdateParams parameters,
         CancellationToken cancellationToken = default
@@ -93,6 +98,7 @@ public sealed class HubVisitService : IHubVisitService
         return hubVisit;
     }
 
+    /// <inheritdoc/>
     public async Task<HubVisit> Update(
 #if NET
         DateOnly
@@ -107,6 +113,7 @@ public sealed class HubVisitService : IHubVisitService
         return await this.Update(parameters with { Date = date }, cancellationToken);
     }
 
+    /// <inheritdoc/>
     public async Task<List<HubVisit>> List(
         HubVisitListParams? parameters = null,
         CancellationToken cancellationToken = default
@@ -135,6 +142,7 @@ public sealed class HubVisitService : IHubVisitService
         return page;
     }
 
+    /// <inheritdoc/>
     public async Task Delete(
         HubVisitDeleteParams parameters,
         CancellationToken cancellationToken = default
@@ -155,6 +163,7 @@ public sealed class HubVisitService : IHubVisitService
             .ConfigureAwait(false);
     }
 
+    /// <inheritdoc/>
     public async Task Delete(
 #if NET
         DateOnly
@@ -169,6 +178,7 @@ public sealed class HubVisitService : IHubVisitService
         await this.Delete(parameters with { Date = date }, cancellationToken);
     }
 
+    /// <inheritdoc/>
     public async Task<HubVisit> UpdateNotes(
         HubVisitUpdateNotesParams parameters,
         CancellationToken cancellationToken = default
@@ -197,6 +207,7 @@ public sealed class HubVisitService : IHubVisitService
         return hubVisit;
     }
 
+    /// <inheritdoc/>
     public async Task<HubVisit> UpdateNotes(
 #if NET
         DateOnly

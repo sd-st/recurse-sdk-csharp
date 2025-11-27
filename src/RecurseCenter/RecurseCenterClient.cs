@@ -11,6 +11,7 @@ using RecurseCenter.Services;
 
 namespace RecurseCenter;
 
+/// <inheritdoc/>
 public sealed class RecurseCenterClient : IRecurseCenterClient
 {
     static readonly ThreadLocal<Random> _threadLocalRandom = new(() => new Random());
@@ -22,54 +23,63 @@ public sealed class RecurseCenterClient : IRecurseCenterClient
 
     readonly ClientOptions _options;
 
+    /// <inheritdoc/>
     public HttpClient HttpClient
     {
         get { return this._options.HttpClient; }
         init { this._options.HttpClient = value; }
     }
 
+    /// <inheritdoc/>
     public Uri BaseUrl
     {
         get { return this._options.BaseUrl; }
         init { this._options.BaseUrl = value; }
     }
 
+    /// <inheritdoc/>
     public bool ResponseValidation
     {
         get { return this._options.ResponseValidation; }
         init { this._options.ResponseValidation = value; }
     }
 
+    /// <inheritdoc/>
     public int? MaxRetries
     {
         get { return this._options.MaxRetries; }
         init { this._options.MaxRetries = value; }
     }
 
+    /// <inheritdoc/>
     public TimeSpan? Timeout
     {
         get { return this._options.Timeout; }
         init { this._options.Timeout = value; }
     }
 
+    /// <inheritdoc/>
     public string? APIKey
     {
         get { return this._options.APIKey; }
         init { this._options.APIKey = value; }
     }
 
+    /// <inheritdoc/>
     public string? Username
     {
         get { return this._options.Username; }
         init { this._options.Username = value; }
     }
 
+    /// <inheritdoc/>
     public string? Password
     {
         get { return this._options.Password; }
         init { this._options.Password = value; }
     }
 
+    /// <inheritdoc/>
     public IRecurseCenterClient WithOptions(Func<ClientOptions, ClientOptions> modifier)
     {
         return new RecurseCenterClient(modifier(this._options));
@@ -105,6 +115,7 @@ public sealed class RecurseCenterClient : IRecurseCenterClient
         get { return _hubVisits.Value; }
     }
 
+    /// <inheritdoc/>
     public async Task<HttpResponse> Execute<T>(
         HttpRequest<T> request,
         CancellationToken cancellationToken = default

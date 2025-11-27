@@ -14,6 +14,11 @@ namespace RecurseCenter.Services;
 /// </summary>
 public interface IProfileService
 {
+    /// <summary>
+    /// Returns a view of this service with the given option modifications applied.
+    ///
+    /// <para>The original service is not modified.</para>
+    /// </summary>
     IProfileService WithOptions(Func<ClientOptions, ClientOptions> modifier);
 
     /// <summary>
@@ -24,9 +29,7 @@ public interface IProfileService
         CancellationToken cancellationToken = default
     );
 
-    /// <summary>
-    /// Get a profile by person ID or email address
-    /// </summary>
+    /// <inheritdoc cref="Retrieve(ProfileRetrieveParams, CancellationToken)"/>
     Task<Profile> Retrieve(
         Identifier identifier,
         ProfileRetrieveParams? parameters = null,

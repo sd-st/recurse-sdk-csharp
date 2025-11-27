@@ -7,8 +7,10 @@ using RecurseCenter.Models.Tokens;
 
 namespace RecurseCenter.Services;
 
+/// <inheritdoc />
 public sealed class TokenService : ITokenService
 {
+    /// <inheritdoc/>
     public ITokenService WithOptions(Func<ClientOptions, ClientOptions> modifier)
     {
         return new TokenService(this._client.WithOptions(modifier));
@@ -21,6 +23,7 @@ public sealed class TokenService : ITokenService
         _client = client;
     }
 
+    /// <inheritdoc/>
     public async Task<TokenCreateResponse> Create(
         TokenCreateParams parameters,
         CancellationToken cancellationToken = default
