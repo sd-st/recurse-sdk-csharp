@@ -1058,7 +1058,7 @@ public sealed record class Profile : ModelBase
         }
     }
 
-    public List<Stint>? Stints
+    public IReadOnlyList<Stint>? Stints
     {
         get
         {
