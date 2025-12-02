@@ -155,6 +155,16 @@ public record class Identifier
             );
         }
     }
+
+    public virtual bool Equals(Identifier? other)
+    {
+        return other != null && JsonElement.DeepEquals(this.Json, other.Json);
+    }
+
+    public override int GetHashCode()
+    {
+        return 0;
+    }
 }
 
 sealed class IdentifierConverter : JsonConverter<Identifier>
