@@ -36,13 +36,7 @@ public sealed record class HubVisitUpdateParams : ParamsBase
     /// </summary>
     public string? AppData
     {
-        get
-        {
-            if (!this._rawBodyData.TryGetValue("app_data", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawBodyData, "app_data"); }
         init
         {
             if (value == null)
@@ -50,10 +44,7 @@ public sealed record class HubVisitUpdateParams : ParamsBase
                 return;
             }
 
-            this._rawBodyData["app_data"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawBodyData, "app_data", value);
         }
     }
 
@@ -62,13 +53,7 @@ public sealed record class HubVisitUpdateParams : ParamsBase
     /// </summary>
     public string? Notes
     {
-        get
-        {
-            if (!this._rawBodyData.TryGetValue("notes", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawBodyData, "notes"); }
         init
         {
             if (value == null)
@@ -76,10 +61,7 @@ public sealed record class HubVisitUpdateParams : ParamsBase
                 return;
             }
 
-            this._rawBodyData["notes"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawBodyData, "notes", value);
         }
     }
 

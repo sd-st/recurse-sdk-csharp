@@ -6,7 +6,6 @@ using System.Net.Http;
 using System.Text;
 using System.Text.Json;
 using RecurseCenter.Core;
-using RecurseCenter.Exceptions;
 
 namespace RecurseCenter.Models.HubVisits;
 
@@ -36,27 +35,8 @@ public sealed record class HubVisitUpdateNotesParams : ParamsBase
     /// </summary>
     public required string Notes
     {
-        get
-        {
-            if (!this._rawBodyData.TryGetValue("notes", out JsonElement element))
-                throw new RecurseCenterInvalidDataException(
-                    "'notes' cannot be null",
-                    new ArgumentOutOfRangeException("notes", "Missing required argument")
-                );
-
-            return JsonSerializer.Deserialize<string>(element, ModelBase.SerializerOptions)
-                ?? throw new RecurseCenterInvalidDataException(
-                    "'notes' cannot be null",
-                    new ArgumentNullException("notes")
-                );
-        }
-        init
-        {
-            this._rawBodyData["notes"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return ModelBase.GetNotNullClass<string>(this.RawBodyData, "notes"); }
+        init { ModelBase.Set(this._rawBodyData, "notes", value); }
     }
 
     public HubVisitUpdateNotesParams() { }

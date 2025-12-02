@@ -24,19 +24,13 @@ public sealed record class HubVisitListParams : ParamsBase
 #endif
     ? Date
     {
-        get
-        {
-            if (!this._rawQueryData.TryGetValue("date", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<
+        get { return ModelBase.GetNullableStruct<
 #if NET
             DateOnly
 #else
             DateTimeOffset
 #endif
-            ?>(element, ModelBase.SerializerOptions);
-        }
+            >(this.RawQueryData, "date"); }
         init
         {
             if (value == null)
@@ -44,10 +38,7 @@ public sealed record class HubVisitListParams : ParamsBase
                 return;
             }
 
-            this._rawQueryData["date"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawQueryData, "date", value);
         }
     }
 
@@ -62,19 +53,13 @@ public sealed record class HubVisitListParams : ParamsBase
 #endif
     ? EndDate
     {
-        get
-        {
-            if (!this._rawQueryData.TryGetValue("end_date", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<
+        get { return ModelBase.GetNullableStruct<
 #if NET
             DateOnly
 #else
             DateTimeOffset
 #endif
-            ?>(element, ModelBase.SerializerOptions);
-        }
+            >(this.RawQueryData, "end_date"); }
         init
         {
             if (value == null)
@@ -82,10 +67,7 @@ public sealed record class HubVisitListParams : ParamsBase
                 return;
             }
 
-            this._rawQueryData["end_date"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawQueryData, "end_date", value);
         }
     }
 
@@ -94,13 +76,7 @@ public sealed record class HubVisitListParams : ParamsBase
     /// </summary>
     public long? Page
     {
-        get
-        {
-            if (!this._rawQueryData.TryGetValue("page", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<long?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableStruct<long>(this.RawQueryData, "page"); }
         init
         {
             if (value == null)
@@ -108,10 +84,7 @@ public sealed record class HubVisitListParams : ParamsBase
                 return;
             }
 
-            this._rawQueryData["page"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawQueryData, "page", value);
         }
     }
 
@@ -120,13 +93,7 @@ public sealed record class HubVisitListParams : ParamsBase
     /// </summary>
     public long? PerPage
     {
-        get
-        {
-            if (!this._rawQueryData.TryGetValue("per_page", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<long?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableStruct<long>(this.RawQueryData, "per_page"); }
         init
         {
             if (value == null)
@@ -134,10 +101,7 @@ public sealed record class HubVisitListParams : ParamsBase
                 return;
             }
 
-            this._rawQueryData["per_page"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawQueryData, "per_page", value);
         }
     }
 
@@ -146,13 +110,7 @@ public sealed record class HubVisitListParams : ParamsBase
     /// </summary>
     public long? PersonID
     {
-        get
-        {
-            if (!this._rawQueryData.TryGetValue("person_id", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<long?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableStruct<long>(this.RawQueryData, "person_id"); }
         init
         {
             if (value == null)
@@ -160,10 +118,7 @@ public sealed record class HubVisitListParams : ParamsBase
                 return;
             }
 
-            this._rawQueryData["person_id"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawQueryData, "person_id", value);
         }
     }
 
@@ -178,19 +133,13 @@ public sealed record class HubVisitListParams : ParamsBase
 #endif
     ? StartDate
     {
-        get
-        {
-            if (!this._rawQueryData.TryGetValue("start_date", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<
+        get { return ModelBase.GetNullableStruct<
 #if NET
             DateOnly
 #else
             DateTimeOffset
 #endif
-            ?>(element, ModelBase.SerializerOptions);
-        }
+            >(this.RawQueryData, "start_date"); }
         init
         {
             if (value == null)
@@ -198,10 +147,7 @@ public sealed record class HubVisitListParams : ParamsBase
                 return;
             }
 
-            this._rawQueryData["start_date"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawQueryData, "start_date", value);
         }
     }
 
