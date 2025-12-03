@@ -48,7 +48,9 @@ public class HubVisitTest : TestBase
         DateTimeOffset expectedUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedUpdatedByApp = "updated_by_app";
 
-        Assert.True(JsonElement.DeepEquals(expectedAppData, model.AppData));
+        Assert.True(
+            model.AppData.HasValue && JsonElement.DeepEquals(expectedAppData, model.AppData.Value)
+        );
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
         Assert.Equal(expectedCreatedByApp, model.CreatedByApp);
         Assert.Equal(expectedDate, model.Date);
