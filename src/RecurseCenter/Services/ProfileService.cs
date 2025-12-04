@@ -9,7 +9,7 @@ using RecurseCenter.Models.Profiles;
 
 namespace RecurseCenter.Services;
 
-/// <inheritdoc />
+/// <inheritdoc/>
 public sealed class ProfileService : IProfileService
 {
     /// <inheritdoc/>

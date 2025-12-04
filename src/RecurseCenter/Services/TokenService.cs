@@ -7,7 +7,7 @@ using RecurseCenter.Models.Tokens;
 
 namespace RecurseCenter.Services;
 
-/// <inheritdoc />
+/// <inheritdoc/>
 public sealed class TokenService : ITokenService
 {
     /// <inheritdoc/>

@@ -628,6 +628,7 @@ public sealed record class Profile : ModelBase
         init { ModelBase.Set(this._rawData, "zulip_id", value); }
     }
 
+    /// <inheritdoc/>
     public override void Validate()
     {
         _ = this.ID;
@@ -703,6 +704,7 @@ public sealed record class Profile : ModelBase
     }
 #pragma warning restore CS8618
 
+    /// <inheritdoc cref="ProfileFromRaw.FromRawUnchecked"/>
     public static Profile FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
@@ -711,6 +713,7 @@ public sealed record class Profile : ModelBase
 
 class ProfileFromRaw : IFromRaw<Profile>
 {
+    /// <inheritdoc/>
     public Profile FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
         Profile.FromRawUnchecked(rawData);
 }
@@ -746,6 +749,7 @@ public sealed record class Company : ModelBase
         }
     }
 
+    /// <inheritdoc/>
     public override void Validate()
     {
         _ = this.ID;
@@ -767,6 +771,7 @@ public sealed record class Company : ModelBase
     }
 #pragma warning restore CS8618
 
+    /// <inheritdoc cref="CompanyFromRaw.FromRawUnchecked"/>
     public static Company FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
@@ -775,6 +780,7 @@ public sealed record class Company : ModelBase
 
 class CompanyFromRaw : IFromRaw<Company>
 {
+    /// <inheritdoc/>
     public Company FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
         Company.FromRawUnchecked(rawData);
 }
@@ -907,6 +913,7 @@ public sealed record class Stint : ModelBase
         }
     }
 
+    /// <inheritdoc/>
     public override void Validate()
     {
         _ = this.ID;
@@ -934,6 +941,7 @@ public sealed record class Stint : ModelBase
     }
 #pragma warning restore CS8618
 
+    /// <inheritdoc cref="StintFromRaw.FromRawUnchecked"/>
     public static Stint FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
@@ -942,6 +950,7 @@ public sealed record class Stint : ModelBase
 
 class StintFromRaw : IFromRaw<Stint>
 {
+    /// <inheritdoc/>
     public Stint FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
         Stint.FromRawUnchecked(rawData);
 }
@@ -1005,6 +1014,7 @@ public sealed record class Batch : ModelBase
         }
     }
 
+    /// <inheritdoc/>
     public override void Validate()
     {
         _ = this.ID;
@@ -1028,6 +1038,7 @@ public sealed record class Batch : ModelBase
     }
 #pragma warning restore CS8618
 
+    /// <inheritdoc cref="BatchFromRaw.FromRawUnchecked"/>
     public static Batch FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
@@ -1036,6 +1047,7 @@ public sealed record class Batch : ModelBase
 
 class BatchFromRaw : IFromRaw<Batch>
 {
+    /// <inheritdoc/>
     public Batch FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
         Batch.FromRawUnchecked(rawData);
 }

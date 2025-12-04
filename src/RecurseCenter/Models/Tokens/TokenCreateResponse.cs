@@ -59,6 +59,7 @@ public sealed record class TokenCreateResponse : ModelBase
         init { ModelBase.Set(this._rawData, "last_used_at", value); }
     }
 
+    /// <inheritdoc/>
     public override void Validate()
     {
         _ = this.ID;
@@ -82,6 +83,7 @@ public sealed record class TokenCreateResponse : ModelBase
     }
 #pragma warning restore CS8618
 
+    /// <inheritdoc cref="TokenCreateResponseFromRaw.FromRawUnchecked"/>
     public static TokenCreateResponse FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
@@ -92,6 +94,7 @@ public sealed record class TokenCreateResponse : ModelBase
 
 class TokenCreateResponseFromRaw : IFromRaw<TokenCreateResponse>
 {
+    /// <inheritdoc/>
     public TokenCreateResponse FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
         TokenCreateResponse.FromRawUnchecked(rawData);
 }

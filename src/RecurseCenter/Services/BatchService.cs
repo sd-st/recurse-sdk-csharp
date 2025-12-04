@@ -9,7 +9,7 @@ using RecurseCenter.Models.Batches;
 
 namespace RecurseCenter.Services;
 
-/// <inheritdoc />
+/// <inheritdoc/>
 public sealed class BatchService : IBatchService
 {
     /// <inheritdoc/>

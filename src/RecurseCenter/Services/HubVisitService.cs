@@ -9,7 +9,7 @@ using RecurseCenter.Models.HubVisits;
 
 namespace RecurseCenter.Services;
 
-/// <inheritdoc />
+/// <inheritdoc/>
 public sealed class HubVisitService : IHubVisitService
 {
     /// <inheritdoc/>

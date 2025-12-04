@@ -72,6 +72,7 @@ public sealed record class Location : ModelBase
         }
     }
 
+    /// <inheritdoc/>
     public override void Validate()
     {
         _ = this.ID;
@@ -96,6 +97,7 @@ public sealed record class Location : ModelBase
     }
 #pragma warning restore CS8618
 
+    /// <inheritdoc cref="LocationFromRaw.FromRawUnchecked"/>
     public static Location FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
@@ -104,6 +106,7 @@ public sealed record class Location : ModelBase
 
 class LocationFromRaw : IFromRaw<Location>
 {
+    /// <inheritdoc/>
     public Location FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
         Location.FromRawUnchecked(rawData);
 }

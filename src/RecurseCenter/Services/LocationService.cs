@@ -8,7 +8,7 @@ using RecurseCenter.Models.Locations;
 
 namespace RecurseCenter.Services;
 
-/// <inheritdoc />
+/// <inheritdoc/>
 public sealed class LocationService : ILocationService
 {
     /// <inheritdoc/>

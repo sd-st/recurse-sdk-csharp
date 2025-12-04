@@ -119,6 +119,7 @@ public sealed record class HubVisit : ModelBase
         init { ModelBase.Set(this._rawData, "updated_by_app", value); }
     }
 
+    /// <inheritdoc/>
     public override void Validate()
     {
         _ = this.AppData;
@@ -146,6 +147,7 @@ public sealed record class HubVisit : ModelBase
     }
 #pragma warning restore CS8618
 
+    /// <inheritdoc cref="HubVisitFromRaw.FromRawUnchecked"/>
     public static HubVisit FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
@@ -154,6 +156,7 @@ public sealed record class HubVisit : ModelBase
 
 class HubVisitFromRaw : IFromRaw<HubVisit>
 {
+    /// <inheritdoc/>
     public HubVisit FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
         HubVisit.FromRawUnchecked(rawData);
 }
@@ -189,6 +192,7 @@ public sealed record class Person : ModelBase
         }
     }
 
+    /// <inheritdoc/>
     public override void Validate()
     {
         _ = this.ID;
@@ -210,6 +214,7 @@ public sealed record class Person : ModelBase
     }
 #pragma warning restore CS8618
 
+    /// <inheritdoc cref="PersonFromRaw.FromRawUnchecked"/>
     public static Person FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
@@ -218,6 +223,7 @@ public sealed record class Person : ModelBase
 
 class PersonFromRaw : IFromRaw<Person>
 {
+    /// <inheritdoc/>
     public Person FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
         Person.FromRawUnchecked(rawData);
 }
