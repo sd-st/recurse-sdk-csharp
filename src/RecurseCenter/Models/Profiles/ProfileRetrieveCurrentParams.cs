@@ -15,6 +15,9 @@ public sealed record class ProfileRetrieveCurrentParams : ParamsBase
 {
     public ProfileRetrieveCurrentParams() { }
 
+    public ProfileRetrieveCurrentParams(ProfileRetrieveCurrentParams profileRetrieveCurrentParams)
+        : base(profileRetrieveCurrentParams) { }
+
     public ProfileRetrieveCurrentParams(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData

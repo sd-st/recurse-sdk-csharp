@@ -691,6 +691,9 @@ public sealed record class Profile : ModelBase
 
     public Profile() { }
 
+    public Profile(Profile profile)
+        : base(profile) { }
+
     public Profile(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = [.. rawData];
@@ -757,6 +760,9 @@ public sealed record class Company : ModelBase
     }
 
     public Company() { }
+
+    public Company(Company company)
+        : base(company) { }
 
     public Company(IReadOnlyDictionary<string, JsonElement> rawData)
     {
@@ -928,6 +934,9 @@ public sealed record class Stint : ModelBase
 
     public Stint() { }
 
+    public Stint(Stint stint)
+        : base(stint) { }
+
     public Stint(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = [.. rawData];
@@ -1024,6 +1033,9 @@ public sealed record class Batch : ModelBase
     }
 
     public Batch() { }
+
+    public Batch(Batch batch)
+        : base(batch) { }
 
     public Batch(IReadOnlyDictionary<string, JsonElement> rawData)
     {

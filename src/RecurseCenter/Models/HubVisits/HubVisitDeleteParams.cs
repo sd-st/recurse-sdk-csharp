@@ -25,6 +25,9 @@ public sealed record class HubVisitDeleteParams : ParamsBase
 
     public HubVisitDeleteParams() { }
 
+    public HubVisitDeleteParams(HubVisitDeleteParams hubVisitDeleteParams)
+        : base(hubVisitDeleteParams) { }
+
     public HubVisitDeleteParams(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData

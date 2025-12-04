@@ -32,6 +32,12 @@ public sealed record class TokenCreateParams : ParamsBase
 
     public TokenCreateParams() { }
 
+    public TokenCreateParams(TokenCreateParams tokenCreateParams)
+        : base(tokenCreateParams)
+    {
+        this._rawBodyData = [.. tokenCreateParams._rawBodyData];
+    }
+
     public TokenCreateParams(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData,

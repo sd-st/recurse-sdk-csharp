@@ -41,6 +41,12 @@ public sealed record class HubVisitUpdateNotesParams : ParamsBase
 
     public HubVisitUpdateNotesParams() { }
 
+    public HubVisitUpdateNotesParams(HubVisitUpdateNotesParams hubVisitUpdateNotesParams)
+        : base(hubVisitUpdateNotesParams)
+    {
+        this._rawBodyData = [.. hubVisitUpdateNotesParams._rawBodyData];
+    }
+
     public HubVisitUpdateNotesParams(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData,

@@ -25,6 +25,9 @@ public sealed record class HubVisitRetrieveParams : ParamsBase
 
     public HubVisitRetrieveParams() { }
 
+    public HubVisitRetrieveParams(HubVisitRetrieveParams hubVisitRetrieveParams)
+        : base(hubVisitRetrieveParams) { }
+
     public HubVisitRetrieveParams(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData

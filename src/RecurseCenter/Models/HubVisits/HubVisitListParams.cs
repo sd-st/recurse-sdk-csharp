@@ -153,6 +153,9 @@ public sealed record class HubVisitListParams : ParamsBase
 
     public HubVisitListParams() { }
 
+    public HubVisitListParams(HubVisitListParams hubVisitListParams)
+        : base(hubVisitListParams) { }
+
     public HubVisitListParams(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData

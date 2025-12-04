@@ -49,6 +49,9 @@ public sealed record class LocationListParams : ParamsBase
 
     public LocationListParams() { }
 
+    public LocationListParams(LocationListParams locationListParams)
+        : base(locationListParams) { }
+
     public LocationListParams(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData

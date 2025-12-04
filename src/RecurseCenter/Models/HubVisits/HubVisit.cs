@@ -134,6 +134,9 @@ public sealed record class HubVisit : ModelBase
 
     public HubVisit() { }
 
+    public HubVisit(HubVisit hubVisit)
+        : base(hubVisit) { }
+
     public HubVisit(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = [.. rawData];
@@ -200,6 +203,9 @@ public sealed record class Person : ModelBase
     }
 
     public Person() { }
+
+    public Person(Person person)
+        : base(person) { }
 
     public Person(IReadOnlyDictionary<string, JsonElement> rawData)
     {

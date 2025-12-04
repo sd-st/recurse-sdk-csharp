@@ -70,6 +70,9 @@ public sealed record class TokenCreateResponse : ModelBase
 
     public TokenCreateResponse() { }
 
+    public TokenCreateResponse(TokenCreateResponse tokenCreateResponse)
+        : base(tokenCreateResponse) { }
+
     public TokenCreateResponse(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = [.. rawData];

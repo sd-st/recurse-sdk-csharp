@@ -141,6 +141,9 @@ public sealed record class ProfileListParams : ParamsBase
 
     public ProfileListParams() { }
 
+    public ProfileListParams(ProfileListParams profileListParams)
+        : base(profileListParams) { }
+
     public ProfileListParams(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData

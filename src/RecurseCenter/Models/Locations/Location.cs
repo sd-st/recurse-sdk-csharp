@@ -84,6 +84,9 @@ public sealed record class Location : ModelBase
 
     public Location() { }
 
+    public Location(Location location)
+        : base(location) { }
+
     public Location(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = [.. rawData];

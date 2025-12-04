@@ -102,6 +102,9 @@ public sealed record class Batch : ModelBase
 
     public Batch() { }
 
+    public Batch(Batch batch)
+        : base(batch) { }
+
     public Batch(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = [.. rawData];
