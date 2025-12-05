@@ -79,6 +79,8 @@ public sealed class RecurseCenterClient : IRecurseCenterClient
         init { this._options.Password = value; }
     }
 
+    internal static HttpMethod PatchMethod = new("PATCH");
+
     /// <inheritdoc/>
     public IRecurseCenterClient WithOptions(Func<ClientOptions, ClientOptions> modifier)
     {

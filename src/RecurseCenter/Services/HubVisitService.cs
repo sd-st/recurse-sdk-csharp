@@ -82,7 +82,7 @@ public sealed class HubVisitService : IHubVisitService
 
         HttpRequest<HubVisitUpdateParams> request = new()
         {
-            Method = new HttpMethod("PATCH"),
+            Method = RecurseCenterClient.PatchMethod,
             Params = parameters,
         };
         using var response = await this
@@ -191,7 +191,7 @@ public sealed class HubVisitService : IHubVisitService
 
         HttpRequest<HubVisitUpdateNotesParams> request = new()
         {
-            Method = new HttpMethod("PATCH"),
+            Method = RecurseCenterClient.PatchMethod,
             Params = parameters,
         };
         using var response = await this
