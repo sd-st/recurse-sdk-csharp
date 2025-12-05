@@ -9,7 +9,8 @@ public class HubVisitServiceTest : TestBase
     public async Task Retrieve_Works()
     {
         var hubVisit = await this.client.HubVisits.Retrieve(
-            new() { PersonID = 0, Date = DateOnly.Parse("2019-12-27") }
+            DateOnly.Parse("2019-12-27"),
+            new() { PersonID = 0 }
         );
         hubVisit.Validate();
     }
@@ -18,7 +19,8 @@ public class HubVisitServiceTest : TestBase
     public async Task Update_Works()
     {
         var hubVisit = await this.client.HubVisits.Update(
-            new() { PersonID = 0, Date = DateOnly.Parse("2019-12-27") }
+            DateOnly.Parse("2019-12-27"),
+            new() { PersonID = 0 }
         );
         hubVisit.Validate();
     }
@@ -36,21 +38,15 @@ public class HubVisitServiceTest : TestBase
     [Fact(Skip = "Prism tests are disabled")]
     public async Task Delete_Works()
     {
-        await this.client.HubVisits.Delete(
-            new() { PersonID = 0, Date = DateOnly.Parse("2019-12-27") }
-        );
+        await this.client.HubVisits.Delete(DateOnly.Parse("2019-12-27"), new() { PersonID = 0 });
     }
 
     [Fact(Skip = "Prism tests are disabled")]
     public async Task UpdateNotes_Works()
     {
         var hubVisit = await this.client.HubVisits.UpdateNotes(
-            new()
-            {
-                PersonID = 0,
-                Date = DateOnly.Parse("2019-12-27"),
-                Notes = "notes",
-            }
+            DateOnly.Parse("2019-12-27"),
+            new() { PersonID = 0, Notes = "notes" }
         );
         hubVisit.Validate();
     }

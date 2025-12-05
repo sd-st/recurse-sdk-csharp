@@ -4,6 +4,7 @@ using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 using RecurseCenter.Core;
+using RecurseCenter.Exceptions;
 using RecurseCenter.Models.Batches;
 
 namespace RecurseCenter.Services;
@@ -27,6 +28,11 @@ public sealed class BatchService : IBatchService
         CancellationToken cancellationToken = default
     )
     {
+        if (parameters.BatchID == null)
+        {
+            throw new RecurseCenterInvalidDataException("'parameters.BatchID' cannot be null");
+        }
+
         HttpRequest<BatchRetrieveParams> request = new()
         {
             Method = HttpMethod.Get,
@@ -41,6 +47,17 @@ public sealed class BatchService : IBatchService
             batch.Validate();
         }
         return batch;
+    }
+
+    public async Task<Batch> Retrieve(
+        long batchID,
+        BatchRetrieveParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return await this.Retrieve(parameters with { BatchID = batchID }, cancellationToken);
     }
 
     public async Task<List<Batch>> List(

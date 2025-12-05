@@ -4,6 +4,7 @@ using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 using RecurseCenter.Core;
+using RecurseCenter.Exceptions;
 using RecurseCenter.Models.HubVisits;
 
 namespace RecurseCenter.Services;
@@ -27,6 +28,11 @@ public sealed class HubVisitService : IHubVisitService
         CancellationToken cancellationToken = default
     )
     {
+        if (parameters.Date == null)
+        {
+            throw new RecurseCenterInvalidDataException("'parameters.Date' cannot be null");
+        }
+
         HttpRequest<HubVisitRetrieveParams> request = new()
         {
             Method = HttpMethod.Get,
@@ -45,11 +51,25 @@ public sealed class HubVisitService : IHubVisitService
         return hubVisit;
     }
 
+    public async Task<HubVisit> Retrieve(
+        DateOnly date,
+        HubVisitRetrieveParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        return await this.Retrieve(parameters with { Date = date }, cancellationToken);
+    }
+
     public async Task<HubVisit> Update(
         HubVisitUpdateParams parameters,
         CancellationToken cancellationToken = default
     )
     {
+        if (parameters.Date == null)
+        {
+            throw new RecurseCenterInvalidDataException("'parameters.Date' cannot be null");
+        }
+
         HttpRequest<HubVisitUpdateParams> request = new()
         {
             Method = HttpMethod.Patch,
@@ -66,6 +86,15 @@ public sealed class HubVisitService : IHubVisitService
             hubVisit.Validate();
         }
         return hubVisit;
+    }
+
+    public async Task<HubVisit> Update(
+        DateOnly date,
+        HubVisitUpdateParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        return await this.Update(parameters with { Date = date }, cancellationToken);
     }
 
     public async Task<List<HubVisit>> List(
@@ -101,6 +130,11 @@ public sealed class HubVisitService : IHubVisitService
         CancellationToken cancellationToken = default
     )
     {
+        if (parameters.Date == null)
+        {
+            throw new RecurseCenterInvalidDataException("'parameters.Date' cannot be null");
+        }
+
         HttpRequest<HubVisitDeleteParams> request = new()
         {
             Method = HttpMethod.Delete,
@@ -111,11 +145,25 @@ public sealed class HubVisitService : IHubVisitService
             .ConfigureAwait(false);
     }
 
+    public async Task Delete(
+        DateOnly date,
+        HubVisitDeleteParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        await this.Delete(parameters with { Date = date }, cancellationToken);
+    }
+
     public async Task<HubVisit> UpdateNotes(
         HubVisitUpdateNotesParams parameters,
         CancellationToken cancellationToken = default
     )
     {
+        if (parameters.Date == null)
+        {
+            throw new RecurseCenterInvalidDataException("'parameters.Date' cannot be null");
+        }
+
         HttpRequest<HubVisitUpdateNotesParams> request = new()
         {
             Method = HttpMethod.Patch,
@@ -132,5 +180,14 @@ public sealed class HubVisitService : IHubVisitService
             hubVisit.Validate();
         }
         return hubVisit;
+    }
+
+    public async Task<HubVisit> UpdateNotes(
+        DateOnly date,
+        HubVisitUpdateNotesParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        return await this.UpdateNotes(parameters with { Date = date }, cancellationToken);
     }
 }

@@ -34,10 +34,13 @@ See the [`examples`](examples) directory for complete and runnable examples.
 ```csharp
 using System;
 using RecurseCenter;
+using RecurseCenter.Models.Profiles;
 
 RecurseCenterClient client = new();
 
-var page = await client.Profiles.List();
+ProfileListParams parameters = new();
+
+var page = await client.Profiles.List(parameters);
 
 Console.WriteLine(page);
 ```
@@ -87,7 +90,7 @@ var page = await client
             Timeout = TimeSpan.FromSeconds(42),
         }
     )
-    .Profiles.List();
+    .Profiles.List(parameters);
 
 Console.WriteLine(page);
 ```
@@ -162,7 +165,7 @@ var page = await client
     .WithOptions(options =>
         options with { MaxRetries = 3 }
     )
-    .Profiles.List();
+    .Profiles.List(parameters);
 
 Console.WriteLine(page);
 ```
@@ -189,7 +192,7 @@ var page = await client
     .WithOptions(options =>
         options with { Timeout = TimeSpan.FromSeconds(42) }
     )
-    .Profiles.List();
+    .Profiles.List(parameters);
 
 Console.WriteLine(page);
 ```

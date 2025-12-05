@@ -7,7 +7,7 @@ public class ProfileServiceTest : TestBase
     [Fact(Skip = "Prism tests are disabled")]
     public async Task Retrieve_Works()
     {
-        var profile = await this.client.Profiles.Retrieve(new() { Identifier = 0 });
+        var profile = await this.client.Profiles.Retrieve(0);
         profile.Validate();
     }
 

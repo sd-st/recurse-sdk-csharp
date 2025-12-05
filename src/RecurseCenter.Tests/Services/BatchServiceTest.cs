@@ -7,7 +7,7 @@ public class BatchServiceTest : TestBase
     [Fact(Skip = "Prism tests are disabled")]
     public async Task Retrieve_Works()
     {
-        var batch = await this.client.Batches.Retrieve(new() { BatchID = 0 });
+        var batch = await this.client.Batches.Retrieve(0);
         batch.Validate();
     }
 

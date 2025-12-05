@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.4.0 (2025-12-01)
+
+Full Changelog: [v0.3.0...v0.4.0](https://github.com/recursecenter/recurse-sdk-csharp/compare/v0.3.0...v0.4.0)
+
+### Features
+
+* **client:** additional methods for positional params ([6e0d597](https://github.com/recursecenter/recurse-sdk-csharp/commit/6e0d59720316aa3f0249d2e56834a451000ee6b9))
+
+
+### Bug Fixes
+
+* **internal:** don't format csproj files ([f26f264](https://github.com/recursecenter/recurse-sdk-csharp/commit/f26f264be782497c69aab4ddabfb9b40174f3e77))
+* **internal:** install csharpier during ci lint phase ([aaab362](https://github.com/recursecenter/recurse-sdk-csharp/commit/aaab362ecedf967cbd2f3af88567b70c22caebca))
+* **internal:** minor project fixes ([718e42f](https://github.com/recursecenter/recurse-sdk-csharp/commit/718e42f68e2073fe5a705a40c8fe5a0d7c411817))
+
+
+### Chores
+
+* **client:** change name of underlying properties for models and params ([977bb1c](https://github.com/recursecenter/recurse-sdk-csharp/commit/977bb1c3d70f07290a904c2b5f9f2b9fdfdc159b))
+* **internal:** update release please config ([e7a42fd](https://github.com/recursecenter/recurse-sdk-csharp/commit/e7a42fd6cc6f54a0146550ec974d6826e53b204d))
+
+
+### Refactors
+
+* **internal:** remove abstract static methods ([43bd6a9](https://github.com/recursecenter/recurse-sdk-csharp/commit/43bd6a95ed4ec4c677f43bfed2ad81a88662f575))
+
 ## 0.3.0 (2025-11-19)
 
 Full Changelog: [v0.2.0...v0.3.0](https://github.com/recursecenter/recurse-sdk-csharp/compare/v0.2.0...v0.3.0)

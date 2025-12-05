@@ -8,14 +8,14 @@ using RecurseCenter.Core;
 
 namespace RecurseCenter.Models.HubVisits;
 
-[JsonConverter(typeof(ModelConverter<HubVisit>))]
-public sealed record class HubVisit : ModelBase, IFromRaw<HubVisit>
+[JsonConverter(typeof(ModelConverter<HubVisit, HubVisitFromRaw>))]
+public sealed record class HubVisit : ModelBase
 {
     public JsonElement? AppData
     {
         get
         {
-            if (!this._properties.TryGetValue("app_data", out JsonElement element))
+            if (!this._rawData.TryGetValue("app_data", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<JsonElement?>(element, ModelBase.SerializerOptions);
@@ -27,7 +27,7 @@ public sealed record class HubVisit : ModelBase, IFromRaw<HubVisit>
                 return;
             }
 
-            this._properties["app_data"] = JsonSerializer.SerializeToElement(
+            this._rawData["app_data"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -38,7 +38,7 @@ public sealed record class HubVisit : ModelBase, IFromRaw<HubVisit>
     {
         get
         {
-            if (!this._properties.TryGetValue("created_at", out JsonElement element))
+            if (!this._rawData.TryGetValue("created_at", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<DateTimeOffset?>(
@@ -53,7 +53,7 @@ public sealed record class HubVisit : ModelBase, IFromRaw<HubVisit>
                 return;
             }
 
-            this._properties["created_at"] = JsonSerializer.SerializeToElement(
+            this._rawData["created_at"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -64,14 +64,14 @@ public sealed record class HubVisit : ModelBase, IFromRaw<HubVisit>
     {
         get
         {
-            if (!this._properties.TryGetValue("created_by_app", out JsonElement element))
+            if (!this._rawData.TryGetValue("created_by_app", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
         init
         {
-            this._properties["created_by_app"] = JsonSerializer.SerializeToElement(
+            this._rawData["created_by_app"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -82,7 +82,7 @@ public sealed record class HubVisit : ModelBase, IFromRaw<HubVisit>
     {
         get
         {
-            if (!this._properties.TryGetValue("date", out JsonElement element))
+            if (!this._rawData.TryGetValue("date", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<DateOnly?>(element, ModelBase.SerializerOptions);
@@ -94,7 +94,7 @@ public sealed record class HubVisit : ModelBase, IFromRaw<HubVisit>
                 return;
             }
 
-            this._properties["date"] = JsonSerializer.SerializeToElement(
+            this._rawData["date"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -105,7 +105,7 @@ public sealed record class HubVisit : ModelBase, IFromRaw<HubVisit>
     {
         get
         {
-            if (!this._properties.TryGetValue("notes", out JsonElement element))
+            if (!this._rawData.TryGetValue("notes", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
@@ -117,7 +117,7 @@ public sealed record class HubVisit : ModelBase, IFromRaw<HubVisit>
                 return;
             }
 
-            this._properties["notes"] = JsonSerializer.SerializeToElement(
+            this._rawData["notes"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -128,7 +128,7 @@ public sealed record class HubVisit : ModelBase, IFromRaw<HubVisit>
     {
         get
         {
-            if (!this._properties.TryGetValue("person", out JsonElement element))
+            if (!this._rawData.TryGetValue("person", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<Person?>(element, ModelBase.SerializerOptions);
@@ -140,7 +140,7 @@ public sealed record class HubVisit : ModelBase, IFromRaw<HubVisit>
                 return;
             }
 
-            this._properties["person"] = JsonSerializer.SerializeToElement(
+            this._rawData["person"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -151,7 +151,7 @@ public sealed record class HubVisit : ModelBase, IFromRaw<HubVisit>
     {
         get
         {
-            if (!this._properties.TryGetValue("updated_at", out JsonElement element))
+            if (!this._rawData.TryGetValue("updated_at", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<DateTimeOffset?>(
@@ -166,7 +166,7 @@ public sealed record class HubVisit : ModelBase, IFromRaw<HubVisit>
                 return;
             }
 
-            this._properties["updated_at"] = JsonSerializer.SerializeToElement(
+            this._rawData["updated_at"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -177,14 +177,14 @@ public sealed record class HubVisit : ModelBase, IFromRaw<HubVisit>
     {
         get
         {
-            if (!this._properties.TryGetValue("updated_by_app", out JsonElement element))
+            if (!this._rawData.TryGetValue("updated_by_app", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
         }
         init
         {
-            this._properties["updated_by_app"] = JsonSerializer.SerializeToElement(
+            this._rawData["updated_by_app"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -205,33 +205,39 @@ public sealed record class HubVisit : ModelBase, IFromRaw<HubVisit>
 
     public HubVisit() { }
 
-    public HubVisit(IReadOnlyDictionary<string, JsonElement> properties)
+    public HubVisit(IReadOnlyDictionary<string, JsonElement> rawData)
     {
-        this._properties = [.. properties];
+        this._rawData = [.. rawData];
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    HubVisit(FrozenDictionary<string, JsonElement> properties)
+    HubVisit(FrozenDictionary<string, JsonElement> rawData)
     {
-        this._properties = [.. properties];
+        this._rawData = [.. rawData];
     }
 #pragma warning restore CS8618
 
-    public static HubVisit FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> properties)
+    public static HubVisit FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
     {
-        return new(FrozenDictionary.ToFrozenDictionary(properties));
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
     }
 }
 
-[JsonConverter(typeof(ModelConverter<Person>))]
-public sealed record class Person : ModelBase, IFromRaw<Person>
+class HubVisitFromRaw : IFromRaw<HubVisit>
+{
+    public HubVisit FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        HubVisit.FromRawUnchecked(rawData);
+}
+
+[JsonConverter(typeof(ModelConverter<Person, PersonFromRaw>))]
+public sealed record class Person : ModelBase
 {
     public long? ID
     {
         get
         {
-            if (!this._properties.TryGetValue("id", out JsonElement element))
+            if (!this._rawData.TryGetValue("id", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<long?>(element, ModelBase.SerializerOptions);
@@ -243,7 +249,7 @@ public sealed record class Person : ModelBase, IFromRaw<Person>
                 return;
             }
 
-            this._properties["id"] = JsonSerializer.SerializeToElement(
+            this._rawData["id"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -254,7 +260,7 @@ public sealed record class Person : ModelBase, IFromRaw<Person>
     {
         get
         {
-            if (!this._properties.TryGetValue("name", out JsonElement element))
+            if (!this._rawData.TryGetValue("name", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
@@ -266,7 +272,7 @@ public sealed record class Person : ModelBase, IFromRaw<Person>
                 return;
             }
 
-            this._properties["name"] = JsonSerializer.SerializeToElement(
+            this._rawData["name"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -281,21 +287,27 @@ public sealed record class Person : ModelBase, IFromRaw<Person>
 
     public Person() { }
 
-    public Person(IReadOnlyDictionary<string, JsonElement> properties)
+    public Person(IReadOnlyDictionary<string, JsonElement> rawData)
     {
-        this._properties = [.. properties];
+        this._rawData = [.. rawData];
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    Person(FrozenDictionary<string, JsonElement> properties)
+    Person(FrozenDictionary<string, JsonElement> rawData)
     {
-        this._properties = [.. properties];
+        this._rawData = [.. rawData];
     }
 #pragma warning restore CS8618
 
-    public static Person FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> properties)
+    public static Person FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
     {
-        return new(FrozenDictionary.ToFrozenDictionary(properties));
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
     }
+}
+
+class PersonFromRaw : IFromRaw<Person>
+{
+    public Person FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        Person.FromRawUnchecked(rawData);
 }

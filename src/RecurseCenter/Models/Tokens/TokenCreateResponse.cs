@@ -8,14 +8,14 @@ using RecurseCenter.Core;
 
 namespace RecurseCenter.Models.Tokens;
 
-[JsonConverter(typeof(ModelConverter<TokenCreateResponse>))]
-public sealed record class TokenCreateResponse : ModelBase, IFromRaw<TokenCreateResponse>
+[JsonConverter(typeof(ModelConverter<TokenCreateResponse, TokenCreateResponseFromRaw>))]
+public sealed record class TokenCreateResponse : ModelBase
 {
     public long? ID
     {
         get
         {
-            if (!this._properties.TryGetValue("id", out JsonElement element))
+            if (!this._rawData.TryGetValue("id", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<long?>(element, ModelBase.SerializerOptions);
@@ -27,7 +27,7 @@ public sealed record class TokenCreateResponse : ModelBase, IFromRaw<TokenCreate
                 return;
             }
 
-            this._properties["id"] = JsonSerializer.SerializeToElement(
+            this._rawData["id"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -38,7 +38,7 @@ public sealed record class TokenCreateResponse : ModelBase, IFromRaw<TokenCreate
     {
         get
         {
-            if (!this._properties.TryGetValue("token", out JsonElement element))
+            if (!this._rawData.TryGetValue("token", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
@@ -50,7 +50,7 @@ public sealed record class TokenCreateResponse : ModelBase, IFromRaw<TokenCreate
                 return;
             }
 
-            this._properties["token"] = JsonSerializer.SerializeToElement(
+            this._rawData["token"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -61,7 +61,7 @@ public sealed record class TokenCreateResponse : ModelBase, IFromRaw<TokenCreate
     {
         get
         {
-            if (!this._properties.TryGetValue("description", out JsonElement element))
+            if (!this._rawData.TryGetValue("description", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
@@ -73,7 +73,7 @@ public sealed record class TokenCreateResponse : ModelBase, IFromRaw<TokenCreate
                 return;
             }
 
-            this._properties["description"] = JsonSerializer.SerializeToElement(
+            this._rawData["description"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -84,7 +84,7 @@ public sealed record class TokenCreateResponse : ModelBase, IFromRaw<TokenCreate
     {
         get
         {
-            if (!this._properties.TryGetValue("last_used_at", out JsonElement element))
+            if (!this._rawData.TryGetValue("last_used_at", out JsonElement element))
                 return null;
 
             return JsonSerializer.Deserialize<DateTimeOffset?>(
@@ -94,7 +94,7 @@ public sealed record class TokenCreateResponse : ModelBase, IFromRaw<TokenCreate
         }
         init
         {
-            this._properties["last_used_at"] = JsonSerializer.SerializeToElement(
+            this._rawData["last_used_at"] = JsonSerializer.SerializeToElement(
                 value,
                 ModelBase.SerializerOptions
             );
@@ -111,23 +111,29 @@ public sealed record class TokenCreateResponse : ModelBase, IFromRaw<TokenCreate
 
     public TokenCreateResponse() { }
 
-    public TokenCreateResponse(IReadOnlyDictionary<string, JsonElement> properties)
+    public TokenCreateResponse(IReadOnlyDictionary<string, JsonElement> rawData)
     {
-        this._properties = [.. properties];
+        this._rawData = [.. rawData];
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    TokenCreateResponse(FrozenDictionary<string, JsonElement> properties)
+    TokenCreateResponse(FrozenDictionary<string, JsonElement> rawData)
     {
-        this._properties = [.. properties];
+        this._rawData = [.. rawData];
     }
 #pragma warning restore CS8618
 
     public static TokenCreateResponse FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> properties
+        IReadOnlyDictionary<string, JsonElement> rawData
     )
     {
-        return new(FrozenDictionary.ToFrozenDictionary(properties));
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
     }
+}
+
+class TokenCreateResponseFromRaw : IFromRaw<TokenCreateResponse>
+{
+    public TokenCreateResponse FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        TokenCreateResponse.FromRawUnchecked(rawData);
 }
