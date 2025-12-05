@@ -23,7 +23,13 @@ public sealed record class HubVisitUpdateNotesParams : ParamsBase
 
     public required long PersonID { get; init; }
 
-    public DateOnly? Date { get; init; }
+    public
+#if NET
+    DateOnly
+#else
+    DateTimeOffset
+#endif
+    ? Date { get; init; }
 
     /// <summary>
     /// Overwrites existing notes

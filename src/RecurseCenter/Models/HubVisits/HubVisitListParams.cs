@@ -16,14 +16,26 @@ public sealed record class HubVisitListParams : ParamsBase
     /// <summary>
     /// Only show visits on this date
     /// </summary>
-    public DateOnly? Date
+    public
+#if NET
+    DateOnly
+#else
+    DateTimeOffset
+#endif
+    ? Date
     {
         get
         {
             if (!this._rawQueryData.TryGetValue("date", out JsonElement element))
                 return null;
 
-            return JsonSerializer.Deserialize<DateOnly?>(element, ModelBase.SerializerOptions);
+            return JsonSerializer.Deserialize<
+#if NET
+            DateOnly
+#else
+            DateTimeOffset
+#endif
+            ?>(element, ModelBase.SerializerOptions);
         }
         init
         {
@@ -42,14 +54,26 @@ public sealed record class HubVisitListParams : ParamsBase
     /// <summary>
     /// Inclusive
     /// </summary>
-    public DateOnly? EndDate
+    public
+#if NET
+    DateOnly
+#else
+    DateTimeOffset
+#endif
+    ? EndDate
     {
         get
         {
             if (!this._rawQueryData.TryGetValue("end_date", out JsonElement element))
                 return null;
 
-            return JsonSerializer.Deserialize<DateOnly?>(element, ModelBase.SerializerOptions);
+            return JsonSerializer.Deserialize<
+#if NET
+            DateOnly
+#else
+            DateTimeOffset
+#endif
+            ?>(element, ModelBase.SerializerOptions);
         }
         init
         {
@@ -146,14 +170,26 @@ public sealed record class HubVisitListParams : ParamsBase
     /// <summary>
     /// Inclusive; defaults to today in America/New_York
     /// </summary>
-    public DateOnly? StartDate
+    public
+#if NET
+    DateOnly
+#else
+    DateTimeOffset
+#endif
+    ? StartDate
     {
         get
         {
             if (!this._rawQueryData.TryGetValue("start_date", out JsonElement element))
                 return null;
 
-            return JsonSerializer.Deserialize<DateOnly?>(element, ModelBase.SerializerOptions);
+            return JsonSerializer.Deserialize<
+#if NET
+            DateOnly
+#else
+            DateTimeOffset
+#endif
+            ?>(element, ModelBase.SerializerOptions);
         }
         init
         {

@@ -52,7 +52,12 @@ public sealed class HubVisitService : IHubVisitService
     }
 
     public async Task<HubVisit> Retrieve(
-        DateOnly date,
+#if NET
+        DateOnly
+#else
+        DateTimeOffset
+#endif
+        date,
         HubVisitRetrieveParams parameters,
         CancellationToken cancellationToken = default
     )
@@ -72,7 +77,7 @@ public sealed class HubVisitService : IHubVisitService
 
         HttpRequest<HubVisitUpdateParams> request = new()
         {
-            Method = HttpMethod.Patch,
+            Method = new HttpMethod("PATCH"),
             Params = parameters,
         };
         using var response = await this
@@ -89,7 +94,12 @@ public sealed class HubVisitService : IHubVisitService
     }
 
     public async Task<HubVisit> Update(
-        DateOnly date,
+#if NET
+        DateOnly
+#else
+        DateTimeOffset
+#endif
+        date,
         HubVisitUpdateParams parameters,
         CancellationToken cancellationToken = default
     )
@@ -146,7 +156,12 @@ public sealed class HubVisitService : IHubVisitService
     }
 
     public async Task Delete(
-        DateOnly date,
+#if NET
+        DateOnly
+#else
+        DateTimeOffset
+#endif
+        date,
         HubVisitDeleteParams parameters,
         CancellationToken cancellationToken = default
     )
@@ -166,7 +181,7 @@ public sealed class HubVisitService : IHubVisitService
 
         HttpRequest<HubVisitUpdateNotesParams> request = new()
         {
-            Method = HttpMethod.Patch,
+            Method = new HttpMethod("PATCH"),
             Params = parameters,
         };
         using var response = await this
@@ -183,7 +198,12 @@ public sealed class HubVisitService : IHubVisitService
     }
 
     public async Task<HubVisit> UpdateNotes(
-        DateOnly date,
+#if NET
+        DateOnly
+#else
+        DateTimeOffset
+#endif
+        date,
         HubVisitUpdateNotesParams parameters,
         CancellationToken cancellationToken = default
     )

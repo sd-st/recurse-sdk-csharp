@@ -34,14 +34,26 @@ public sealed record class Batch : ModelBase
         }
     }
 
-    public DateOnly? EndDate
+    public
+#if NET
+    DateOnly
+#else
+    DateTimeOffset
+#endif
+    ? EndDate
     {
         get
         {
             if (!this._rawData.TryGetValue("end_date", out JsonElement element))
                 return null;
 
-            return JsonSerializer.Deserialize<DateOnly?>(element, ModelBase.SerializerOptions);
+            return JsonSerializer.Deserialize<
+#if NET
+            DateOnly
+#else
+            DateTimeOffset
+#endif
+            ?>(element, ModelBase.SerializerOptions);
         }
         init
         {
@@ -80,14 +92,26 @@ public sealed record class Batch : ModelBase
         }
     }
 
-    public DateOnly? StartDate
+    public
+#if NET
+    DateOnly
+#else
+    DateTimeOffset
+#endif
+    ? StartDate
     {
         get
         {
             if (!this._rawData.TryGetValue("start_date", out JsonElement element))
                 return null;
 
-            return JsonSerializer.Deserialize<DateOnly?>(element, ModelBase.SerializerOptions);
+            return JsonSerializer.Deserialize<
+#if NET
+            DateOnly
+#else
+            DateTimeOffset
+#endif
+            ?>(element, ModelBase.SerializerOptions);
         }
         init
         {

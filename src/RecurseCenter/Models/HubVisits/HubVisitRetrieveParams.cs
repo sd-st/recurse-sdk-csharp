@@ -15,7 +15,13 @@ public sealed record class HubVisitRetrieveParams : ParamsBase
 {
     public required long PersonID { get; init; }
 
-    public DateOnly? Date { get; init; }
+    public
+#if NET
+    DateOnly
+#else
+    DateTimeOffset
+#endif
+    ? Date { get; init; }
 
     public HubVisitRetrieveParams() { }
 
