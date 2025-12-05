@@ -13,13 +13,7 @@ public sealed record class HubVisit : ModelBase
 {
     public JsonElement? AppData
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("app_data", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<JsonElement?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableStruct<JsonElement>(this.RawData, "app_data"); }
         init
         {
             if (value == null)
@@ -27,25 +21,13 @@ public sealed record class HubVisit : ModelBase
                 return;
             }
 
-            this._rawData["app_data"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "app_data", value);
         }
     }
 
     public DateTimeOffset? CreatedAt
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("created_at", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<DateTimeOffset?>(
-                element,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return ModelBase.GetNullableStruct<DateTimeOffset>(this.RawData, "created_at"); }
         init
         {
             if (value == null)
@@ -53,40 +35,31 @@ public sealed record class HubVisit : ModelBase
                 return;
             }
 
-            this._rawData["created_at"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "created_at", value);
         }
     }
 
     public string? CreatedByApp
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("created_by_app", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
-        init
-        {
-            this._rawData["created_by_app"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "created_by_app"); }
+        init { ModelBase.Set(this._rawData, "created_by_app", value); }
     }
 
-    public DateOnly? Date
+    public
+#if NET
+    DateOnly
+#else
+    DateTimeOffset
+#endif
+    ? Date
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("date", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<DateOnly?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableStruct<
+#if NET
+            DateOnly
+#else
+            DateTimeOffset
+#endif
+            >(this.RawData, "date"); }
         init
         {
             if (value == null)
@@ -94,22 +67,13 @@ public sealed record class HubVisit : ModelBase
                 return;
             }
 
-            this._rawData["date"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "date", value);
         }
     }
 
     public string? Notes
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("notes", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "notes"); }
         init
         {
             if (value == null)
@@ -117,22 +81,13 @@ public sealed record class HubVisit : ModelBase
                 return;
             }
 
-            this._rawData["notes"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "notes", value);
         }
     }
 
     public Person? Person
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("person", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<Person?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<Person>(this.RawData, "person"); }
         init
         {
             if (value == null)
@@ -140,25 +95,13 @@ public sealed record class HubVisit : ModelBase
                 return;
             }
 
-            this._rawData["person"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "person", value);
         }
     }
 
     public DateTimeOffset? UpdatedAt
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("updated_at", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<DateTimeOffset?>(
-                element,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return ModelBase.GetNullableStruct<DateTimeOffset>(this.RawData, "updated_at"); }
         init
         {
             if (value == null)
@@ -166,31 +109,17 @@ public sealed record class HubVisit : ModelBase
                 return;
             }
 
-            this._rawData["updated_at"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "updated_at", value);
         }
     }
 
     public string? UpdatedByApp
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("updated_by_app", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
-        init
-        {
-            this._rawData["updated_by_app"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "updated_by_app"); }
+        init { ModelBase.Set(this._rawData, "updated_by_app", value); }
     }
 
+    /// <inheritdoc/>
     public override void Validate()
     {
         _ = this.AppData;
@@ -205,6 +134,9 @@ public sealed record class HubVisit : ModelBase
 
     public HubVisit() { }
 
+    public HubVisit(HubVisit hubVisit)
+        : base(hubVisit) { }
+
     public HubVisit(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = [.. rawData];
@@ -218,6 +150,7 @@ public sealed record class HubVisit : ModelBase
     }
 #pragma warning restore CS8618
 
+    /// <inheritdoc cref="HubVisitFromRaw.FromRawUnchecked"/>
     public static HubVisit FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
@@ -226,6 +159,7 @@ public sealed record class HubVisit : ModelBase
 
 class HubVisitFromRaw : IFromRaw<HubVisit>
 {
+    /// <inheritdoc/>
     public HubVisit FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
         HubVisit.FromRawUnchecked(rawData);
 }
@@ -235,13 +169,7 @@ public sealed record class Person : ModelBase
 {
     public long? ID
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("id", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<long?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableStruct<long>(this.RawData, "id"); }
         init
         {
             if (value == null)
@@ -249,22 +177,13 @@ public sealed record class Person : ModelBase
                 return;
             }
 
-            this._rawData["id"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "id", value);
         }
     }
 
     public string? Name
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("name", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "name"); }
         init
         {
             if (value == null)
@@ -272,13 +191,11 @@ public sealed record class Person : ModelBase
                 return;
             }
 
-            this._rawData["name"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "name", value);
         }
     }
 
+    /// <inheritdoc/>
     public override void Validate()
     {
         _ = this.ID;
@@ -286,6 +203,9 @@ public sealed record class Person : ModelBase
     }
 
     public Person() { }
+
+    public Person(Person person)
+        : base(person) { }
 
     public Person(IReadOnlyDictionary<string, JsonElement> rawData)
     {
@@ -300,6 +220,7 @@ public sealed record class Person : ModelBase
     }
 #pragma warning restore CS8618
 
+    /// <inheritdoc cref="PersonFromRaw.FromRawUnchecked"/>
     public static Person FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
@@ -308,6 +229,7 @@ public sealed record class Person : ModelBase
 
 class PersonFromRaw : IFromRaw<Person>
 {
+    /// <inheritdoc/>
     public Person FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
         Person.FromRawUnchecked(rawData);
 }

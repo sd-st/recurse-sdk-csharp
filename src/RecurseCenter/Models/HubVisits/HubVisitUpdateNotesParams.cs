@@ -6,7 +6,6 @@ using System.Net.Http;
 using System.Text;
 using System.Text.Json;
 using RecurseCenter.Core;
-using RecurseCenter.Exceptions;
 
 namespace RecurseCenter.Models.HubVisits;
 
@@ -23,37 +22,30 @@ public sealed record class HubVisitUpdateNotesParams : ParamsBase
 
     public required long PersonID { get; init; }
 
-    public DateOnly? Date { get; init; }
+    public
+#if NET
+    DateOnly
+#else
+    DateTimeOffset
+#endif
+    ? Date { get; init; }
 
     /// <summary>
     /// Overwrites existing notes
     /// </summary>
     public required string Notes
     {
-        get
-        {
-            if (!this._rawBodyData.TryGetValue("notes", out JsonElement element))
-                throw new RecurseCenterInvalidDataException(
-                    "'notes' cannot be null",
-                    new ArgumentOutOfRangeException("notes", "Missing required argument")
-                );
-
-            return JsonSerializer.Deserialize<string>(element, ModelBase.SerializerOptions)
-                ?? throw new RecurseCenterInvalidDataException(
-                    "'notes' cannot be null",
-                    new ArgumentNullException("notes")
-                );
-        }
-        init
-        {
-            this._rawBodyData["notes"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return ModelBase.GetNotNullClass<string>(this.RawBodyData, "notes"); }
+        init { ModelBase.Set(this._rawBodyData, "notes", value); }
     }
 
     public HubVisitUpdateNotesParams() { }
+
+    public HubVisitUpdateNotesParams(HubVisitUpdateNotesParams hubVisitUpdateNotesParams)
+        : base(hubVisitUpdateNotesParams)
+    {
+        this._rawBodyData = [.. hubVisitUpdateNotesParams._rawBodyData];
+    }
 
     public HubVisitUpdateNotesParams(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
@@ -80,6 +72,7 @@ public sealed record class HubVisitUpdateNotesParams : ParamsBase
     }
 #pragma warning restore CS8618
 
+    /// <inheritdoc cref="IFromRaw.FromRawUnchecked"/>
     public static HubVisitUpdateNotesParams FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData,

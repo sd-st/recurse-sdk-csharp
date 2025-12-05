@@ -13,13 +13,7 @@ public sealed record class Batch : ModelBase
 {
     public long? ID
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("id", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<long?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableStruct<long>(this.RawData, "id"); }
         init
         {
             if (value == null)
@@ -27,22 +21,25 @@ public sealed record class Batch : ModelBase
                 return;
             }
 
-            this._rawData["id"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "id", value);
         }
     }
 
-    public DateOnly? EndDate
+    public
+#if NET
+    DateOnly
+#else
+    DateTimeOffset
+#endif
+    ? EndDate
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("end_date", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<DateOnly?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableStruct<
+#if NET
+            DateOnly
+#else
+            DateTimeOffset
+#endif
+            >(this.RawData, "end_date"); }
         init
         {
             if (value == null)
@@ -50,22 +47,13 @@ public sealed record class Batch : ModelBase
                 return;
             }
 
-            this._rawData["end_date"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "end_date", value);
         }
     }
 
     public string? Name
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("name", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "name"); }
         init
         {
             if (value == null)
@@ -73,22 +61,25 @@ public sealed record class Batch : ModelBase
                 return;
             }
 
-            this._rawData["name"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "name", value);
         }
     }
 
-    public DateOnly? StartDate
+    public
+#if NET
+    DateOnly
+#else
+    DateTimeOffset
+#endif
+    ? StartDate
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("start_date", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<DateOnly?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableStruct<
+#if NET
+            DateOnly
+#else
+            DateTimeOffset
+#endif
+            >(this.RawData, "start_date"); }
         init
         {
             if (value == null)
@@ -96,13 +87,11 @@ public sealed record class Batch : ModelBase
                 return;
             }
 
-            this._rawData["start_date"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "start_date", value);
         }
     }
 
+    /// <inheritdoc/>
     public override void Validate()
     {
         _ = this.ID;
@@ -112,6 +101,9 @@ public sealed record class Batch : ModelBase
     }
 
     public Batch() { }
+
+    public Batch(Batch batch)
+        : base(batch) { }
 
     public Batch(IReadOnlyDictionary<string, JsonElement> rawData)
     {
@@ -126,6 +118,7 @@ public sealed record class Batch : ModelBase
     }
 #pragma warning restore CS8618
 
+    /// <inheritdoc cref="BatchFromRaw.FromRawUnchecked"/>
     public static Batch FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
@@ -134,6 +127,7 @@ public sealed record class Batch : ModelBase
 
 class BatchFromRaw : IFromRaw<Batch>
 {
+    /// <inheritdoc/>
     public Batch FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
         Batch.FromRawUnchecked(rawData);
 }

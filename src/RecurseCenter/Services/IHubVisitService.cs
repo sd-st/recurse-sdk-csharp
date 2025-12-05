@@ -14,6 +14,11 @@ namespace RecurseCenter.Services;
 /// </summary>
 public interface IHubVisitService
 {
+    /// <summary>
+    /// Returns a view of this service with the given option modifications applied.
+    ///
+    /// <para>The original service is not modified.</para>
+    /// </summary>
     IHubVisitService WithOptions(Func<ClientOptions, ClientOptions> modifier);
 
     /// <summary>
@@ -24,11 +29,14 @@ public interface IHubVisitService
         CancellationToken cancellationToken = default
     );
 
-    /// <summary>
-    /// Get a hub visit
-    /// </summary>
+    /// <inheritdoc cref="Retrieve(HubVisitRetrieveParams, CancellationToken)"/>
     Task<HubVisit> Retrieve(
-        DateOnly date,
+#if NET
+        DateOnly
+#else
+        DateTimeOffset
+#endif
+        date,
         HubVisitRetrieveParams parameters,
         CancellationToken cancellationToken = default
     );
@@ -41,11 +49,14 @@ public interface IHubVisitService
         CancellationToken cancellationToken = default
     );
 
-    /// <summary>
-    /// Creates or updates a visit on this date. Notes are appended, app data is merged.
-    /// </summary>
+    /// <inheritdoc cref="Update(HubVisitUpdateParams, CancellationToken)"/>
     Task<HubVisit> Update(
-        DateOnly date,
+#if NET
+        DateOnly
+#else
+        DateTimeOffset
+#endif
+        date,
         HubVisitUpdateParams parameters,
         CancellationToken cancellationToken = default
     );
@@ -63,11 +74,14 @@ public interface IHubVisitService
     /// </summary>
     Task Delete(HubVisitDeleteParams parameters, CancellationToken cancellationToken = default);
 
-    /// <summary>
-    /// Deletes the visit for the given person and date. Noop if the visit doesn't exist.
-    /// </summary>
+    /// <inheritdoc cref="Delete(HubVisitDeleteParams, CancellationToken)"/>
     Task Delete(
-        DateOnly date,
+#if NET
+        DateOnly
+#else
+        DateTimeOffset
+#endif
+        date,
         HubVisitDeleteParams parameters,
         CancellationToken cancellationToken = default
     );
@@ -80,11 +94,14 @@ public interface IHubVisitService
         CancellationToken cancellationToken = default
     );
 
-    /// <summary>
-    /// Replace existing notes. To remove notes, update with an empty string.
-    /// </summary>
+    /// <inheritdoc cref="UpdateNotes(HubVisitUpdateNotesParams, CancellationToken)"/>
     Task<HubVisit> UpdateNotes(
-        DateOnly date,
+#if NET
+        DateOnly
+#else
+        DateTimeOffset
+#endif
+        date,
         HubVisitUpdateNotesParams parameters,
         CancellationToken cancellationToken = default
     );

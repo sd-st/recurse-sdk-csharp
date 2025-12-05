@@ -21,13 +21,7 @@ public sealed record class ProfileListParams : ParamsBase
     /// </summary>
     public long? BatchID
     {
-        get
-        {
-            if (!this._rawQueryData.TryGetValue("batch_id", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<long?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableStruct<long>(this.RawQueryData, "batch_id"); }
         init
         {
             if (value == null)
@@ -35,10 +29,7 @@ public sealed record class ProfileListParams : ParamsBase
                 return;
             }
 
-            this._rawQueryData["batch_id"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawQueryData, "batch_id", value);
         }
     }
 
@@ -47,13 +38,7 @@ public sealed record class ProfileListParams : ParamsBase
     /// </summary>
     public long? Limit
     {
-        get
-        {
-            if (!this._rawQueryData.TryGetValue("limit", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<long?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableStruct<long>(this.RawQueryData, "limit"); }
         init
         {
             if (value == null)
@@ -61,10 +46,7 @@ public sealed record class ProfileListParams : ParamsBase
                 return;
             }
 
-            this._rawQueryData["limit"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawQueryData, "limit", value);
         }
     }
 
@@ -73,13 +55,7 @@ public sealed record class ProfileListParams : ParamsBase
     /// </summary>
     public long? LocationID
     {
-        get
-        {
-            if (!this._rawQueryData.TryGetValue("location_id", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<long?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableStruct<long>(this.RawQueryData, "location_id"); }
         init
         {
             if (value == null)
@@ -87,10 +63,7 @@ public sealed record class ProfileListParams : ParamsBase
                 return;
             }
 
-            this._rawQueryData["location_id"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawQueryData, "location_id", value);
         }
     }
 
@@ -99,13 +72,7 @@ public sealed record class ProfileListParams : ParamsBase
     /// </summary>
     public long? Offset
     {
-        get
-        {
-            if (!this._rawQueryData.TryGetValue("offset", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<long?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableStruct<long>(this.RawQueryData, "offset"); }
         init
         {
             if (value == null)
@@ -113,10 +80,7 @@ public sealed record class ProfileListParams : ParamsBase
                 return;
             }
 
-            this._rawQueryData["offset"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawQueryData, "offset", value);
         }
     }
 
@@ -126,13 +90,7 @@ public sealed record class ProfileListParams : ParamsBase
     /// </summary>
     public string? Query
     {
-        get
-        {
-            if (!this._rawQueryData.TryGetValue("query", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawQueryData, "query"); }
         init
         {
             if (value == null)
@@ -140,10 +98,7 @@ public sealed record class ProfileListParams : ParamsBase
                 return;
             }
 
-            this._rawQueryData["query"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawQueryData, "query", value);
         }
     }
 
@@ -152,16 +107,7 @@ public sealed record class ProfileListParams : ParamsBase
     /// </summary>
     public ApiEnum<string, Role>? Role
     {
-        get
-        {
-            if (!this._rawQueryData.TryGetValue("role", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<ApiEnum<string, Role>?>(
-                element,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return ModelBase.GetNullableClass<ApiEnum<string, Role>>(this.RawQueryData, "role"); }
         init
         {
             if (value == null)
@@ -169,10 +115,7 @@ public sealed record class ProfileListParams : ParamsBase
                 return;
             }
 
-            this._rawQueryData["role"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawQueryData, "role", value);
         }
     }
 
@@ -183,13 +126,7 @@ public sealed record class ProfileListParams : ParamsBase
     {
         get
         {
-            if (!this._rawQueryData.TryGetValue("scope", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<ApiEnum<string, Scope>?>(
-                element,
-                ModelBase.SerializerOptions
-            );
+            return ModelBase.GetNullableClass<ApiEnum<string, Scope>>(this.RawQueryData, "scope");
         }
         init
         {
@@ -198,14 +135,14 @@ public sealed record class ProfileListParams : ParamsBase
                 return;
             }
 
-            this._rawQueryData["scope"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawQueryData, "scope", value);
         }
     }
 
     public ProfileListParams() { }
+
+    public ProfileListParams(ProfileListParams profileListParams)
+        : base(profileListParams) { }
 
     public ProfileListParams(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
@@ -228,6 +165,7 @@ public sealed record class ProfileListParams : ParamsBase
     }
 #pragma warning restore CS8618
 
+    /// <inheritdoc cref="IFromRaw.FromRawUnchecked"/>
     public static ProfileListParams FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData

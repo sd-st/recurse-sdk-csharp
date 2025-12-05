@@ -16,15 +16,21 @@ public sealed record class HubVisitListParams : ParamsBase
     /// <summary>
     /// Only show visits on this date
     /// </summary>
-    public DateOnly? Date
+    public
+#if NET
+    DateOnly
+#else
+    DateTimeOffset
+#endif
+    ? Date
     {
-        get
-        {
-            if (!this._rawQueryData.TryGetValue("date", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<DateOnly?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableStruct<
+#if NET
+            DateOnly
+#else
+            DateTimeOffset
+#endif
+            >(this.RawQueryData, "date"); }
         init
         {
             if (value == null)
@@ -32,25 +38,28 @@ public sealed record class HubVisitListParams : ParamsBase
                 return;
             }
 
-            this._rawQueryData["date"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawQueryData, "date", value);
         }
     }
 
     /// <summary>
     /// Inclusive
     /// </summary>
-    public DateOnly? EndDate
+    public
+#if NET
+    DateOnly
+#else
+    DateTimeOffset
+#endif
+    ? EndDate
     {
-        get
-        {
-            if (!this._rawQueryData.TryGetValue("end_date", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<DateOnly?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableStruct<
+#if NET
+            DateOnly
+#else
+            DateTimeOffset
+#endif
+            >(this.RawQueryData, "end_date"); }
         init
         {
             if (value == null)
@@ -58,10 +67,7 @@ public sealed record class HubVisitListParams : ParamsBase
                 return;
             }
 
-            this._rawQueryData["end_date"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawQueryData, "end_date", value);
         }
     }
 
@@ -70,13 +76,7 @@ public sealed record class HubVisitListParams : ParamsBase
     /// </summary>
     public long? Page
     {
-        get
-        {
-            if (!this._rawQueryData.TryGetValue("page", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<long?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableStruct<long>(this.RawQueryData, "page"); }
         init
         {
             if (value == null)
@@ -84,10 +84,7 @@ public sealed record class HubVisitListParams : ParamsBase
                 return;
             }
 
-            this._rawQueryData["page"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawQueryData, "page", value);
         }
     }
 
@@ -96,13 +93,7 @@ public sealed record class HubVisitListParams : ParamsBase
     /// </summary>
     public long? PerPage
     {
-        get
-        {
-            if (!this._rawQueryData.TryGetValue("per_page", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<long?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableStruct<long>(this.RawQueryData, "per_page"); }
         init
         {
             if (value == null)
@@ -110,10 +101,7 @@ public sealed record class HubVisitListParams : ParamsBase
                 return;
             }
 
-            this._rawQueryData["per_page"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawQueryData, "per_page", value);
         }
     }
 
@@ -122,13 +110,7 @@ public sealed record class HubVisitListParams : ParamsBase
     /// </summary>
     public long? PersonID
     {
-        get
-        {
-            if (!this._rawQueryData.TryGetValue("person_id", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<long?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableStruct<long>(this.RawQueryData, "person_id"); }
         init
         {
             if (value == null)
@@ -136,25 +118,28 @@ public sealed record class HubVisitListParams : ParamsBase
                 return;
             }
 
-            this._rawQueryData["person_id"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawQueryData, "person_id", value);
         }
     }
 
     /// <summary>
     /// Inclusive; defaults to today in America/New_York
     /// </summary>
-    public DateOnly? StartDate
+    public
+#if NET
+    DateOnly
+#else
+    DateTimeOffset
+#endif
+    ? StartDate
     {
-        get
-        {
-            if (!this._rawQueryData.TryGetValue("start_date", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<DateOnly?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableStruct<
+#if NET
+            DateOnly
+#else
+            DateTimeOffset
+#endif
+            >(this.RawQueryData, "start_date"); }
         init
         {
             if (value == null)
@@ -162,14 +147,14 @@ public sealed record class HubVisitListParams : ParamsBase
                 return;
             }
 
-            this._rawQueryData["start_date"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawQueryData, "start_date", value);
         }
     }
 
     public HubVisitListParams() { }
+
+    public HubVisitListParams(HubVisitListParams hubVisitListParams)
+        : base(hubVisitListParams) { }
 
     public HubVisitListParams(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
@@ -192,6 +177,7 @@ public sealed record class HubVisitListParams : ParamsBase
     }
 #pragma warning restore CS8618
 
+    /// <inheritdoc cref="IFromRaw.FromRawUnchecked"/>
     public static HubVisitListParams FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData

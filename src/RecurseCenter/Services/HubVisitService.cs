@@ -9,8 +9,10 @@ using RecurseCenter.Models.HubVisits;
 
 namespace RecurseCenter.Services;
 
+/// <inheritdoc/>
 public sealed class HubVisitService : IHubVisitService
 {
+    /// <inheritdoc/>
     public IHubVisitService WithOptions(Func<ClientOptions, ClientOptions> modifier)
     {
         return new HubVisitService(this._client.WithOptions(modifier));
@@ -23,6 +25,7 @@ public sealed class HubVisitService : IHubVisitService
         _client = client;
     }
 
+    /// <inheritdoc/>
     public async Task<HubVisit> Retrieve(
         HubVisitRetrieveParams parameters,
         CancellationToken cancellationToken = default
@@ -51,8 +54,14 @@ public sealed class HubVisitService : IHubVisitService
         return hubVisit;
     }
 
+    /// <inheritdoc/>
     public async Task<HubVisit> Retrieve(
-        DateOnly date,
+#if NET
+        DateOnly
+#else
+        DateTimeOffset
+#endif
+        date,
         HubVisitRetrieveParams parameters,
         CancellationToken cancellationToken = default
     )
@@ -60,6 +69,7 @@ public sealed class HubVisitService : IHubVisitService
         return await this.Retrieve(parameters with { Date = date }, cancellationToken);
     }
 
+    /// <inheritdoc/>
     public async Task<HubVisit> Update(
         HubVisitUpdateParams parameters,
         CancellationToken cancellationToken = default
@@ -72,7 +82,7 @@ public sealed class HubVisitService : IHubVisitService
 
         HttpRequest<HubVisitUpdateParams> request = new()
         {
-            Method = HttpMethod.Patch,
+            Method = RecurseCenterClient.PatchMethod,
             Params = parameters,
         };
         using var response = await this
@@ -88,8 +98,14 @@ public sealed class HubVisitService : IHubVisitService
         return hubVisit;
     }
 
+    /// <inheritdoc/>
     public async Task<HubVisit> Update(
-        DateOnly date,
+#if NET
+        DateOnly
+#else
+        DateTimeOffset
+#endif
+        date,
         HubVisitUpdateParams parameters,
         CancellationToken cancellationToken = default
     )
@@ -97,6 +113,7 @@ public sealed class HubVisitService : IHubVisitService
         return await this.Update(parameters with { Date = date }, cancellationToken);
     }
 
+    /// <inheritdoc/>
     public async Task<List<HubVisit>> List(
         HubVisitListParams? parameters = null,
         CancellationToken cancellationToken = default
@@ -125,6 +142,7 @@ public sealed class HubVisitService : IHubVisitService
         return page;
     }
 
+    /// <inheritdoc/>
     public async Task Delete(
         HubVisitDeleteParams parameters,
         CancellationToken cancellationToken = default
@@ -145,8 +163,14 @@ public sealed class HubVisitService : IHubVisitService
             .ConfigureAwait(false);
     }
 
+    /// <inheritdoc/>
     public async Task Delete(
-        DateOnly date,
+#if NET
+        DateOnly
+#else
+        DateTimeOffset
+#endif
+        date,
         HubVisitDeleteParams parameters,
         CancellationToken cancellationToken = default
     )
@@ -154,6 +178,7 @@ public sealed class HubVisitService : IHubVisitService
         await this.Delete(parameters with { Date = date }, cancellationToken);
     }
 
+    /// <inheritdoc/>
     public async Task<HubVisit> UpdateNotes(
         HubVisitUpdateNotesParams parameters,
         CancellationToken cancellationToken = default
@@ -166,7 +191,7 @@ public sealed class HubVisitService : IHubVisitService
 
         HttpRequest<HubVisitUpdateNotesParams> request = new()
         {
-            Method = HttpMethod.Patch,
+            Method = RecurseCenterClient.PatchMethod,
             Params = parameters,
         };
         using var response = await this
@@ -182,8 +207,14 @@ public sealed class HubVisitService : IHubVisitService
         return hubVisit;
     }
 
+    /// <inheritdoc/>
     public async Task<HubVisit> UpdateNotes(
-        DateOnly date,
+#if NET
+        DateOnly
+#else
+        DateTimeOffset
+#endif
+        date,
         HubVisitUpdateNotesParams parameters,
         CancellationToken cancellationToken = default
     )

@@ -15,13 +15,7 @@ public sealed record class Profile : ModelBase
 {
     public long? ID
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("id", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<long?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableStruct<long>(this.RawData, "id"); }
         init
         {
             if (value == null)
@@ -29,22 +23,13 @@ public sealed record class Profile : ModelBase
                 return;
             }
 
-            this._rawData["id"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "id", value);
         }
     }
 
     public string? BeforeRcHl
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("before_rc_hl", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "before_rc_hl"); }
         init
         {
             if (value == null)
@@ -52,40 +37,19 @@ public sealed record class Profile : ModelBase
                 return;
             }
 
-            this._rawData["before_rc_hl"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "before_rc_hl", value);
         }
     }
 
     public bool? BeforeRcMatch
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("before_rc_match", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<bool?>(element, ModelBase.SerializerOptions);
-        }
-        init
-        {
-            this._rawData["before_rc_match"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return ModelBase.GetNullableStruct<bool>(this.RawData, "before_rc_match"); }
+        init { ModelBase.Set(this._rawData, "before_rc_match", value); }
     }
 
     public string? BeforeRcRendered
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("before_rc_rendered", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "before_rc_rendered"); }
         init
         {
             if (value == null)
@@ -93,22 +57,13 @@ public sealed record class Profile : ModelBase
                 return;
             }
 
-            this._rawData["before_rc_rendered"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "before_rc_rendered", value);
         }
     }
 
     public string? BeforeRcTruncated
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("before_rc_truncated", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "before_rc_truncated"); }
         init
         {
             if (value == null)
@@ -116,22 +71,13 @@ public sealed record class Profile : ModelBase
                 return;
             }
 
-            this._rawData["before_rc_truncated"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "before_rc_truncated", value);
         }
     }
 
     public string? BioHl
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("bio_hl", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "bio_hl"); }
         init
         {
             if (value == null)
@@ -139,40 +85,19 @@ public sealed record class Profile : ModelBase
                 return;
             }
 
-            this._rawData["bio_hl"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "bio_hl", value);
         }
     }
 
     public bool? BioMatch
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("bio_match", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<bool?>(element, ModelBase.SerializerOptions);
-        }
-        init
-        {
-            this._rawData["bio_match"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return ModelBase.GetNullableStruct<bool>(this.RawData, "bio_match"); }
+        init { ModelBase.Set(this._rawData, "bio_match", value); }
     }
 
     public string? BioRendered
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("bio_rendered", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "bio_rendered"); }
         init
         {
             if (value == null)
@@ -180,22 +105,13 @@ public sealed record class Profile : ModelBase
                 return;
             }
 
-            this._rawData["bio_rendered"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "bio_rendered", value);
         }
     }
 
     public string? BioTruncated
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("bio_truncated", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "bio_truncated"); }
         init
         {
             if (value == null)
@@ -203,22 +119,13 @@ public sealed record class Profile : ModelBase
                 return;
             }
 
-            this._rawData["bio_truncated"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "bio_truncated", value);
         }
     }
 
     public Company? Company
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("company", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<Company?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<Company>(this.RawData, "company"); }
         init
         {
             if (value == null)
@@ -226,22 +133,13 @@ public sealed record class Profile : ModelBase
                 return;
             }
 
-            this._rawData["company"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "company", value);
         }
     }
 
     public Location? CurrentLocation
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("current_location", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<Location?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<Location>(this.RawData, "current_location"); }
         init
         {
             if (value == null)
@@ -249,22 +147,13 @@ public sealed record class Profile : ModelBase
                 return;
             }
 
-            this._rawData["current_location"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "current_location", value);
         }
     }
 
     public string? DuringRcHl
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("during_rc_hl", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "during_rc_hl"); }
         init
         {
             if (value == null)
@@ -272,40 +161,19 @@ public sealed record class Profile : ModelBase
                 return;
             }
 
-            this._rawData["during_rc_hl"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "during_rc_hl", value);
         }
     }
 
     public bool? DuringRcMatch
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("during_rc_match", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<bool?>(element, ModelBase.SerializerOptions);
-        }
-        init
-        {
-            this._rawData["during_rc_match"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return ModelBase.GetNullableStruct<bool>(this.RawData, "during_rc_match"); }
+        init { ModelBase.Set(this._rawData, "during_rc_match", value); }
     }
 
     public string? DuringRcRendered
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("during_rc_rendered", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "during_rc_rendered"); }
         init
         {
             if (value == null)
@@ -313,22 +181,13 @@ public sealed record class Profile : ModelBase
                 return;
             }
 
-            this._rawData["during_rc_rendered"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "during_rc_rendered", value);
         }
     }
 
     public string? DuringRcTruncated
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("during_rc_truncated", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "during_rc_truncated"); }
         init
         {
             if (value == null)
@@ -336,22 +195,13 @@ public sealed record class Profile : ModelBase
                 return;
             }
 
-            this._rawData["during_rc_truncated"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "during_rc_truncated", value);
         }
     }
 
     public string? Email
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("email", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "email"); }
         init
         {
             if (value == null)
@@ -359,22 +209,13 @@ public sealed record class Profile : ModelBase
                 return;
             }
 
-            this._rawData["email"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "email", value);
         }
     }
 
     public string? EmailHl
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("email_hl", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "email_hl"); }
         init
         {
             if (value == null)
@@ -382,40 +223,19 @@ public sealed record class Profile : ModelBase
                 return;
             }
 
-            this._rawData["email_hl"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "email_hl", value);
         }
     }
 
     public bool? EmailMatch
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("email_match", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<bool?>(element, ModelBase.SerializerOptions);
-        }
-        init
-        {
-            this._rawData["email_match"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return ModelBase.GetNullableStruct<bool>(this.RawData, "email_match"); }
+        init { ModelBase.Set(this._rawData, "email_match", value); }
     }
 
     public string? EmailRendered
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("email_rendered", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "email_rendered"); }
         init
         {
             if (value == null)
@@ -423,22 +243,13 @@ public sealed record class Profile : ModelBase
                 return;
             }
 
-            this._rawData["email_rendered"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "email_rendered", value);
         }
     }
 
     public string? EmailTruncated
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("email_truncated", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "email_truncated"); }
         init
         {
             if (value == null)
@@ -446,22 +257,13 @@ public sealed record class Profile : ModelBase
                 return;
             }
 
-            this._rawData["email_truncated"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "email_truncated", value);
         }
     }
 
     public string? EmployerInfoHl
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("employer_info_hl", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "employer_info_hl"); }
         init
         {
             if (value == null)
@@ -469,40 +271,19 @@ public sealed record class Profile : ModelBase
                 return;
             }
 
-            this._rawData["employer_info_hl"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "employer_info_hl", value);
         }
     }
 
     public bool? EmployerInfoMatch
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("employer_info_match", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<bool?>(element, ModelBase.SerializerOptions);
-        }
-        init
-        {
-            this._rawData["employer_info_match"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return ModelBase.GetNullableStruct<bool>(this.RawData, "employer_info_match"); }
+        init { ModelBase.Set(this._rawData, "employer_info_match", value); }
     }
 
     public string? EmployerInfoRendered
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("employer_info_rendered", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "employer_info_rendered"); }
         init
         {
             if (value == null)
@@ -510,22 +291,13 @@ public sealed record class Profile : ModelBase
                 return;
             }
 
-            this._rawData["employer_info_rendered"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "employer_info_rendered", value);
         }
     }
 
     public string? EmployerInfoTruncated
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("employer_info_truncated", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "employer_info_truncated"); }
         init
         {
             if (value == null)
@@ -533,40 +305,19 @@ public sealed record class Profile : ModelBase
                 return;
             }
 
-            this._rawData["employer_info_truncated"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "employer_info_truncated", value);
         }
     }
 
     public string? EmployerRole
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("employer_role", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
-        init
-        {
-            this._rawData["employer_role"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "employer_role"); }
+        init { ModelBase.Set(this._rawData, "employer_role", value); }
     }
 
     public string? FirstName
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("first_name", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "first_name"); }
         init
         {
             if (value == null)
@@ -574,40 +325,19 @@ public sealed record class Profile : ModelBase
                 return;
             }
 
-            this._rawData["first_name"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "first_name", value);
         }
     }
 
     public string? GitHub
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("github", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
-        init
-        {
-            this._rawData["github"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "github"); }
+        init { ModelBase.Set(this._rawData, "github", value); }
     }
 
     public string? GitHubHl
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("github_hl", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "github_hl"); }
         init
         {
             if (value == null)
@@ -615,40 +345,19 @@ public sealed record class Profile : ModelBase
                 return;
             }
 
-            this._rawData["github_hl"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "github_hl", value);
         }
     }
 
     public bool? GitHubMatch
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("github_match", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<bool?>(element, ModelBase.SerializerOptions);
-        }
-        init
-        {
-            this._rawData["github_match"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return ModelBase.GetNullableStruct<bool>(this.RawData, "github_match"); }
+        init { ModelBase.Set(this._rawData, "github_match", value); }
     }
 
     public string? GitHubRendered
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("github_rendered", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "github_rendered"); }
         init
         {
             if (value == null)
@@ -656,22 +365,13 @@ public sealed record class Profile : ModelBase
                 return;
             }
 
-            this._rawData["github_rendered"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "github_rendered", value);
         }
     }
 
     public string? GitHubTruncated
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("github_truncated", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "github_truncated"); }
         init
         {
             if (value == null)
@@ -679,22 +379,13 @@ public sealed record class Profile : ModelBase
                 return;
             }
 
-            this._rawData["github_truncated"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "github_truncated", value);
         }
     }
 
     public string? ImagePath
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("image_path", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "image_path"); }
         init
         {
             if (value == null)
@@ -702,22 +393,13 @@ public sealed record class Profile : ModelBase
                 return;
             }
 
-            this._rawData["image_path"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "image_path", value);
         }
     }
 
     public string? InterestsHl
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("interests_hl", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "interests_hl"); }
         init
         {
             if (value == null)
@@ -725,40 +407,19 @@ public sealed record class Profile : ModelBase
                 return;
             }
 
-            this._rawData["interests_hl"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "interests_hl", value);
         }
     }
 
     public bool? InterestsMatch
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("interests_match", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<bool?>(element, ModelBase.SerializerOptions);
-        }
-        init
-        {
-            this._rawData["interests_match"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return ModelBase.GetNullableStruct<bool>(this.RawData, "interests_match"); }
+        init { ModelBase.Set(this._rawData, "interests_match", value); }
     }
 
     public string? InterestsRendered
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("interests_rendered", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "interests_rendered"); }
         init
         {
             if (value == null)
@@ -766,22 +427,13 @@ public sealed record class Profile : ModelBase
                 return;
             }
 
-            this._rawData["interests_rendered"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "interests_rendered", value);
         }
     }
 
     public string? InterestsTruncated
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("interests_truncated", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "interests_truncated"); }
         init
         {
             if (value == null)
@@ -789,10 +441,7 @@ public sealed record class Profile : ModelBase
                 return;
             }
 
-            this._rawData["interests_truncated"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "interests_truncated", value);
         }
     }
 
@@ -800,29 +449,14 @@ public sealed record class Profile : ModelBase
     {
         get
         {
-            if (!this._rawData.TryGetValue("joy_of_computing_username", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
+            return ModelBase.GetNullableClass<string>(this.RawData, "joy_of_computing_username");
         }
-        init
-        {
-            this._rawData["joy_of_computing_username"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
-        }
+        init { ModelBase.Set(this._rawData, "joy_of_computing_username", value); }
     }
 
     public string? LastName
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("last_name", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "last_name"); }
         init
         {
             if (value == null)
@@ -830,22 +464,13 @@ public sealed record class Profile : ModelBase
                 return;
             }
 
-            this._rawData["last_name"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "last_name", value);
         }
     }
 
     public string? Name
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("name", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "name"); }
         init
         {
             if (value == null)
@@ -853,10 +478,7 @@ public sealed record class Profile : ModelBase
                 return;
             }
 
-            this._rawData["name"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "name", value);
         }
     }
 
@@ -865,13 +487,7 @@ public sealed record class Profile : ModelBase
     /// </summary>
     public string? NameHl
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("name_hl", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "name_hl"); }
         init
         {
             if (value == null)
@@ -879,40 +495,19 @@ public sealed record class Profile : ModelBase
                 return;
             }
 
-            this._rawData["name_hl"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "name_hl", value);
         }
     }
 
     public string? PhoneNumber
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("phone_number", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
-        init
-        {
-            this._rawData["phone_number"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "phone_number"); }
+        init { ModelBase.Set(this._rawData, "phone_number", value); }
     }
 
     public string? PhoneNumberHl
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("phone_number_hl", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "phone_number_hl"); }
         init
         {
             if (value == null)
@@ -920,40 +515,19 @@ public sealed record class Profile : ModelBase
                 return;
             }
 
-            this._rawData["phone_number_hl"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "phone_number_hl", value);
         }
     }
 
     public bool? PhoneNumberMatch
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("phone_number_match", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<bool?>(element, ModelBase.SerializerOptions);
-        }
-        init
-        {
-            this._rawData["phone_number_match"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return ModelBase.GetNullableStruct<bool>(this.RawData, "phone_number_match"); }
+        init { ModelBase.Set(this._rawData, "phone_number_match", value); }
     }
 
     public string? PhoneNumberRendered
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("phone_number_rendered", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "phone_number_rendered"); }
         init
         {
             if (value == null)
@@ -961,22 +535,13 @@ public sealed record class Profile : ModelBase
                 return;
             }
 
-            this._rawData["phone_number_rendered"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "phone_number_rendered", value);
         }
     }
 
     public string? PhoneNumberTruncated
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("phone_number_truncated", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "phone_number_truncated"); }
         init
         {
             if (value == null)
@@ -984,29 +549,14 @@ public sealed record class Profile : ModelBase
                 return;
             }
 
-            this._rawData["phone_number_truncated"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "phone_number_truncated", value);
         }
     }
 
     public string? Pronouns
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("pronouns", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
-        init
-        {
-            this._rawData["pronouns"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "pronouns"); }
+        init { ModelBase.Set(this._rawData, "pronouns", value); }
     }
 
     /// <summary>
@@ -1014,13 +564,7 @@ public sealed record class Profile : ModelBase
     /// </summary>
     public long? ResultsCount
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("results_count", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<long?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableStruct<long>(this.RawData, "results_count"); }
         init
         {
             if (value == null)
@@ -1028,22 +572,13 @@ public sealed record class Profile : ModelBase
                 return;
             }
 
-            this._rawData["results_count"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "results_count", value);
         }
     }
 
     public string? Slug
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("slug", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "slug"); }
         init
         {
             if (value == null)
@@ -1051,22 +586,13 @@ public sealed record class Profile : ModelBase
                 return;
             }
 
-            this._rawData["slug"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "slug", value);
         }
     }
 
-    public List<Stint>? Stints
+    public IReadOnlyList<Stint>? Stints
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("stints", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<List<Stint>?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<List<Stint>>(this.RawData, "stints"); }
         init
         {
             if (value == null)
@@ -1074,85 +600,35 @@ public sealed record class Profile : ModelBase
                 return;
             }
 
-            this._rawData["stints"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "stints", value);
         }
     }
 
     public string? Twitter
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("twitter", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
-        init
-        {
-            this._rawData["twitter"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "twitter"); }
+        init { ModelBase.Set(this._rawData, "twitter", value); }
     }
 
     public string? UnformattedPhoneNumber
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("unformatted_phone_number", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
-        init
-        {
-            this._rawData["unformatted_phone_number"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "unformatted_phone_number"); }
+        init { ModelBase.Set(this._rawData, "unformatted_phone_number", value); }
     }
 
     public string? ZoomURL
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("zoom_url", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
-        init
-        {
-            this._rawData["zoom_url"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "zoom_url"); }
+        init { ModelBase.Set(this._rawData, "zoom_url", value); }
     }
 
     public long? ZulipID
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("zulip_id", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<long?>(element, ModelBase.SerializerOptions);
-        }
-        init
-        {
-            this._rawData["zulip_id"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return ModelBase.GetNullableStruct<long>(this.RawData, "zulip_id"); }
+        init { ModelBase.Set(this._rawData, "zulip_id", value); }
     }
 
+    /// <inheritdoc/>
     public override void Validate()
     {
         _ = this.ID;
@@ -1215,6 +691,9 @@ public sealed record class Profile : ModelBase
 
     public Profile() { }
 
+    public Profile(Profile profile)
+        : base(profile) { }
+
     public Profile(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = [.. rawData];
@@ -1228,6 +707,7 @@ public sealed record class Profile : ModelBase
     }
 #pragma warning restore CS8618
 
+    /// <inheritdoc cref="ProfileFromRaw.FromRawUnchecked"/>
     public static Profile FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
@@ -1236,6 +716,7 @@ public sealed record class Profile : ModelBase
 
 class ProfileFromRaw : IFromRaw<Profile>
 {
+    /// <inheritdoc/>
     public Profile FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
         Profile.FromRawUnchecked(rawData);
 }
@@ -1245,13 +726,7 @@ public sealed record class Company : ModelBase
 {
     public long? ID
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("id", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<long?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableStruct<long>(this.RawData, "id"); }
         init
         {
             if (value == null)
@@ -1259,22 +734,13 @@ public sealed record class Company : ModelBase
                 return;
             }
 
-            this._rawData["id"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "id", value);
         }
     }
 
     public string? Name
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("name", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "name"); }
         init
         {
             if (value == null)
@@ -1282,13 +748,11 @@ public sealed record class Company : ModelBase
                 return;
             }
 
-            this._rawData["name"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "name", value);
         }
     }
 
+    /// <inheritdoc/>
     public override void Validate()
     {
         _ = this.ID;
@@ -1296,6 +760,9 @@ public sealed record class Company : ModelBase
     }
 
     public Company() { }
+
+    public Company(Company company)
+        : base(company) { }
 
     public Company(IReadOnlyDictionary<string, JsonElement> rawData)
     {
@@ -1310,6 +777,7 @@ public sealed record class Company : ModelBase
     }
 #pragma warning restore CS8618
 
+    /// <inheritdoc cref="CompanyFromRaw.FromRawUnchecked"/>
     public static Company FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
@@ -1318,6 +786,7 @@ public sealed record class Company : ModelBase
 
 class CompanyFromRaw : IFromRaw<Company>
 {
+    /// <inheritdoc/>
     public Company FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
         Company.FromRawUnchecked(rawData);
 }
@@ -1327,13 +796,7 @@ public sealed record class Stint : ModelBase
 {
     public long? ID
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("id", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<long?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableStruct<long>(this.RawData, "id"); }
         init
         {
             if (value == null)
@@ -1341,22 +804,13 @@ public sealed record class Stint : ModelBase
                 return;
             }
 
-            this._rawData["id"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "id", value);
         }
     }
 
     public Batch? Batch
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("batch", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<Batch?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<Batch>(this.RawData, "batch"); }
         init
         {
             if (value == null)
@@ -1364,43 +818,31 @@ public sealed record class Stint : ModelBase
                 return;
             }
 
-            this._rawData["batch"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "batch", value);
         }
     }
 
-    public System::DateOnly? EndDate
+    public
+#if NET
+    System::DateOnly
+#else
+    System::DateTimeOffset
+#endif
+    ? EndDate
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("end_date", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<System::DateOnly?>(
-                element,
-                ModelBase.SerializerOptions
-            );
-        }
-        init
-        {
-            this._rawData["end_date"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return ModelBase.GetNullableStruct<
+#if NET
+            System::DateOnly
+#else
+            System::DateTimeOffset
+#endif
+            >(this.RawData, "end_date"); }
+        init { ModelBase.Set(this._rawData, "end_date", value); }
     }
 
     public bool? ForHalfBatch
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("for_half_batch", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<bool?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableStruct<bool>(this.RawData, "for_half_batch"); }
         init
         {
             if (value == null)
@@ -1408,22 +850,13 @@ public sealed record class Stint : ModelBase
                 return;
             }
 
-            this._rawData["for_half_batch"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "for_half_batch", value);
         }
     }
 
     public bool? InProgress
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("in_progress", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<bool?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableStruct<bool>(this.RawData, "in_progress"); }
         init
         {
             if (value == null)
@@ -1431,25 +864,25 @@ public sealed record class Stint : ModelBase
                 return;
             }
 
-            this._rawData["in_progress"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "in_progress", value);
         }
     }
 
-    public System::DateOnly? StartDate
+    public
+#if NET
+    System::DateOnly
+#else
+    System::DateTimeOffset
+#endif
+    ? StartDate
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("start_date", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<System::DateOnly?>(
-                element,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return ModelBase.GetNullableStruct<
+#if NET
+            System::DateOnly
+#else
+            System::DateTimeOffset
+#endif
+            >(this.RawData, "start_date"); }
         init
         {
             if (value == null)
@@ -1457,42 +890,23 @@ public sealed record class Stint : ModelBase
                 return;
             }
 
-            this._rawData["start_date"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "start_date", value);
         }
     }
 
     public string? Title
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("title", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
-        init
-        {
-            this._rawData["title"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "title"); }
+        init { ModelBase.Set(this._rawData, "title", value); }
     }
 
     public ApiEnum<string, global::RecurseCenter.Models.Profiles.Type>? Type
     {
         get
         {
-            if (!this._rawData.TryGetValue("type", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<ApiEnum<
-                string,
-                global::RecurseCenter.Models.Profiles.Type
-            >?>(element, ModelBase.SerializerOptions);
+            return ModelBase.GetNullableClass<
+                ApiEnum<string, global::RecurseCenter.Models.Profiles.Type>
+            >(this.RawData, "type");
         }
         init
         {
@@ -1501,13 +915,11 @@ public sealed record class Stint : ModelBase
                 return;
             }
 
-            this._rawData["type"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "type", value);
         }
     }
 
+    /// <inheritdoc/>
     public override void Validate()
     {
         _ = this.ID;
@@ -1522,6 +934,9 @@ public sealed record class Stint : ModelBase
 
     public Stint() { }
 
+    public Stint(Stint stint)
+        : base(stint) { }
+
     public Stint(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = [.. rawData];
@@ -1535,6 +950,7 @@ public sealed record class Stint : ModelBase
     }
 #pragma warning restore CS8618
 
+    /// <inheritdoc cref="StintFromRaw.FromRawUnchecked"/>
     public static Stint FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
@@ -1543,6 +959,7 @@ public sealed record class Stint : ModelBase
 
 class StintFromRaw : IFromRaw<Stint>
 {
+    /// <inheritdoc/>
     public Stint FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
         Stint.FromRawUnchecked(rawData);
 }
@@ -1552,13 +969,7 @@ public sealed record class Batch : ModelBase
 {
     public long? ID
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("id", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<long?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableStruct<long>(this.RawData, "id"); }
         init
         {
             if (value == null)
@@ -1566,22 +977,13 @@ public sealed record class Batch : ModelBase
                 return;
             }
 
-            this._rawData["id"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "id", value);
         }
     }
 
     public string? AltName
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("alt_name", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "alt_name"); }
         init
         {
             if (value == null)
@@ -1589,22 +991,13 @@ public sealed record class Batch : ModelBase
                 return;
             }
 
-            this._rawData["alt_name"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "alt_name", value);
         }
     }
 
     public string? Name
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("name", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "name"); }
         init
         {
             if (value == null)
@@ -1612,22 +1005,13 @@ public sealed record class Batch : ModelBase
                 return;
             }
 
-            this._rawData["name"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "name", value);
         }
     }
 
     public string? ShortName
     {
-        get
-        {
-            if (!this._rawData.TryGetValue("short_name", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawData, "short_name"); }
         init
         {
             if (value == null)
@@ -1635,13 +1019,11 @@ public sealed record class Batch : ModelBase
                 return;
             }
 
-            this._rawData["short_name"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawData, "short_name", value);
         }
     }
 
+    /// <inheritdoc/>
     public override void Validate()
     {
         _ = this.ID;
@@ -1651,6 +1033,9 @@ public sealed record class Batch : ModelBase
     }
 
     public Batch() { }
+
+    public Batch(Batch batch)
+        : base(batch) { }
 
     public Batch(IReadOnlyDictionary<string, JsonElement> rawData)
     {
@@ -1665,6 +1050,7 @@ public sealed record class Batch : ModelBase
     }
 #pragma warning restore CS8618
 
+    /// <inheritdoc cref="BatchFromRaw.FromRawUnchecked"/>
     public static Batch FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
@@ -1673,6 +1059,7 @@ public sealed record class Batch : ModelBase
 
 class BatchFromRaw : IFromRaw<Batch>
 {
+    /// <inheritdoc/>
     public Batch FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
         Batch.FromRawUnchecked(rawData);
 }

@@ -15,6 +15,9 @@ public sealed record class ProfileRetrieveCurrentParams : ParamsBase
 {
     public ProfileRetrieveCurrentParams() { }
 
+    public ProfileRetrieveCurrentParams(ProfileRetrieveCurrentParams profileRetrieveCurrentParams)
+        : base(profileRetrieveCurrentParams) { }
+
     public ProfileRetrieveCurrentParams(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData
@@ -36,6 +39,7 @@ public sealed record class ProfileRetrieveCurrentParams : ParamsBase
     }
 #pragma warning restore CS8618
 
+    /// <inheritdoc cref="IFromRaw.FromRawUnchecked"/>
     public static ProfileRetrieveCurrentParams FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData

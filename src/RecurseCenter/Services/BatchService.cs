@@ -9,8 +9,10 @@ using RecurseCenter.Models.Batches;
 
 namespace RecurseCenter.Services;
 
+/// <inheritdoc/>
 public sealed class BatchService : IBatchService
 {
+    /// <inheritdoc/>
     public IBatchService WithOptions(Func<ClientOptions, ClientOptions> modifier)
     {
         return new BatchService(this._client.WithOptions(modifier));
@@ -23,6 +25,7 @@ public sealed class BatchService : IBatchService
         _client = client;
     }
 
+    /// <inheritdoc/>
     public async Task<Batch> Retrieve(
         BatchRetrieveParams parameters,
         CancellationToken cancellationToken = default
@@ -49,6 +52,7 @@ public sealed class BatchService : IBatchService
         return batch;
     }
 
+    /// <inheritdoc/>
     public async Task<Batch> Retrieve(
         long batchID,
         BatchRetrieveParams? parameters = null,
@@ -60,6 +64,7 @@ public sealed class BatchService : IBatchService
         return await this.Retrieve(parameters with { BatchID = batchID }, cancellationToken);
     }
 
+    /// <inheritdoc/>
     public async Task<List<Batch>> List(
         BatchListParams? parameters = null,
         CancellationToken cancellationToken = default

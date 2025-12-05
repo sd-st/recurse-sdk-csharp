@@ -15,9 +15,18 @@ public sealed record class HubVisitDeleteParams : ParamsBase
 {
     public required long PersonID { get; init; }
 
-    public DateOnly? Date { get; init; }
+    public
+#if NET
+    DateOnly
+#else
+    DateTimeOffset
+#endif
+    ? Date { get; init; }
 
     public HubVisitDeleteParams() { }
+
+    public HubVisitDeleteParams(HubVisitDeleteParams hubVisitDeleteParams)
+        : base(hubVisitDeleteParams) { }
 
     public HubVisitDeleteParams(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
@@ -40,6 +49,7 @@ public sealed record class HubVisitDeleteParams : ParamsBase
     }
 #pragma warning restore CS8618
 
+    /// <inheritdoc cref="IFromRaw.FromRawUnchecked"/>
     public static HubVisitDeleteParams FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData

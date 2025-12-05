@@ -8,8 +8,10 @@ using RecurseCenter.Models.Locations;
 
 namespace RecurseCenter.Services;
 
+/// <inheritdoc/>
 public sealed class LocationService : ILocationService
 {
+    /// <inheritdoc/>
     public ILocationService WithOptions(Func<ClientOptions, ClientOptions> modifier)
     {
         return new LocationService(this._client.WithOptions(modifier));
@@ -22,6 +24,7 @@ public sealed class LocationService : ILocationService
         _client = client;
     }
 
+    /// <inheritdoc/>
     public async Task<List<Location>> List(
         LocationListParams? parameters = null,
         CancellationToken cancellationToken = default

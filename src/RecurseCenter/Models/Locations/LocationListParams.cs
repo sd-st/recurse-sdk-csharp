@@ -18,13 +18,7 @@ public sealed record class LocationListParams : ParamsBase
     /// </summary>
     public long? Limit
     {
-        get
-        {
-            if (!this._rawQueryData.TryGetValue("limit", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<long?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableStruct<long>(this.RawQueryData, "limit"); }
         init
         {
             if (value == null)
@@ -32,10 +26,7 @@ public sealed record class LocationListParams : ParamsBase
                 return;
             }
 
-            this._rawQueryData["limit"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawQueryData, "limit", value);
         }
     }
 
@@ -44,13 +35,7 @@ public sealed record class LocationListParams : ParamsBase
     /// </summary>
     public string? Query
     {
-        get
-        {
-            if (!this._rawQueryData.TryGetValue("query", out JsonElement element))
-                return null;
-
-            return JsonSerializer.Deserialize<string?>(element, ModelBase.SerializerOptions);
-        }
+        get { return ModelBase.GetNullableClass<string>(this.RawQueryData, "query"); }
         init
         {
             if (value == null)
@@ -58,14 +43,14 @@ public sealed record class LocationListParams : ParamsBase
                 return;
             }
 
-            this._rawQueryData["query"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
+            ModelBase.Set(this._rawQueryData, "query", value);
         }
     }
 
     public LocationListParams() { }
+
+    public LocationListParams(LocationListParams locationListParams)
+        : base(locationListParams) { }
 
     public LocationListParams(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
@@ -88,6 +73,7 @@ public sealed record class LocationListParams : ParamsBase
     }
 #pragma warning restore CS8618
 
+    /// <inheritdoc cref="IFromRaw.FromRawUnchecked"/>
     public static LocationListParams FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData

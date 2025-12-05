@@ -6,7 +6,6 @@ using System.Net.Http;
 using System.Text;
 using System.Text.Json;
 using RecurseCenter.Core;
-using RecurseCenter.Exceptions;
 
 namespace RecurseCenter.Models.Tokens;
 
@@ -27,30 +26,17 @@ public sealed record class TokenCreateParams : ParamsBase
     /// </summary>
     public required string Description
     {
-        get
-        {
-            if (!this._rawBodyData.TryGetValue("description", out JsonElement element))
-                throw new RecurseCenterInvalidDataException(
-                    "'description' cannot be null",
-                    new ArgumentOutOfRangeException("description", "Missing required argument")
-                );
-
-            return JsonSerializer.Deserialize<string>(element, ModelBase.SerializerOptions)
-                ?? throw new RecurseCenterInvalidDataException(
-                    "'description' cannot be null",
-                    new ArgumentNullException("description")
-                );
-        }
-        init
-        {
-            this._rawBodyData["description"] = JsonSerializer.SerializeToElement(
-                value,
-                ModelBase.SerializerOptions
-            );
-        }
+        get { return ModelBase.GetNotNullClass<string>(this.RawBodyData, "description"); }
+        init { ModelBase.Set(this._rawBodyData, "description", value); }
     }
 
     public TokenCreateParams() { }
+
+    public TokenCreateParams(TokenCreateParams tokenCreateParams)
+        : base(tokenCreateParams)
+    {
+        this._rawBodyData = [.. tokenCreateParams._rawBodyData];
+    }
 
     public TokenCreateParams(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
@@ -77,6 +63,7 @@ public sealed record class TokenCreateParams : ParamsBase
     }
 #pragma warning restore CS8618
 
+    /// <inheritdoc cref="IFromRaw.FromRawUnchecked"/>
     public static TokenCreateParams FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawHeaderData,
         IReadOnlyDictionary<string, JsonElement> rawQueryData,

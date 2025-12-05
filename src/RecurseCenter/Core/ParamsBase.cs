@@ -13,12 +13,12 @@ namespace RecurseCenter.Core;
 
 public abstract record class ParamsBase
 {
-    static readonly IReadOnlyDictionary<string, string> s_defaultHeaders;
+    static readonly IReadOnlyDictionary<string, string> defaultHeaders;
 
     static ParamsBase()
     {
         var runtime = GetRuntime();
-        s_defaultHeaders = new Dictionary<string, string>
+        defaultHeaders = new Dictionary<string, string>
         {
             ["User-Agent"] = GetUserAgent(),
             ["X-Stainless-Arch"] = GetOSArch(),
@@ -32,12 +32,18 @@ public abstract record class ParamsBase
 
     private protected FreezableDictionary<string, JsonElement> _rawQueryData = [];
 
+    private protected FreezableDictionary<string, JsonElement> _rawHeaderData = [];
+
+    protected ParamsBase(ParamsBase paramsBase)
+    {
+        this._rawHeaderData = [.. paramsBase._rawHeaderData];
+        this._rawQueryData = [.. paramsBase._rawQueryData];
+    }
+
     public IReadOnlyDictionary<string, JsonElement> RawQueryData
     {
         get { return this._rawQueryData.Freeze(); }
     }
-
-    private protected FreezableDictionary<string, JsonElement> _rawHeaderData = [];
 
     public IReadOnlyDictionary<string, JsonElement> RawHeaderData
     {
@@ -185,7 +191,7 @@ public abstract record class ParamsBase
 
     protected static void AddDefaultHeaders(HttpRequestMessage request, ClientOptions options)
     {
-        foreach (var header in s_defaultHeaders)
+        foreach (var header in defaultHeaders)
         {
             request.Headers.Add(header.Key, header.Value);
         }
@@ -222,11 +228,14 @@ public abstract record class ParamsBase
             Architecture.X86 => "x32",
             Architecture.X64 => "x64",
             Architecture.Arm => "arm",
-            Architecture.Arm64 or Architecture.Armv6 => "arm64",
+            Architecture.Arm64 => "arm64",
+#if !NETSTANDARD2_0
+            Architecture.Armv6 => "arm64",
             Architecture.Wasm
             or Architecture.S390x
             or Architecture.LoongArch64
             or Architecture.Ppc64le => $"other:{RuntimeInformation.OSArchitecture}",
+#endif
             _ => "unknown",
         };
 
@@ -263,8 +272,8 @@ public abstract record class ParamsBase
             return new() { Name = runtimeDescription, Version = "unknown" };
         }
 
-        var name = runtimeDescription[..lastSpaceIndex].Trim();
-        var version = runtimeDescription[(lastSpaceIndex + 1)..].Trim();
+        var name = runtimeDescription.Substring(0, lastSpaceIndex).Trim();
+        var version = runtimeDescription.Substring(lastSpaceIndex + 1).Trim();
         return new()
         {
             Name = name.Length == 0 ? "unknown" : name,

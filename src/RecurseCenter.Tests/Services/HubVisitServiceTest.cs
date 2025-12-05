@@ -5,27 +5,37 @@ namespace RecurseCenter.Tests.Services;
 
 public class HubVisitServiceTest : TestBase
 {
-    [Fact(Skip = "Prism tests are disabled")]
+    [Fact]
     public async Task Retrieve_Works()
     {
         var hubVisit = await this.client.HubVisits.Retrieve(
-            DateOnly.Parse("2019-12-27"),
+#if NET
+            DateOnly
+#else
+            DateTimeOffset
+#endif
+            .Parse("2019-12-27"),
             new() { PersonID = 0 }
         );
         hubVisit.Validate();
     }
 
-    [Fact(Skip = "Prism tests are disabled")]
+    [Fact]
     public async Task Update_Works()
     {
         var hubVisit = await this.client.HubVisits.Update(
-            DateOnly.Parse("2019-12-27"),
+#if NET
+            DateOnly
+#else
+            DateTimeOffset
+#endif
+            .Parse("2019-12-27"),
             new() { PersonID = 0 }
         );
         hubVisit.Validate();
     }
 
-    [Fact(Skip = "Prism tests are disabled")]
+    [Fact]
     public async Task List_Works()
     {
         var page = await this.client.HubVisits.List();
@@ -35,17 +45,28 @@ public class HubVisitServiceTest : TestBase
         }
     }
 
-    [Fact(Skip = "Prism tests are disabled")]
+    [Fact]
     public async Task Delete_Works()
     {
-        await this.client.HubVisits.Delete(DateOnly.Parse("2019-12-27"), new() { PersonID = 0 });
+        await this.client.HubVisits.Delete(
+#if NET
+            DateOnly
+#else
+            DateTimeOffset
+#endif
+            .Parse("2019-12-27"), new() { PersonID = 0 });
     }
 
-    [Fact(Skip = "Prism tests are disabled")]
+    [Fact]
     public async Task UpdateNotes_Works()
     {
         var hubVisit = await this.client.HubVisits.UpdateNotes(
-            DateOnly.Parse("2019-12-27"),
+#if NET
+            DateOnly
+#else
+            DateTimeOffset
+#endif
+            .Parse("2019-12-27"),
             new() { PersonID = 0, Notes = "notes" }
         );
         hubVisit.Validate();

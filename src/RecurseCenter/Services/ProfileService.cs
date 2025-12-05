@@ -9,8 +9,10 @@ using RecurseCenter.Models.Profiles;
 
 namespace RecurseCenter.Services;
 
+/// <inheritdoc/>
 public sealed class ProfileService : IProfileService
 {
+    /// <inheritdoc/>
     public IProfileService WithOptions(Func<ClientOptions, ClientOptions> modifier)
     {
         return new ProfileService(this._client.WithOptions(modifier));
@@ -23,6 +25,7 @@ public sealed class ProfileService : IProfileService
         _client = client;
     }
 
+    /// <inheritdoc/>
     public async Task<Profile> Retrieve(
         ProfileRetrieveParams parameters,
         CancellationToken cancellationToken = default
@@ -49,6 +52,7 @@ public sealed class ProfileService : IProfileService
         return profile;
     }
 
+    /// <inheritdoc/>
     public async Task<Profile> Retrieve(
         Identifier identifier,
         ProfileRetrieveParams? parameters = null,
@@ -60,6 +64,7 @@ public sealed class ProfileService : IProfileService
         return await this.Retrieve(parameters with { Identifier = identifier }, cancellationToken);
     }
 
+    /// <inheritdoc/>
     public async Task<List<Profile>> List(
         ProfileListParams? parameters = null,
         CancellationToken cancellationToken = default
@@ -88,6 +93,7 @@ public sealed class ProfileService : IProfileService
         return page;
     }
 
+    /// <inheritdoc/>
     public async Task<Profile> RetrieveCurrent(
         ProfileRetrieveCurrentParams? parameters = null,
         CancellationToken cancellationToken = default
