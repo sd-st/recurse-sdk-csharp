@@ -4,7 +4,7 @@ namespace RecurseCenter.Tests.Services;
 
 public class LocationServiceTest : TestBase
 {
-    [Fact]
+    [Fact(Skip = "Prism tests are disabled")]
     public async Task List_Works()
     {
         var locations = await this.client.Locations.List();

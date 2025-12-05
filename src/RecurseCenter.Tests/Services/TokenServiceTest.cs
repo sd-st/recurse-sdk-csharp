@@ -4,7 +4,7 @@ namespace RecurseCenter.Tests.Services;
 
 public class TokenServiceTest : TestBase
 {
-    [Fact]
+    [Fact(Skip = "Prism tests are disabled")]
     public async Task Create_Works()
     {
         var token = await this.client.Tokens.Create(new() { Description = "description" });

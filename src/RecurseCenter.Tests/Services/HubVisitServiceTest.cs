@@ -5,7 +5,7 @@ namespace RecurseCenter.Tests.Services;
 
 public class HubVisitServiceTest : TestBase
 {
-    [Fact]
+    [Fact(Skip = "Prism tests are disabled")]
     public async Task Retrieve_Works()
     {
         var hubVisit = await this.client.HubVisits.Retrieve(
@@ -20,7 +20,7 @@ public class HubVisitServiceTest : TestBase
         hubVisit.Validate();
     }
 
-    [Fact]
+    [Fact(Skip = "Prism tests are disabled")]
     public async Task Update_Works()
     {
         var hubVisit = await this.client.HubVisits.Update(
@@ -35,7 +35,7 @@ public class HubVisitServiceTest : TestBase
         hubVisit.Validate();
     }
 
-    [Fact]
+    [Fact(Skip = "Prism tests are disabled")]
     public async Task List_Works()
     {
         var page = await this.client.HubVisits.List();
@@ -45,7 +45,7 @@ public class HubVisitServiceTest : TestBase
         }
     }
 
-    [Fact]
+    [Fact(Skip = "Prism tests are disabled")]
     public async Task Delete_Works()
     {
         await this.client.HubVisits.Delete(
@@ -57,7 +57,7 @@ public class HubVisitServiceTest : TestBase
             .Parse("2019-12-27"), new() { PersonID = 0 });
     }
 
-    [Fact]
+    [Fact(Skip = "Prism tests are disabled")]
     public async Task UpdateNotes_Works()
     {
         var hubVisit = await this.client.HubVisits.UpdateNotes(
