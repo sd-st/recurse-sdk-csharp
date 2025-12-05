@@ -1,5 +1,56 @@
 # Changelog
 
+## 0.4.0 (2025-12-05)
+
+Full Changelog: [v0.3.0...v0.4.0](https://github.com/recursecenter/recurse-sdk-csharp/compare/v0.3.0...v0.4.0)
+
+### ⚠ BREAKING CHANGES
+
+* **client:** use readonly types for properties
+
+### Features
+
+* **api:** manual updates ([24da656](https://github.com/recursecenter/recurse-sdk-csharp/commit/24da656d19ac45bed6da995497e1c65c21b0e3b3))
+* **client:** add x-stainless-retry-count ([a951383](https://github.com/recursecenter/recurse-sdk-csharp/commit/a951383d8d7c7bdf5de7e22ff3266a2bfdd00878))
+* **client:** improve csproj ([cd93e22](https://github.com/recursecenter/recurse-sdk-csharp/commit/cd93e22be645ffec83b5c467790d23039c0ad4ee))
+* **client:** support .NET Standard 2.0 ([32c5686](https://github.com/recursecenter/recurse-sdk-csharp/commit/32c5686d69db679267ef3df788f089d2f220761c))
+* **internal:** add additional object tests ([8e6f161](https://github.com/recursecenter/recurse-sdk-csharp/commit/8e6f161898bf12fa0bc39817b42fee06190f7e47))
+
+
+### Bug Fixes
+
+* **client:** check response status when `MaxRetries = 0` ([4d05da1](https://github.com/recursecenter/recurse-sdk-csharp/commit/4d05da1b9106a9adaa0c18a7b1bd344e46e4d658))
+* **client:** handling of null value type ([6b82104](https://github.com/recursecenter/recurse-sdk-csharp/commit/6b821040016e45ec8991d1d56c1689a134dc9d26))
+* **client:** support patch properly on .net standard 2.0 ([96816be](https://github.com/recursecenter/recurse-sdk-csharp/commit/96816beab09968622f1cc202cd4f8e97d6014411))
+* **client:** use `JsonElement` in more places ([b406bdd](https://github.com/recursecenter/recurse-sdk-csharp/commit/b406bdd3ea9a92b82c1469bd8405b8849da5d6d5))
+* **client:** use readonly types for properties ([03df116](https://github.com/recursecenter/recurse-sdk-csharp/commit/03df1162270622985020947f631ebb0e56aca8f0))
+* **client:** with expressions for models ([b01b071](https://github.com/recursecenter/recurse-sdk-csharp/commit/b01b07100fda711c46f044b9e9f3ddd90ac85bb4))
+* **internal:** running net462 tests on ci ([154d1bf](https://github.com/recursecenter/recurse-sdk-csharp/commit/154d1bfd59a80d3c247d51cef6bdb26a59c25283))
+
+
+### Performance Improvements
+
+* **client:** use async deserialization in `HttpResponse` ([b51130f](https://github.com/recursecenter/recurse-sdk-csharp/commit/b51130f53636f01352460703621d2735140b5863))
+
+
+### Chores
+
+* **internal:** equality and more unit tests ([ede8cbc](https://github.com/recursecenter/recurse-sdk-csharp/commit/ede8cbc8161dab84b2f176402d04872d85df94f0))
+* **internal:** remove redundant keyword ([8dcfe52](https://github.com/recursecenter/recurse-sdk-csharp/commit/8dcfe529d51c0a47a6cd771a9f2dd212a37f99a7))
+* **internal:** suppress diagnostic for .netstandard2.0 ([4f13da1](https://github.com/recursecenter/recurse-sdk-csharp/commit/4f13da18ce48522cfa652f40a9bbd263ea3596c9))
+* **internal:** update csproj formatting ([a4a4eba](https://github.com/recursecenter/recurse-sdk-csharp/commit/a4a4ebae42316d459c65d386a7cd56d112b52616))
+
+
+### Documentation
+
+* add more comments ([7164a38](https://github.com/recursecenter/recurse-sdk-csharp/commit/7164a38f8eea114851295fa5e15294947d710e10))
+* add more comments ([f3d08a7](https://github.com/recursecenter/recurse-sdk-csharp/commit/f3d08a73eb3fc4a3259712c04c2a7bcbeed98121))
+
+
+### Refactors
+
+* **internal:** share get/set logic ([6b82104](https://github.com/recursecenter/recurse-sdk-csharp/commit/6b821040016e45ec8991d1d56c1689a134dc9d26))
+
 ## 0.3.0 (2025-11-19)
 
 Full Changelog: [v0.2.0...v0.3.0](https://github.com/recursecenter/recurse-sdk-csharp/compare/v0.2.0...v0.3.0)

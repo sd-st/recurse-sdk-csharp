@@ -3,7 +3,7 @@
     <!-- Metadata -->
     <AssemblyTitle>Recurse Center C#</AssemblyTitle>
     <AssemblyName>RecurseCenter</AssemblyName>
-    <VersionPrefix>0.0.1</VersionPrefix>
+    <VersionPrefix>0.4.0</VersionPrefix>
     <Authors>Recurse Center</Authors>
     <Company>Recurse Center</Company>
     <Description>The official .NET library for the Recurse Center API.</Description>
@@ -39,13 +39,13 @@
     <NoWarn>$(NoWarn),0618</NoWarn>
   </PropertyGroup>
   <ItemGroup>
-    <InternalsVisibleTo Include="RecurseCenter.Tests" />
-    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
-    <InternalsVisibleTo Include="RecurseCenter.Tests" />
-    <PackageReference Include="System.Text.Json" Version="9.0.9" />
-    <PackageReference Include="Microsoft.SourceLink.GitHub" Version="8.0.0" PrivateAssets="All" />
+    <InternalsVisibleTo Include="RecurseCenter.Tests"/>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\"/>
+    <InternalsVisibleTo Include="RecurseCenter.Tests"/>
+    <PackageReference Include="System.Text.Json" Version="9.0.9"/>
+    <PackageReference Include="Microsoft.SourceLink.GitHub" Version="8.0.0" PrivateAssets="All"/>
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
-    <PackageReference Include="System.Collections.Immutable" Version="8.0.0" />
+    <PackageReference Include="System.Collections.Immutable" Version="8.0.0"/>
   </ItemGroup>
 </Project>
