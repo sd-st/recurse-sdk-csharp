@@ -34,26 +34,6 @@ public class HubVisitTest : TestBase
     }
 
     [Fact]
-    public void OptionalNonNullablePropertiesSetToNullValidation_Works()
-    {
-        var model = new HubVisit
-        {
-            CreatedByApp = "created_by_app",
-            UpdatedByApp = "updated_by_app",
-
-            // Null should be interpreted as omitted for these properties
-            AppData = null,
-            CreatedAt = null,
-            Date = null,
-            Notes = null,
-            Person = null,
-            UpdatedAt = null,
-        };
-
-        model.Validate();
-    }
-
-    [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
         var model = new HubVisit
