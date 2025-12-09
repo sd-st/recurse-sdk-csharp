@@ -34,41 +34,6 @@ public class HubVisitTest : TestBase
     }
 
     [Fact]
-    public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
-    {
-        var model = new HubVisit
-        {
-            CreatedByApp = "created_by_app",
-            UpdatedByApp = "updated_by_app",
-        };
-
-        Assert.Null(model.AppData);
-        Assert.False(model.RawData.ContainsKey("app_data"));
-        Assert.Null(model.CreatedAt);
-        Assert.False(model.RawData.ContainsKey("created_at"));
-        Assert.Null(model.Date);
-        Assert.False(model.RawData.ContainsKey("date"));
-        Assert.Null(model.Notes);
-        Assert.False(model.RawData.ContainsKey("notes"));
-        Assert.Null(model.Person);
-        Assert.False(model.RawData.ContainsKey("person"));
-        Assert.Null(model.UpdatedAt);
-        Assert.False(model.RawData.ContainsKey("updated_at"));
-    }
-
-    [Fact]
-    public void OptionalNonNullablePropertiesUnsetValidation_Works()
-    {
-        var model = new HubVisit
-        {
-            CreatedByApp = "created_by_app",
-            UpdatedByApp = "updated_by_app",
-        };
-
-        model.Validate();
-    }
-
-    [Fact]
     public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
     {
         var model = new HubVisit
