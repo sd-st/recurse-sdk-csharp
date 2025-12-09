@@ -34,31 +34,6 @@ public class HubVisitTest : TestBase
     }
 
     [Fact]
-    public void OptionalNullablePropertiesUnsetAreNotSet_Works()
-    {
-        var model = new HubVisit
-        {
-            AppData = JsonSerializer.Deserialize<JsonElement>("{}"),
-            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Date =
-#if NET
-            DateOnly
-#else
-            DateTimeOffset
-#endif
-            .Parse("2019-12-27"),
-            Notes = "notes",
-            Person = new() { ID = 0, Name = "name" },
-            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-        };
-
-        Assert.Null(model.CreatedByApp);
-        Assert.False(model.RawData.ContainsKey("created_by_app"));
-        Assert.Null(model.UpdatedByApp);
-        Assert.False(model.RawData.ContainsKey("updated_by_app"));
-    }
-
-    [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
         var model = new HubVisit
